@@ -230,7 +230,7 @@ What the game does not show at all: the town's drinking water and wastewater, er
 - **Code** (HTML, CSS, JavaScript, Python): MIT licence, see [`LICENSE`](LICENSE). You may reuse, modify and redistribute it freely, including in a commercial project, as long as you keep the author's notice.
 - **Educational content** (mission texts, tutorial, “Game or reality?” page, documentation): [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), see [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md). You may share and adapt it, provided you credit the author.
 
-Example credit: *Based on “Drop by Drop” (« Goutte à goutte ») by [Votre nom], licensed under CC BY 4.0.*
+Example credit: *Based on “Drop by Drop” (« Goutte à goutte ») by Hagrou, licensed under CC BY 4.0.*
 
 This game was designed and developed with the help of an AI (Claude, by Anthropic): ideas, educational choices, tests and fixes came out of a dialogue between the author and the AI. The sources cited in the game remain the property of their authors.
 

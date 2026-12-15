@@ -237,7 +237,7 @@ Ce que le jeu ne montre pas du tout : l'eau potable et les rejets de la ville, l
 - **Code** (HTML, CSS, JavaScript, Python) : licence MIT, voir [`LICENSE`](LICENSE). Vous pouvez le réutiliser, le modifier et le redistribuer librement, y compris dans un projet commercial, en conservant la mention de l'auteur.
 - **Contenu pédagogique** (textes des missions, tutoriel, page « Jeu ou réalité ? », documentation) : licence [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.fr), voir [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md). Vous pouvez le partager et l'adapter, à condition de créditer l'auteur.
 
-Exemple de crédit : *D'après « Goutte à goutte » de [Votre nom], sous licence CC BY 4.0.*
+Exemple de crédit : *D'après « Goutte à goutte » de Hagrou, sous licence CC BY 4.0.*
 
 Ce jeu a été conçu et développé avec l'aide d'une IA (Claude, d'Anthropic) : idées, choix pédagogiques, tests et corrections sont le fruit d'un dialogue entre l'auteur et l'IA. Les sources citées dans le jeu restent la propriété de leurs auteurs.
 
