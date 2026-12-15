@@ -1,0 +1,1160 @@
+<title>Drop by Drop</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout : une carte topographique au centre, la feuille de mission au-dessus, les instruments de l'hydrologue sur le côté. */
+:root{
+  --bg:#e9eeea; --panel:#f6f8f5; --ink:#17302f; --muted:#566b67; --line:#c3cfc8;
+  --water:#1f6fb2; --rain:#7fb2dc; --bistre:#a05c18; --alert:#b93a2b; --ok:#2a7a4b; --press:#17302f; --press-ink:#f6f8f5;
+  --soil:#b08458; --leaf:#5e9a58; --sky:#dde9ef; --cloud:#ffffff;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f1c1f; --panel:#16272b; --ink:#dfe9e4; --muted:#8fa5a0; --line:#2c4247;
+  --water:#5aa9e6; --rain:#3f78a8; --bistre:#d99a55; --alert:#ef7a66; --ok:#6fcf97; --press:#dfe9e4; --press-ink:#0f1c1f; --soil:#7a5a3c; --leaf:#4c8a4f; --sky:#1b2f37; --cloud:#c8d4da; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f1c1f; --panel:#16272b; --ink:#dfe9e4; --muted:#8fa5a0; --line:#2c4247;
+  --water:#5aa9e6; --rain:#3f78a8; --bistre:#d99a55; --alert:#ef7a66; --ok:#6fcf97; --press:#dfe9e4; --press-ink:#0f1c1f; --soil:#7a5a3c; --leaf:#4c8a4f; --sky:#1b2f37; --cloud:#c8d4da; color-scheme:dark }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+#tuto{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+#tuto .tuto-back{position:absolute;inset:0;background:rgba(8,16,18,.55)}
+#tuto .tuto-card{position:relative;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;max-width:640px;width:100%;max-height:calc(100% - 8px);overflow:auto;padding:18px 20px;box-shadow:0 18px 50px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:10px}
+#tutoIll svg{width:100%;height:auto;display:block;border-radius:4px}
+#tuto h2{font:700 22px/1.15 var(--display);margin:0;text-wrap:balance}
+#tutoBody p{margin:0 0 8px;max-width:68ch}
+.tuto-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.tuto-nav .dots{flex:1;display:flex;gap:5px;justify-content:center;min-width:120px}
+.tuto-nav .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.tuto-nav .dots i.on{background:var(--water)}
+#tuto.docked{align-items:flex-end;justify-content:flex-end;pointer-events:none}
+#tuto.docked .tuto-back{display:none}
+#tuto.docked .tuto-card{pointer-events:auto;max-width:420px}
+#toolmsg{margin:-4px 0 0;padding:6px 10px;border-left:3px solid var(--bistre);background:var(--panel);font-size:13px;max-width:72ch}
+.tuto-off{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);cursor:pointer}
+.modal{position:fixed;inset:0;z-index:62;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .tuto-back{position:absolute;inset:0;background:rgba(8,16,18,.55)}
+.modal-card{position:relative;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;max-width:760px;width:100%;max-height:calc(100% - 8px);overflow:auto;padding:20px 22px;box-shadow:0 18px 50px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:10px}
+.modal-card>*{flex-shrink:0}
+.modal-card a{color:var(--water);text-underline-offset:2px}
+.modal-card a:focus-visible{outline:2px solid var(--water);outline-offset:2px}
+.modal-card h2{font:700 24px/1.15 var(--display);margin:0;text-wrap:balance}
+.modal-card h3{font:700 16px var(--display);margin:10px 0 0}
+.modal-card p,.modal-card li{max-width:72ch;margin:0}
+.modal-card ul,.modal-card ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px}
+.modal-card .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+.modal-card table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
+.modal-card th,.modal-card td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+.modal-card th{font:600 12px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;background:var(--bg)}
+.modal-card tr:last-child td{border-bottom:none}
+.modal-card td:first-child{font-weight:600;white-space:nowrap}
+.modal-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:6px}
+.note{border-left:3px solid var(--bistre);padding:4px 0 4px 12px}
+#finDrops{position:absolute;inset:0;width:100%;height:150px;pointer-events:none}
+#fin .modal-card{overflow:hidden auto}
+#fin .big{font:700 30px/1.1 var(--display);color:var(--water);margin-top:70px}
+.tuto-hl{position:relative;z-index:55;outline:3px solid var(--water);outline-offset:4px;box-shadow:0 0 0 9999px rgba(8,16,18,.45);border-radius:4px}
+@media (prefers-reduced-motion:no-preference){#tuto .tuto-card{animation:tin .25s ease-out}@keyframes tin{from{opacity:0;transform:translateY(8px)}}}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--body)}
+.wrap{max-width:1680px;margin:0 auto;padding-inline:16px;padding-block:18px 40px;display:flex;flex-direction:column;gap:14px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;justify-content:space-between}
+.hd-left{display:flex;align-items:center;gap:14px;min-width:0}
+.hd-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.lang{font:500 12px var(--body);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:3px 9px;text-decoration:none;white-space:nowrap}
+.lang:hover{border-color:var(--ink)}
+.burger{width:44px;height:44px;flex:none;display:inline-flex;flex-direction:column;justify-content:center;gap:5px;padding:0 11px;border-radius:6px}
+.burger span{display:block;height:2px;border-radius:1px;background:var(--ink)}
+#drawerBack{position:fixed;inset:0;background:rgba(8,16,18,.45);z-index:57}
+#drawer{position:fixed;top:0;left:0;bottom:0;width:min(340px,88vw);z-index:58;background:var(--panel);border-right:1px solid var(--line);box-shadow:8px 0 30px rgba(0,0,0,.18);
+  transform:translateX(-104%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s;overflow-y:auto;
+  padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(env(safe-area-inset-bottom,0px) + 20px);display:flex;flex-direction:column;gap:20px}
+#drawer.open{transform:none;visibility:visible;transition:transform .22s ease}
+@media (prefers-reduced-motion:reduce){#drawer,#drawer.open{transition:none}}
+.dr-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dr-head b{font:700 20px var(--display)}
+.dr-head button{width:40px;height:40px;padding:0;font-size:18px}
+.dr-sec{display:flex;flex-direction:column;gap:6px}
+.dr-sec>.eyebrow{margin-bottom:2px}
+.dr-prog{display:flex;align-items:center;gap:10px;font:500 12px var(--mono);color:var(--muted)}
+.dr-prog .meter{flex:1;margin:0}
+.dr-item{display:grid;grid-template-columns:26px minmax(0,1fr) 16px;gap:2px 10px;align-items:center;width:100%;text-align:left;padding:8px 10px;border-radius:5px;background:transparent;border:1px solid transparent}
+.dr-item:hover{border-color:var(--line);background:var(--bg)}
+.dr-item .n{grid-row:span 2;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:500 12px var(--mono);background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.dr-item .nm{font-weight:600;font-size:14px;line-height:1.25}
+.dr-item .th{grid-column:2;font-size:12px;color:var(--muted);line-height:1.3}
+.dr-item .ck{grid-row:1/span 2;grid-column:3;color:var(--ok);font-weight:600}
+.dr-item[aria-current="true"]{background:var(--press);border-color:var(--press);color:var(--press-ink)}
+.dr-item[aria-current="true"] .th{color:inherit;opacity:.8}
+.dr-item[aria-current="true"] .n{background:transparent;color:inherit;border-color:currentColor}
+.dr-item[aria-current="true"] .ck{color:inherit}
+.dr-item.plain{grid-template-columns:26px minmax(0,1fr)}
+.dr-item.plain .n{grid-row:auto;font-size:14px}
+#legendModal .modal-card{max-width:980px}
+h1{font:700 30px/1 var(--display);margin:0;letter-spacing:-.02em}
+h1 small{display:block;font:500 14px/1.3 var(--body);letter-spacing:0;color:var(--muted);margin-top:6px}
+#clock{font:500 13px var(--mono);color:var(--muted)}
+#clock b{color:var(--water);font-weight:500}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px 290px;grid-template-areas:"a m s" "a b s";grid-template-rows:auto 1fr;gap:14px 16px;align-items:start}
+#mcard{grid-area:m}.left{grid-area:a}.right{grid-area:b}.stats{grid-area:s}
+@media (max-width:1259px){.main{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"a m" "a b" "a s";grid-template-rows:auto auto 1fr}}
+@media (max-width:940px){.main{grid-template-columns:minmax(0,1fr);grid-template-areas:"m" "a" "b" "s";grid-template-rows:auto}}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bar .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.lab{font:500 11px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:2px}
+button,select{font:500 13px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--water);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--press);color:var(--press-ink);border-color:var(--press)}
+button.rain{border-color:var(--water);color:var(--water)}
+button.go{background:var(--water);border-color:var(--water);color:var(--bg);font-weight:600;padding:8px 16px}
+.tool{display:inline-flex;align-items:center;gap:6px}
+.tool small{font:400 11px var(--mono);opacity:.75}
+.sw{width:12px;height:12px;border-radius:2px;border:1px solid rgba(0,0,0,.35);flex:none}
+nav button .n{font:500 12px var(--mono);margin-right:6px;opacity:.7}
+nav button .done{color:var(--ok);margin-left:6px}
+nav button[aria-pressed="true"] .done{color:inherit}
+#mapbox{position:relative;line-height:0}
+#map{display:block;max-width:100%;border:1px solid var(--line);border-radius:3px;cursor:crosshair}
+#iso{display:block;width:100%;border:1px solid var(--line);border-radius:3px;touch-action:none;cursor:grab}
+#isoctl .hint{font-size:12px;color:var(--muted);margin-left:4px}
+.lg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.lg-card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:start;text-align:left;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:4px;font:inherit;color:inherit;cursor:pointer}
+.lg-card[aria-pressed="true"]{background:var(--panel);color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.lg-card.off{opacity:.6;cursor:default}
+.lg-tx{min-width:0}
+.lg-tx b{font:700 15px var(--display)}
+.lg-tx p{margin:2px 0 7px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.lg-card dl{grid-column:1/-1;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:3px 10px;font-size:12px;align-items:center}
+.lg-card dd{display:flex;align-items:center;gap:6px;font:400 11px var(--mono);text-align:left}
+.lg-bar{flex:1;min-width:30px;height:6px;background:var(--line);border-radius:2px;overflow:hidden}
+.lg-bar i{display:block;height:100%;background:var(--water)}
+.lg-card em{font-style:normal;min-width:62px;text-align:right;color:var(--ink)}
+.lg-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 16px}
+.lg-row{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;align-items:center;font-size:12.5px;line-height:1.35}
+.lg-row b{display:block;font-size:13px}
+.lg-row span{color:var(--muted)}
+.legend{font-size:12.5px;color:var(--muted);margin:0;line-height:1.45}
+.toolinfo{border-left:3px solid var(--bistre);padding:2px 0 2px 12px}
+.toolinfo p{margin:0 0 6px;max-width:68ch}
+.props{display:flex;flex-wrap:wrap;gap:4px 18px;font:400 12px var(--mono);color:var(--muted)}
+.props b{color:var(--ink);font-weight:500}
+.props{align-items:center}
+.props button{padding:3px 8px;font-size:12px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+h2{font:700 15px var(--display);margin:0 0 8px}
+#mcard{display:flex;flex-direction:column;gap:10px;padding:14px 16px}
+#mcard h2{font-size:21px;margin:0;letter-spacing:-.01em}
+#mcard p{margin:0;max-width:72ch}
+.eyebrow{font:500 11px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--bistre)}
+#mobj{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+#mobj li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 6px;align-items:baseline}
+#mobj .st{font:500 13px var(--mono);color:var(--muted)}
+#mobj li.ok .st{color:var(--ok)} #mobj li.ko .st{color:var(--alert)}
+#mobj .cur{grid-column:2;font:400 12px var(--mono);color:var(--muted)}
+.budget{display:flex;align-items:center;gap:10px;font:500 13px var(--mono)}
+.budget .meter{flex:1;max-width:260px;margin:0}
+.budget.flash{color:var(--alert)}
+details summary{cursor:pointer;color:var(--muted);font-size:13px}
+@media (min-width:941px){#mcard{max-height:calc(100vh - 110px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  #mcard::-webkit-scrollbar{width:8px} #mcard::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}}
+#mcard>*{flex-shrink:0}
+#mextra{align-items:flex-start}
+#solModal .modal-card{max-width:620px}
+#solModal #msol{white-space:pre-line}
+/* fenêtre de la sonde : collée à droite pour laisser voir le terrain */
+#probePop{position:fixed;z-index:55;top:72px;right:16px;width:340px;max-width:calc(100vw - 32px);max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 14px 40px rgba(0,0,0,.28);padding:14px 16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+#probePop>*{flex-shrink:0}
+#probePop .pp-head{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;align-items:start}
+#probePop .pp-head b{font:700 17px var(--display);display:block}
+#probePop .pp-head .pos{font:400 12px var(--mono);color:var(--muted)}
+#probePop .pp-close{padding:2px 9px;font-size:16px;line-height:1.2}
+#probePop p{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+#probePop h3{font:500 11px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--bistre);margin:4px 0 0}
+#probePop .pp-bars{grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:3px 10px;font-size:12px;align-items:center}
+#probePop .pp-bars dd{display:flex;align-items:center;gap:6px;font:400 11px var(--mono);text-align:left}
+#probePop .pp-bars em{font-style:normal;min-width:62px;text-align:right;color:var(--ink)}
+@media (max-width:940px){#probePop{top:auto;bottom:12px;right:12px;left:12px;width:auto;max-width:none;max-height:46vh}}
+.tag{display:inline-block;font:500 10px var(--body);text-transform:uppercase;letter-spacing:.06em;padding:1px 6px;border-radius:3px;margin-right:4px;vertical-align:1px;border:1px solid currentColor}
+.tag.div{color:var(--alert)} .tag.ok{color:var(--muted)}
+details p{margin-top:6px !important;color:var(--muted)}
+#mverdict{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+#mverdict h3{font:700 17px var(--display);margin:0}
+#mverdict.win h3{color:var(--ok)}
+#mvextra{white-space:pre-line} #mverdict.lose h3{color:var(--alert)}
+dl{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:0;font-size:13px}
+dt{color:var(--muted)} dd{margin:0;font:500 13px var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+#hydro{width:100%;height:190px;display:block}
+.split{display:flex;height:14px;border-radius:2px;overflow:hidden;background:var(--line);margin:8px 0 4px}
+.split i{display:block;height:100%}
+.key{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--muted)}
+.key span::before{content:"";display:inline-block;width:10px;height:3px;border-radius:1px;margin-right:5px;vertical-align:middle;background:var(--c)}
+.meter{height:8px;background:var(--line);border-radius:2px;overflow:hidden;margin:2px 0 8px}
+.meter i{display:block;height:100%;background:var(--water)}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.row span:last-child{font:500 13px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.warn{color:var(--alert)}
+ol.exp{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+input[type=range]{width:110px;accent-color:var(--bistre)}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="hd-left"><button id="burger" class="burger" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+  <h1>Drop by Drop<small>Understanding the water cycle by shaping a landscape</small></h1></div>
+  <div class="hd-right"><div id="clock">&nbsp;</div><a class="lang" href="../index.html" hreflang="fr" lang="fr" title="Jouer en français">Français</a></div>
+</header>
+<div id="drawerBack" hidden></div>
+<aside id="drawer" aria-label="Menu" inert>
+  <div class="dr-head"><b>Drop by Drop</b><button type="button" id="drClose" aria-label="Close the menu">✕</button></div>
+  <nav class="dr-sec" aria-label="Missions"><div class="eyebrow">Missions</div>
+    <div class="dr-prog"><span id="drProgTxt"></span><div class="meter"><i id="drProgBar"></i></div></div>
+    <div id="nav" class="dr-sec"></div></nav>
+  <div class="dr-sec"><div class="eyebrow">The terrain</div>
+    <button type="button" class="dr-item plain" data-act="legend"><span class="n">▦</span><span class="nm">Terrain legend</span></button>
+    <button type="button" class="dr-item plain" data-act="views"><span class="n">◐</span><span class="nm">What the views show</span></button></div>
+  <div class="dr-sec"><div class="eyebrow">Help</div>
+    <button type="button" class="dr-item plain" data-act="tuto"><span class="n">?</span><span class="nm">Tutorial</span></button>
+    <button type="button" class="dr-item plain" data-act="about"><span class="n">!</span><span class="nm">Game or reality?</span></button></div>
+</aside>
+
+<div class="main">
+  <section id="mcard">
+    <div class="eyebrow" id="meyebrow"></div>
+    <h2 id="mname"></h2>
+    <p id="mbrief"></p>
+    <p class="legend" id="mmeteo"></p>
+    <div class="bar" id="mvariant" hidden><span class="lab">Winter</span><button type="button" data-var="normal">Normal</button><button type="button" data-var="sec">Dry (winter rain ÷ 2)</button><span class="legend">Changing the winter recomputes the reference and restores the original terrain.</span></div>
+    <ul id="mobj"></ul>
+    <div class="budget" id="mbudget"><span id="mbudtxt"></span><div class="meter"><i id="mbudbar"></i></div></div>
+    <details id="mhintbox"><summary>A hint</summary><p id="mhint"></p></details>
+    <div class="bar" id="mextra"><button type="button" id="msolopen">See the solution</button></div>
+    <div id="mverdict" hidden><h3 id="mvtitle"></h3><p id="mvtext"></p><p class="legend" id="mvextra"></p></div>
+    <div class="bar" id="mact"></div>
+  </section>
+ <div class="col left">
+
+  <div class="bar" id="sandbar">
+    <button class="rain" data-rain="8,4" title="8 mm/h for 4 h">Shower</button>
+    <button class="rain" data-rain="40,2" title="40 mm/h for 2 h">Storm</button>
+    <button class="rain" data-rain="3,24" title="3 mm/h for 24 h">Long rain</button>
+    <span class="sep"></span>
+    <label class="lab" for="meteo">Weather</label>
+    <select id="meteo"><option value="none">Manual</option><option value="temp" selected>Temperate</option><option value="sec">Dry</option><option value="orage">Stormy</option><option value="cycle">Closed cycle</option></select>
+    <label class="lab" for="etp" style="margin-left:6px">Heat</label>
+    <input type="range" id="etp" min="0" max="8" step="0.5" value="3"><span id="etpv" style="font:500 12px var(--mono)">3 mm/d</span>
+    <span class="sep"></span>
+    <button id="newmap">New terrain</button>
+  </div>
+  <div class="bar" id="tools"></div>
+  <p id="toolmsg" role="status" hidden></p>
+  <div class="bar" id="viewbar">
+    <span class="lab">Brush</span>
+    <button data-brush="0" aria-pressed="true">1 tile</button><button data-brush="1" aria-pressed="false">3 × 3</button>
+    <span class="sep"></span>
+    <span class="lab">Speed</span>
+    <button data-speed="1">×1</button><button data-speed="2">×2</button><button data-speed="8">×8</button><button data-speed="32">×32</button>
+  </div>
+  <div id="mapbox"><canvas id="iso" aria-label="3D view of the watershed"></canvas><canvas id="map" hidden></canvas></div>
+  <div class="bar" id="viewsel">
+    <span class="lab">Map</span>
+    <button data-view="terrain" aria-pressed="true">Terrain & water</button><button data-view="sol" aria-pressed="false">Room for rain</button><button data-view="nappe" aria-pressed="false">Groundwater</button><button data-view="vit" aria-pressed="false">Speed</button><button data-view="qual" aria-pressed="false">Quality</button>
+  </div>
+  <div class="bar" id="projbar"><button type="button" id="openLegend">Terrain legend</button><span class="sep"></span><span class="lab">View</span><button data-proj="3d" aria-pressed="true">3D</button><button data-proj="plan" aria-pressed="false">Top</button>
+    <span class="bar" id="isoctl"><button id="rotl" title="Rotate left" aria-label="Rotate left">⟲</button><button id="rotr" title="Rotate right" aria-label="Rotate right">⟳</button><button id="zout" title="Zoom out" aria-label="Zoom out">−</button><button id="zin" title="Zoom in" aria-label="Zoom in">+</button><button id="zreset">Recenter</button>
+    <span class="hint">Drag with “Probe” to orbit · scroll wheel or pinch to zoom · right-click or Shift to pan</span></span></div>
+  <p class="legend" id="legend"></p>
+  <div class="toolinfo"><p id="tooltext"></p><div class="props" id="toolprops"></div></div>
+ </div>
+
+ <div class="col right">
+  <section id="cyc" hidden>
+    <h2>The cycle, live</h2>
+    <svg viewBox="0 0 340 196" role="img" aria-label="Diagram of the water cycle with cumulative flows" style="width:100%;height:auto;display:block;color:var(--muted)">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect x="70" y="10" width="190" height="30" rx="4" fill="none" stroke="var(--line)"/>
+      <rect id="cyA" x="70" y="10" width="0" height="30" rx="4" fill="var(--rain)"/>
+      <text id="cyAt" x="165" y="29" text-anchor="middle" fill="var(--ink)" style="font:500 11px var(--mono)">Atmosphere</text>
+      <rect x="8" y="130" width="112" height="42" rx="4" fill="var(--water)" opacity=".25"/><text x="64" y="155" text-anchor="middle" fill="var(--ink)" style="font:600 12px var(--body)">Sea</text>
+      <rect x="190" y="130" width="112" height="42" rx="4" fill="var(--ok)" opacity=".25"/><text x="246" y="155" text-anchor="middle" fill="var(--ink)" style="font:600 12px var(--body)">Land</text>
+      <g stroke="currentColor" stroke-width="1.6" fill="none" marker-end="url(#ah)">
+        <path d="M58 128L92 44"/><path d="M170 42L222 128"/><path d="M262 128L238 44"/><path d="M188 151L124 151"/><path d="M262 22L318 22"/></g>
+      <g fill="var(--ink)" style="font:400 10.5px var(--body)">
+        <text x="4" y="76">evaporation</text><text x="4" y="89">from the sea</text><text id="cy1" x="4" y="103" style="font:500 11px var(--mono)">0</text>
+        <text x="182" y="80" text-anchor="end">rain</text><text id="cy2" x="182" y="94" text-anchor="end" style="font:500 11px var(--mono)">0</text>
+        <text x="262" y="76">evaporation</text><text x="262" y="89">from the land</text><text id="cy3" x="262" y="103" style="font:500 11px var(--mono)">0</text>
+        <text x="155" y="188" text-anchor="middle">back to the sea <tspan id="cy4" style="font:500 11px var(--mono)">0</tspan></text>
+        <text x="336" y="38" text-anchor="end">wind <tspan id="cy5" style="font:500 11px var(--mono)">0</tspan></text></g>
+    </svg>
+    <p class="legend" id="cycap"></p>
+  </section>
+  <section>
+    <h2>Hydrograph at the outlet</h2>
+    <canvas id="hydro"></canvas>
+    <canvas id="ncurve" style="width:100%;height:70px;display:block;margin-top:6px" aria-label="Average groundwater level"></canvas>
+    <div class="key" id="hkey"></div>
+    <p class="legend" id="hcap" style="margin-top:6px"></p>
+    <dl style="margin-top:8px" id="hstats"></dl>
+  </section>
+ </div>
+ <div class="col stats">
+  <section>
+    <h2>State of the land</h2>
+    <dl>
+      <dt>Flooded town tiles</dt><dd id="flood">0</dd>
+      <dt>Crops short of water</dt><dd id="dry">0</dd>
+      <dt>Expected harvest</dt><dd id="harv">–</dd>
+      <dt>Pollution at the intake</dt><dd id="cnow">0</dd>
+      <dt>Pollution gone to sea</dt><dd id="pol">0</dd>
+      <dt>Reservoir</dt><dd id="resv">–</dd>
+      <dt>Evaporated from open water</dt><dd id="evo">0</dd>
+      <dt>Pumped from the river</dt><dd id="pw">0</dd>
+      <dt>Pumped from the groundwater</dt><dd id="pg">0</dd>
+    </dl>
+  </section>
+  <section>
+    <h2>Water balance since the start</h2>
+    <div class="row"><span>Rain fallen</span><span id="bp">0 mm</span></div>
+    <div class="split"><i id="be" style="background:var(--bistre)"></i><i id="bq" style="background:var(--water)"></i><i id="bs" style="background:var(--muted)"></i></div>
+    <div class="key"><span style="--c:var(--bistre)" id="ke">Evaporated</span><span style="--c:var(--water)" id="kq">Gone to sea</span><span style="--c:var(--muted)" id="ks">Stored</span></div>
+    <h2 style="margin-top:14px">Where the water is now</h2>
+    <div class="row"><span>At the surface (rivers, lakes)</span><span id="s1">0</span></div>
+    <div class="row"><span>In the soil</span><span id="s2">0</span></div><div class="meter"><i id="m2"></i></div>
+    <div class="row"><span>In the groundwater</span><span id="s3">0</span></div><div class="meter"><i id="m3"></i></div>
+  </section>
+ </div>
+</div>
+</div>
+<div id="solModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="solTitle">
+  <div class="tuto-back" data-close="solModal"></div>
+  <div class="modal-card">
+    <div class="eyebrow" id="solEyebrow">Solution</div>
+    <h2 id="solTitle"></h2>
+    <p id="msol"></p>
+    <p class="legend">It is not the only answer: it is one way of meeting the goals, explained. Apply it to see it on the map, then run the simulation.</p>
+    <div class="modal-foot"><button type="button" data-close="solModal">Close</button><button type="button" class="go" id="msolapply">Apply this solution to the map</button></div>
+  </div>
+</div>
+<aside id="probePop" hidden role="dialog" aria-labelledby="ppName">
+  <div class="pp-head"><div id="ppIcon"></div><div><b id="ppName"></b><span class="pos" id="ppPos"></span></div><button type="button" class="pp-close" id="ppClose" aria-label="Close the tile card">×</button></div>
+  <p id="ppTxt"></p>
+  <h3>Terrain characteristics</h3>
+  <dl class="pp-bars" id="ppBars"></dl>
+  <h3>Current state of the tile</h3>
+  <dl id="ppState"></dl>
+  <p>Click another tile to probe it. The card updates during the simulation.</p>
+</aside>
+<div id="legendModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="lgTitle">
+  <div class="tuto-back" data-close="legendModal"></div>
+  <div class="modal-card">
+    <div class="eyebrow">The terrain</div>
+    <h2 id="lgTitle">Terrain legend</h2>
+    <p class="legend">Each bar compares the terrains with one another. Click a terrain to select it as your tool.</p>
+    <div class="lg-grid" id="lgcov"></div>
+    <h3>Measures and markers</h3>
+    <div class="lg-list" id="lgextra"></div>
+    <div class="modal-foot"><button type="button" class="go" data-close="legendModal">Close</button></div>
+  </div>
+</div>
+<div id="viewsModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="vwTitle">
+  <div class="tuto-back" data-close="viewsModal"></div>
+  <div class="modal-card">
+    <div class="eyebrow">The terrain</div>
+    <h2 id="vwTitle">What the views show</h2>
+    <div id="vwBody"></div>
+    <div class="modal-foot"><button type="button" class="go" data-close="viewsModal">Close</button></div>
+  </div>
+</div>
+<div id="about" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <div class="tuto-back" data-close="about"></div>
+  <div class="modal-card">
+    <div class="eyebrow">Read this before drawing conclusions</div>
+    <h2 id="aboutTitle">Game or reality?</h2>
+    <p class="note"><b>Drop by Drop is a teaching tool, not a scientific tool.</b> It is meant to help understand how water moves through a landscape and to discuss land-use choices. Its figures are orders of magnitude for an imaginary valley: they predict nothing about a real watershed and must not be used as a numerical argument for or against a project.</p>
+    <h3>What is solid</h3>
+    <ul>
+      <li>Water is conserved: rain, evaporation, outflow to the sea and changes in storage balance out to within 0.1%.</li>
+      <li>The equations belong to the same family as those of simple hydrological models: soil and groundwater stores, infiltration capacity, surface flow using Manning's formula, groundwater transfers driven by level differences, evaporation depending on climate and land cover.</li>
+      <li>The direction of the effects is generally right: bare soil runs off, groundwater sustains the river in summer, pumping near a stream drains it, a reservoir evaporates.</li>
+    </ul>
+    <h3>The main differences from a real simulation</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Aspect</th><th>In the game</th><th>In a real study</th></tr></thead>
+      <tbody>
+        <tr><td>Data</td><td>Imaginary terrain; parameters chosen so that the effects show on screen</td><td>Measured relief, soils, geology, land cover and weather</td></tr>
+        <tr><td>Calibration</td><td>None: the model has never been compared with measurements</td><td>Parameters fitted to years of observed flows and groundwater levels, then checked against other years</td></tr>
+        <tr><td>Time</td><td>Seasons lasting a few days, stylised rainfall</td><td>Decades of real weather, at an hourly or daily time step</td></tr>
+        <tr><td>Space</td><td>250 m tiles; the river takes up a whole tile</td><td>Finer cells, real profile of the river bed and floodplain</td></tr>
+        <tr><td>Groundwater</td><td>A single uniform layer, very responsive, tuned mission by mission</td><td>Several geological layers, measured permeabilities, real boreholes</td></tr>
+        <tr><td>Soil and plants</td><td>One store per tile, fixed coefficients, very rough harvest</td><td>Soil water physics, crop growth, agronomic models</td></tr>
+        <tr><td>Water quality</td><td>An index that follows the water; no chemistry, no nitrate leaching to the groundwater</td><td>Nitrates, pesticides, sediments, reactions and degradation</td></tr>
+        <tr><td>Structures</td><td>Simplified dams and reservoirs, stylised filling rules</td><td>Real dimensions, gates, operating rules and permits</td></tr>
+        <tr><td>Recycled rain</td><td>An atmosphere gauge; half of the evaporation falls back on the spot</td><td>Regional climate models; the effect is small at the scale of a small watershed</td></tr>
+        <tr><td>Society and economy</td><td>A budget in credits</td><td>Real costs, uses, water rights, consultation</td></tr>
+        <tr><td>Uncertainty</td><td>A single answer, presented as clear-cut</td><td>Several climate scenarios and error margins</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Where the game stands</h3>
+    <p>From the simplest to the most complete: this game, a mock-up; lumped models that treat a watershed as a few stores (for example <a href="https://webgr.inrae.fr/outils/modeles-hydrologiques/modele-hydrologique-journalier-gr4j" target="_blank" rel="noopener">GR4J</a>, from INRAE); agricultural watershed models that track crops and water quality (for example <a href="https://swat.tamu.edu/" target="_blank" rel="noopener">SWAT</a>); detailed physically based models coupled with groundwater models (<a href="https://www.dhigroup.com/technologies/mikepoweredbydhi/mike-she" target="_blank" rel="noopener">MIKE SHE</a>, <a href="https://parflow.org/" target="_blank" rel="noopener">ParFlow</a>, <a href="https://www.usgs.gov/software/modflow-6-usgs-modular-hydrologic-model" target="_blank" rel="noopener">MODFLOW</a> from the USGS, <a href="https://www.brgm.fr/fr/logiciel/marthe-logiciel-modelisation-ecoulements-souterrains" target="_blank" rel="noopener">MARTHE</a> from BRGM). A well-calibrated model reproduces observed flows to within a few tens of percent; on a real watershed, the game's figures could be off by a factor of 2 or more, and some trade-offs could be reversed.</p>
+    <h3>How to use it</h3>
+    <ul>
+      <li>To understand mechanisms and ask the right questions: where does the water come from, where does it go, who is short of it, and when.</li>
+      <li>To lead a discussion, keeping in mind that the answers depend on the assumptions.</li>
+      <li>Not to settle a real project: only a study based on measured data, calibrated and checked, can do that.</li>
+    </ul>
+    <div class="modal-foot"><button type="button" class="go" data-close="about">Got it</button></div>
+  </div>
+</div>
+<div id="fin" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="finTitle">
+  <div class="tuto-back" data-close="fin"></div>
+  <div class="modal-card">
+    <canvas id="finDrops" aria-hidden="true"></canvas>
+    <div class="big">Well done!</div>
+    <h2 id="finTitle"></h2>
+    <p>You have followed water from the rain to the sea, and from the sea back to the clouds. Along the way, you saw that:</p>
+    <ul>
+      <li>the soil decides how rain is split between infiltration and runoff, and where you act matters as much as how much;</li>
+      <li>slowing water spreads floods out, but slow water rises higher;</li>
+      <li>building, draining or straightening moves the problem downstream;</li>
+      <li>a full soil no longer protects: you then need empty volume, in the right place;</li>
+      <li>water carries away what it crosses, and a strip of vegetation in the right place protects it;</li>
+      <li>the summer river is made of infiltrated winter rain;</li>
+      <li>river and groundwater are one and the same reservoir, shared by every use;</li>
+      <li>storing winter water has benefits and a cost, which depend on the year;</li>
+      <li>over dry years, no single solution is enough: you combine, with restraint.</li>
+    </ul>
+    <p class="note">Keep in mind that Drop by Drop is a teaching mock-up: the “Game or reality?” page explains what separates it from a real hydrological study.</p>
+    <div class="modal-foot"><button type="button" data-open-about="1">Game or reality?</button><button type="button" id="finSand">Continue in sandbox</button><button type="button" class="go" data-close="fin">Close</button></div>
+  </div>
+</div>
+<div id="tuto" hidden role="dialog" aria-modal="true" aria-labelledby="tutoTitle">
+  <div class="tuto-back"></div>
+  <div class="tuto-card">
+    <div id="tutoIll"></div>
+    <div class="eyebrow" id="tutoStep"></div>
+    <h2 id="tutoTitle"></h2>
+    <div id="tutoBody"></div>
+    <label class="tuto-off"><input type="checkbox" id="tutoOff"> Don't show at startup</label>
+    <div class="tuto-nav"><button id="tutoSkip">Close</button><span class="dots" id="tutoDots"></span><button id="tutoPrev">Previous</button><button id="tutoNext" class="go">Next</button></div>
+  </div>
+</div>
+
+<script>
+/*SIM*/
+</script>
+<script>
+(function(){
+"use strict";
+const s=Sim,{GW,GH,N,C,h,W,S,G,V,cov,sea,pump,dist,st,GMAX,DAQ}=s;
+const SEED=20261005, M3=s.DX*s.DX/1000;          // m³ par mm d'eau sur une case
+const $=id=>document.getElementById(id), fx=v=>v.toFixed(v<10?1:0), fx2=v=>v.toFixed(2);
+const kM3=v=>{const k=v*M3/1000;return k<1?"0":k<1000?Math.round(k)+" thousand m³":fx(k/1000)+" million m³"};
+const TOOLS=[{id:"inspect",name:"Probe",txt:"Click a tile: its card opens on the right, with the terrain's characteristics and its live state (surface water, speed, soil moisture, groundwater depth)."}]
+ .concat(C.map((c,i)=>({id:"c"+i,cov:i,name:c.name,txt:c.txt,cost:c.cost})))
+ .concat([{id:"dam",name:"Dam",cost:s.COST_UP,txt:"Click in the bottom of a valley: the dam builds itself across the flow, from one slope to the other, with a level crest. The preview shows its line (orange), the direction of the water (arrow) and the area the reservoir will flood (blue). It stops the flood from upstream, recharges the groundwater and evaporates in summer. The solid dam holds everything back until it overflows; the flood-control dam has a bottom outlet that lets normal flow through and only stores the top of the flood. Click an existing dam to remove it."},
+          {id:"up",name:"Embankment (+2 m)",cost:s.COST_UP,txt:"Raises painted tiles by 2 m, one by one. Useful for a levee along a bank; to block a valley, use the Dam tool instead."},
+          {id:"down",name:"Dig (−2 m)",cost:s.COST_DOWN,txt:"Lowers the ground by 2 m. A hollow collects passing runoff, and if it goes down to the groundwater, it fills from below."},
+          {id:"slow",name:"Hedges & meanders",cost:s.COST_SLOW,txt:"Slows water without changing the soil: hedges and banks across the slope, or meanders and vegetation in the river bed. Water arrives later, more spread out, and has time to soak in. In a field, a hedge takes a tenth of the area, but it shelters the neighbouring fields from the wind: +5% harvest around it, +8% between two hedges. In the river, slower water is also higher water. Paint over a tile again to remove the measure."},
+          {id:"fast",name:"Ditches & straightened bed",cost:0,txt:"Speeds water up: drainage ditches on the slopes, a straightened and dredged river bed. Water leaves the plot fast, and arrives just as fast downstream, at the same time as everything else."},
+          {id:"soil",name:"Living soil",cost:1,txt:"On a crop tile: cover crops between harvests, organic matter, less ploughing. The soil infiltrates better (+8 mm/h) and holds 20 mm more water for the crop. This is a cautious assumption: the real effect depends on the soil and on how much time it is given. Paint over a tile again to remove it."},
+          {id:"res",name:"Reservoir",cost:s.COST_RES,txt:"Paint a water reservoir: a lined basin 5 m deep. One tile is 6.25 ha and about 310,000 m³. Sealed off from the soil, it does not recharge the groundwater. During the filling season, boreholes pump the groundwater around it as long as it stays above a threshold; afterwards, it irrigates crops within 6 tiles. It receives rain, evaporates in the sun, and its water becomes more concentrated and warmer. Paint over a tile again to remove it."},
+          {id:"pump",name:"Pump",cost:s.COST_PUMP,txt:"Irrigates crops within 3 tiles. It first takes surface water from its own tile (river, reservoir), otherwise it draws from the groundwater. Click again to remove it."}]);
+let mode="mission", mi=0, phase="prep", ctx=null, lastHist=null, tal=null, verdict=null;
+const COST_ECR=10;
+let dams=[], damMap=new Int16Array(N), damH=4, damEcr=false, preview=null;
+let tool="inspect", brush=0, view="terrain", speed=1, playing=true, hover=-1, baseDirty=true, busy=false;
+let done={}; try{done=JSON.parse(localStorage.getItem("bv-missions")||"{}")||{}}catch(e){}
+const M=()=>MISSIONS[mi];
+
+/* ---------- déroulement ---------- */
+function tally(){let c=0,nt=0,cr=0,cr0=0;
+  for(let i=0;i<N;i++){ if(sea[i])continue;
+    if(cov[i]!==ctx.cov0[i]){c+=C[cov[i]].cost;if(cov[i]===4)nt++}
+    const d=(h[i]-ctx.h0[i])/2; c+=d>0?d*s.COST_UP:-d*s.COST_DOWN; if(pump[i])c+=s.COST_PUMP;
+    if(s.fr[i]!==ctx.fr0[i])c+=s.fr[i]===1?s.COST_SLOW:s.fr[i]===0?s.COST_UNFAST:0;
+    if(cov[i]===2)cr++; if(ctx.cov0[i]===2)cr0++ }
+  let np=0;for(let i=0;i<N;i++)np+=pump[i];
+  for(const d of dams)if(d.ori)c+=COST_ECR;
+  for(let i=0;i<N;i++){if(s.res[i])c+=s.COST_RES;if(s.soilv[i])c+=1}
+  return{cost:Math.round(c),newTown:nt,crops:cr,crops0:cr0,pumps:np}}
+let variant="normal";
+function SCR(){return st.script&&mode==="mission"?st.script:MISSIONS[mi].script}
+function scriptFor(m){if(!m.variants||variant!=="sec")return m.script;const sc=JSON.parse(JSON.stringify(m.script)),lim=(sc.fillUntil||0)*24;
+  sc.rain=sc.rain.map(r=>r[0]<lim?[r[0],Math.round(r[1]*0.5*10)/10,r[2]]:r);return sc}
+function loadMission(i){ if(busy)return; if(i!==mi)variant="normal"; closeModal("solModal",true); $("mhintbox").open=false; busy=true; mode="mission"; mi=i; phase="load"; lastHist=null; verdict=null; renderNav(); renderCard();
+  setTimeout(()=>{const m=M(); st.script=scriptFor(m); st.meteo="none"; s.generate(SEED,m.setup);
+    clearDams(); ctx={snap:s.snapshot(),cov0:cov.slice(),h0:h.slice(),fr0:s.fr.slice()};
+    s.runAll(); ctx.base=Object.assign({},st.m); ctx.baseHist=st.hist.slice();
+    s.restore(ctx.snap); s.resetRun(); st.etpDay=st.script.etp[0][1];
+    phase="prep"; tal=tally(); setSpeed(m.speed); baseDirty=true; busy=false;
+    buildTools(); setTool("inspect"); renderCard(); },40)}
+function loadSandbox(){ if(busy)return; mode="sandbox"; phase="free"; ctx=null; lastHist=null; verdict=null;
+  clearDams(); st.script=null; st.meteo=$("meteo").value; st.etpDay=+$("etp").value; s.generate(SEED); playing=true; setSpeed(1); baseDirty=true;
+  renderNav(); buildTools(); setTool("inspect"); renderCard(); }
+function launch(){ s.restore(ctx.snap); s.resetRun(); st.etpDay=SCR().etp[0][1]; phase="run"; playing=true; verdict=null; setTool("inspect"); renderCard(); }
+function backToPrep(){ if(st.hist.length>4)lastHist=st.hist.slice(); s.restore(ctx.snap); s.resetRun(); st.etpDay=SCR().etp[0][1]; phase="prep"; verdict=null; renderCard(); }
+function resetTerrain(){ clearDams(); for(let i=0;i<N;i++){if(s.res[i])s.setRes(i,0);s.soilv[i]=0} s.fr.set(ctx.fr0); cov.set(ctx.cov0); h.set(ctx.h0); for(let i=0;i<N;i++)if(pump[i])s.setPump(i,0); s.restore(ctx.snap); tal=tally(); baseDirty=true; renderCard(); }
+function applySolution(){ if(mode!=="mission"||phase==="load")return; if(phase!=="prep")backToPrep(); resetTerrain();
+  M().sol.apply(solOps((i,H,e)=>placeDam(i,H,e,true))); tal=tally(); baseDirty=true; isoDirty=true; renderCard();
+  closeModal("solModal"); $("tooltext").textContent="Solution applied: look at the map, then run the simulation to check it."}
+$("msolapply").addEventListener("click",applySolution);
+$("msolopen").addEventListener("click",()=>{const m=M();$("solTitle").textContent=m.name;$("solEyebrow").textContent="Solution · mission "+(mi+1);openModal("solModal")});
+document.querySelectorAll("[data-var]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.var===variant||busy)return;variant=b.dataset.var;loadMission(mi)}));
+let lastFocus=null, finShown=false;
+function openModal(id){lastFocus=document.activeElement;$(id).hidden=false;const b=$(id).querySelector(".go");if(b)b.focus({preventScroll:true});if(id==="fin")finDrops()}
+function closeModal(id,quiet){if($(id).hidden)return;$(id).hidden=true;if(!quiet&&lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+document.addEventListener("click",e=>{const c=e.target.closest("[data-close]");if(c)closeModal(c.dataset.close);if(e.target.closest("[data-open-about]")){closeModal("fin");openModal("about")}});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;let shut=false;document.querySelectorAll(".modal").forEach(m=>{if(!m.hidden){closeModal(m.id);shut=true}});if(!shut&&!$("probePop").hidden){closeProbe();shut=true}if(!shut)closeDrawer()});
+$("burger").addEventListener("click",()=>{$("drawer").classList.contains("open")?closeDrawer():openDrawer()});
+$("drClose").addEventListener("click",closeDrawer);$("drawerBack").addEventListener("click",closeDrawer);
+function buildViews(){const V=[["Terrain & water",LEG.t3],["Room for rain",LEG.sol],["Groundwater",LEG.nappe],["Speed",LEG.vit],["Quality",LEG.qual],
+  ["Hydrograph","At the top, rainfall (mm/h); at the bottom, the river's flow where it reaches the sea (m³/s). Dotted: the same weather without your changes. In missions, the curve from your previous attempt stays on screen."],
+  ["Groundwater curve","Below the hydrograph: the average groundwater level, with the reference dotted. If your curve drops below the reference, the groundwater has lost water because of your choices."],
+  ["3D map controls","With the “Probe” tool, drag to orbit around the valley and change the tilt; scroll wheel or pinch to zoom; right-click or Shift + drag to pan. The “Top” view, seen from above, is for painting tile by tile."]];
+  $("vwBody").innerHTML=V.map(v=>"<h3>"+v[0]+"</h3><p>"+v[1]+"</p>").join("")}
+$("drawer").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;closeDrawer();
+  if(a==="legend")openModal("legendModal");else if(a==="views"){buildViews();openModal("viewsModal")}else if(a==="tuto")tutoShow(0);else if(a==="about")openModal("about")});
+$("openLegend").addEventListener("click",()=>openModal("legendModal"));
+$("finSand").addEventListener("click",()=>{closeModal("fin");loadSandbox()});
+function finDrops(){const c=$("finDrops"),w=c.clientWidth,hh=150;c.width=Math.round(w*dpr);c.height=Math.round(hh*dpr);const g=c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
+  const col=css("--water"),drops=[];for(let k=0;k<46;k++)drops.push({x:Math.random()*w,y:-Math.random()*hh,v:1.2+Math.random()*2.4,r:2.5+Math.random()*3.5});
+  const paint=()=>{g.clearRect(0,0,w,hh);g.fillStyle=col;for(const d of drops){g.globalAlpha=0.35+0.4*(d.r/6);g.beginPath();g.moveTo(d.x,d.y-d.r*1.8);g.quadraticCurveTo(d.x+d.r,d.y,d.x,d.y+d.r);g.quadraticCurveTo(d.x-d.r,d.y,d.x,d.y-d.r*1.8);g.fill()}g.globalAlpha=1};
+  if(reduce){for(const d of drops)d.y=Math.random()*hh*0.8;paint();return}
+  let n=0;const tick=()=>{if($("fin").hidden||n++>420)return;for(const d of drops){d.y+=d.v;if(d.y>hh+8&&n<300){d.y=-10;d.x=Math.random()*w}}paint();requestAnimationFrame(tick)};tick()}
+function checkAllDone(){if(!MISSIONS.every(x=>done[x.id]))return;let seen=finShown;try{seen=seen||!!localStorage.getItem("gag-fin")}catch(e){}
+  if(seen)return;finShown=true;try{localStorage.setItem("gag-fin","1")}catch(e){}
+  $("finTitle").textContent="You have completed all "+MISSIONS.length+" Drop by Drop missions";setTimeout(()=>openModal("fin"),900)}
+function finish(){ phase="done"; st.m.t50=s.half(); st.m.harvest=s.harvest(); st.m.gEnd=s.gAvg(); const m=M(), res=m.obj.map(o=>o.ok(st.m,ctx.base,tal)); verdict={res,win:res.every(Boolean)};
+  if(verdict.win){done[m.id]=1;try{localStorage.setItem("bv-missions",JSON.stringify(done))}catch(e){}checkAllDone()}
+  renderNav(); renderCard(); }
+
+function renderNav(){const nav=$("nav");nav.innerHTML="";
+  MISSIONS.forEach((m,i)=>{const b=document.createElement("button");b.type="button";b.className="dr-item";b.setAttribute("aria-current",mode==="mission"&&mi===i);
+    b.innerHTML='<span class="n">'+(i+1)+'</span><span class="nm">'+m.name+'</span><span class="ck">'+(done[m.id]?'<span title="Mission complete">✓</span>':"")+'</span><span class="th">'+m.theme+'</span>';
+    b.addEventListener("click",()=>{closeDrawer();loadMission(i)});nav.appendChild(b)});
+  const sb=document.createElement("button");sb.type="button";sb.className="dr-item plain";sb.setAttribute("aria-current",mode==="sandbox");
+  sb.innerHTML='<span class="n">∞</span><span class="nm">Sandbox</span>';sb.addEventListener("click",()=>{closeDrawer();loadSandbox()});nav.appendChild(sb);
+  const nd=MISSIONS.filter(x=>done[x.id]).length;$("drProgTxt").textContent=nd+" / "+MISSIONS.length+" completed";$("drProgBar").style.width=nd/MISSIONS.length*100+"%"}
+function openDrawer(){const d=$("drawer");d.removeAttribute("inert");d.classList.add("open");$("drawerBack").hidden=false;$("burger").setAttribute("aria-expanded","true");
+  const cur=d.querySelector('[aria-current="true"]')||d.querySelector("button");setTimeout(()=>cur&&cur.focus({preventScroll:true}),30)}
+function closeDrawer(){const d=$("drawer");if(!d.classList.contains("open"))return;d.classList.remove("open");d.setAttribute("inert","");$("drawerBack").hidden=true;$("burger").setAttribute("aria-expanded","false");$("burger").focus({preventScroll:true})}
+function btn(label,fn,cls){const b=document.createElement("button");b.textContent=label;if(cls)b.className=cls;b.addEventListener("click",fn);return b}
+function renderCard(){
+  const sand=mode==="sandbox", act=$("mact"); act.innerHTML="";
+  $("sandbar").hidden=!sand; $("mobj").hidden=$("mbudget").hidden=$("mhintbox").hidden=$("msolopen").hidden=$("mmeteo").hidden=sand; $("mverdict").hidden=true;
+  if(sand){ $("meyebrow").textContent="Free mode"; $("mname").textContent="Sandbox";
+    $("mbrief").textContent="All the tools, no budget and no goals. Trigger rain yourself or let the weather run, and watch what each change does to the hydrograph.";
+    const p=btn(playing?"Pause":"Resume",()=>{playing=!playing;renderCard()});act.appendChild(p); return }
+  const m=M(); $("meyebrow").textContent="Mission "+(mi+1)+" of "+MISSIONS.length+" · "+m.theme; $("mname").textContent=m.name;
+  $("mbrief").textContent=m.brief; $("mvariant").hidden=!m.variants; document.querySelectorAll("[data-var]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.var===variant)); $("mmeteo").textContent="Set weather: "+m.meteo+"."; $("mhint").textContent=m.hint; $("msol").textContent=m.sol.txt;
+  if(phase==="load"){ $("mobj").innerHTML='<li><span class="st">…</span><span>Computing the reference situation, with no changes at all</span></li>'; $("mbudget").hidden=true; return }
+  renderObjectives();
+  if(phase==="prep"){ act.appendChild(btn("Run the simulation",launch,"go")); act.appendChild(btn("Back to the original terrain",resetTerrain));
+    const n=document.createElement("span");n.className="legend";n.textContent="Shape the map, then run: the weather plays out and the goals are checked at the end.";act.appendChild(n) }
+  else if(phase==="run"){ act.appendChild(btn(playing?"Pause":"Resume",()=>{playing=!playing;renderCard()})); act.appendChild(btn("Stop and edit",backToPrep)) }
+  else if(phase==="done"){ const v=$("mverdict"); v.hidden=false; v.className=verdict.win?"win":"lose";
+    $("mvtitle").textContent=verdict.win?"Mission complete":"Goals not met";
+    $("mvtext").textContent=verdict.win?m.learn:"Look at the hydrograph to see where your curve departs from the reference, then adjust. "+m.hint;
+    const x=[];const mm=st.m;
+    if(mm.resIn>0){const fw=s.fillWins(SCR())[0],k=Math.min(st.hist.length,ctx.baseHist.length,fw[1]*48)-1;
+      if(k>0){let pumped=0;const dO=ctx.baseHist[k].o-st.hist[k].o,dG=(ctx.baseHist[k].g-st.hist[k].g)*GMAX*st.nLand;
+        const p1=Math.max(1,dO+dG);x.push("Where the pumped water came from during the first filling: about "+Math.round(Math.max(0,dO)/p1*100)+"% is missing from the river, which carried less water to the sea, and "+Math.round(Math.max(0,dG)/p1*100)+"% is missing from the groundwater, compared with the reference.")}
+      const tot=mm.resIn+mm.resRain;x.push("Reservoir: "+kM3(mm.resIn)+" pumped from the groundwater during filling, "+kM3(mm.resRain)+" of rain; "+kM3(mm.resEvap)+" evaporated ("+Math.round(mm.resEvap/tot*100)+"%), "+kM3(mm.resOut)+" used for irrigation, "+kM3(st.res.V)+" left.");
+      x.push("Quality: the stored water rose to "+Math.round(mm.resCmax)+" mg/L (starting at "+s.CN+") as it evaporated, and it stayed "+Math.round(mm.algae)+" days stagnant in the heat, which favours algae.")}
+    if(mm.nWin&&ctx.base.nWin){const a=mm.qWin/mm.nWin,b0=ctx.base.qWin/ctx.base.nWin;x.push("Average river flow during the winter: "+fx(a)+" m³/s, versus "+fx(b0)+" without changes ("+(a<b0?"−":"+")+Math.abs(Math.round((a/b0-1)*100))+"%).")}
+    if(st.m.evapOpen>ctx.base.evapOpen*1.5+200)x.push("Open water evaporated "+kM3(st.m.evapOpen)+", versus "+kM3(ctx.base.evapOpen)+" without changes.");
+    if(st.m.pumpW+st.m.pumpG>0)x.push("Pumped: "+kM3(st.m.pumpW)+" from the river, "+kM3(st.m.pumpG)+" from the groundwater.");
+    $("mvextra").textContent=x.join("\n"); $("mvextra").hidden=!x.length;
+    act.appendChild(btn("Edit and try again",backToPrep,verdict.win?"":"go"));
+    if(verdict.win&&mi<MISSIONS.length-1)act.appendChild(btn("Next mission",()=>loadMission(mi+1),"go"));
+    if(verdict.win&&mi===MISSIONS.length-1)act.appendChild(btn("Continue in sandbox",loadSandbox,"go")) }
+}
+function renderObjectives(){ const m=M(), ul=$("mobj"); let html="";
+  m.obj.forEach((o,k)=>{ let cls="",mark="·",cur="";
+    if(phase==="done"){cls=verdict.res[k]?"ok":"ko";mark=verdict.res[k]?"✓":"✗";cur=o.cur(st.m,ctx.base,tal)}
+    else if(o.live){const ok=o.ok(st.m,ctx.base,tal);cls=ok?"ok":"";mark=ok?"✓":"·";cur=o.cur(st.m,ctx.base,tal)}
+    else if(phase==="run")cur=o.cur(st.m,ctx.base,tal);
+    else cur="reference: "+o.cur(ctx.base,ctx.base,tal).split("· reference ")[1];
+    html+='<li class="'+cls+'"><span class="st">'+mark+"</span><span>"+o.txt+'</span><span class="cur">'+cur+"</span></li>" });
+  ul.innerHTML=html;
+  $("mbudtxt").textContent="Budget: "+tal.cost+" / "+m.budget+" credits"; $("mbudbar").style.width=Math.min(100,tal.cost/m.budget*100)+"%"; }
+
+/* ---------- rendu de la carte ---------- */
+const cv=$("map"),cx2=cv.getContext("2d"),base=document.createElement("canvas"),bctx=base.getContext("2d");
+let ts=16,dpr=1;
+// sur grand écran, la carte laisse la place aux commandes placées dessous (vues, légende, 3D/plan, rotation)
+function mapRoom(){if(window.innerWidth<=940)return 1e9;const top=$("mapbox").getBoundingClientRect().top+window.scrollY;return Math.max(320,window.innerHeight-top-118)}
+function resize(){const bw=$("mapbox").clientWidth,room=mapRoom();ts=Math.max(6,Math.min(Math.floor(bw/GW),Math.floor(room/GH)));dpr=window.devicePixelRatio||1;
+  cv.style.width=ts*GW+"px";cv.style.height=ts*GH+"px";cv.width=base.width=Math.round(ts*GW*dpr);cv.height=base.height=Math.round(ts*GH*dpr);baseDirty=true;
+  IW=Math.max(280,$("mapbox").clientWidth);IH=Math.round(Math.min(IW*0.68,640,room));iso.style.height=IH+"px";iso.width=Math.round(IW*dpr);iso.height=Math.round(IH*dpr);fit();isoDirty=true;
+  const hc=$("hydro");hc.width=Math.round(hc.clientWidth*dpr);hc.height=Math.round(190*dpr);const nc=$("ncurve");nc.width=Math.round(nc.clientWidth*dpr);nc.height=Math.round(70*dpr)}
+function drawBase(){const c=bctx;c.setTransform(dpr,0,0,dpr,0,0);
+  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const i=y*GW+x,px=x*ts,py=y*ts;
+    if(sea[i]){c.fillStyle="rgb(74,128,172)";c.fillRect(px,py,ts+.5,ts+.5);continue}
+    const col=C[cov[i]].col,hl=x>0?h[i-1]:h[i],hr=x<GW-1?h[i+1]:h[i],hu=y>0?h[i-GW]:h[i],hd=sea[i+GW]?h[i]:h[i+GW];
+    const sh=1+Math.max(-.28,Math.min(.28,(hl-hr)*.05+(hu-hd)*.05))+(h[i]-20)*.004;
+    c.fillStyle="rgb("+Math.min(255,col[0]*sh|0)+","+Math.min(255,col[1]*sh|0)+","+Math.min(255,col[2]*sh|0)+")";
+    c.fillRect(px,py,ts+.5,ts+.5);
+    if(ts>=10){const k=cov[i],u=ts/8;
+      if(k===0){c.fillStyle="rgba(28,66,44,.6)";c.beginPath();c.arc(px+u*2.5,py+u*3,u*1.4,0,7);c.arc(px+u*5.6,py+u*5.3,u*1.6,0,7);c.fill()}
+      else if(k===2){if(s.soilv[i]){c.fillStyle="rgba(80,140,50,.6)";c.fillRect(px+u,py+u*1.2,ts-2*u,u*.6);c.fillRect(px+u,py+u*3.7,ts-2*u,u*.6);c.fillRect(px+u,py+u*6.2,ts-2*u,u*.6)}c.fillStyle="rgba(120,96,30,.45)";c.fillRect(px+u,py+u*2.4,ts-2*u,u*.7);c.fillRect(px+u,py+u*5,ts-2*u,u*.7)}
+      else if(k===4){c.fillStyle="rgba(70,66,76,.75)";c.fillRect(px+u,py+u,u*2.4,u*2.4);c.fillRect(px+u*4.4,py+u*1.2,u*2.4,u*2);c.fillRect(px+u*1.4,py+u*4.4,u*2,u*2.4);c.fillRect(px+u*4.4,py+u*4.2,u*2.6,u*2.6)}
+      else if(k===5){c.fillStyle="rgba(30,80,90,.6)";c.fillRect(px+u*2,py+u*2,u*.7,u*2);c.fillRect(px+u*5,py+u*4,u*.7,u*2);c.fillRect(px+u*3.5,py+u*5,u*.7,u*1.6)}
+      else if(k===3){c.fillStyle="rgba(110,80,50,.4)";c.fillRect(px+u*2,py+u*3,u,u);c.fillRect(px+u*5,py+u*5,u,u)}}
+    if(s.fr[i]===1){c.strokeStyle="rgba(16,54,28,.95)";c.lineWidth=Math.max(1.5,ts/7);c.beginPath();c.moveTo(px+1,py+ts*.68);c.lineTo(px+ts*.33,py+ts*.32);c.lineTo(px+ts*.66,py+ts*.68);c.lineTo(px+ts-1,py+ts*.32);c.stroke()}
+    else if(s.fr[i]===2){c.strokeStyle="rgba(240,248,255,.9)";c.lineWidth=1.3;c.beginPath();c.moveTo(px+ts/2,py+1);c.lineTo(px+ts/2,py+ts-1);c.stroke()}
+    if(ctx){const dh=h[i]-ctx.h0[i]; if(dh!==0){c.strokeStyle=dh>0?"rgba(60,40,20,.9)":"rgba(20,50,90,.9)";c.lineWidth=1.5;c.strokeRect(px+1,py+1,ts-2,ts-2)}}
+  }
+  c.strokeStyle="rgba(120,66,20,.42)";c.lineWidth=1;c.beginPath();
+  for(let y=0;y<GH-2;y++)for(let x=0;x<GW;x++){const i=y*GW+x,l=Math.floor(h[i]/5);
+    if(x<GW-1&&Math.floor(h[i+1]/5)!==l){c.moveTo((x+1)*ts,y*ts);c.lineTo((x+1)*ts,(y+1)*ts)}
+    if(y<GH-3&&Math.floor(h[i+GW]/5)!==l){c.moveTo(x*ts,(y+1)*ts);c.lineTo((x+1)*ts,(y+1)*ts)}}
+  c.stroke();baseDirty=false}
+const mix=(a,b,k)=>"rgb("+(a[0]+(b[0]-a[0])*k|0)+","+(a[1]+(b[1]-a[1])*k|0)+","+(a[2]+(b[2]-a[2])*k|0)+")";
+const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function draw(){ if(baseDirty)drawBase(); const c=cx2;
+  c.setTransform(1,0,0,1,0,0);c.drawImage(base,0,0);c.setTransform(dpr,0,0,dpr,0,0);
+  for(let y=0;y<GH-2;y++)for(let x=0;x<GW;x++){const i=y*GW+x,px=x*ts,py=y*ts;
+    if(view==="sol"){c.fillStyle=roomCol(i);c.fillRect(px,py,ts+.5,ts+.5)}
+    else if(view==="nappe"){const k=G[i]/GMAX;c.fillStyle=mix([226,208,170],[30,78,150],k);c.fillRect(px,py,ts+.5,ts+.5)}
+    const w=W[i];
+    if(view==="vit"){c.fillStyle="rgba(18,26,28,.62)";c.fillRect(px,py,ts+.5,ts+.5);
+      if(w>0.5&&V[i]>0.002){const k=Math.max(0,Math.min(1,(Math.log10(V[i])+2.3)/2.5));c.fillStyle=k<.5?mix([255,240,170],[244,150,50],k*2):mix([244,150,50],[200,30,60],(k-.5)*2);c.fillRect(px,py,ts+.5,ts+.5)}}
+    else if(view==="qual"){c.fillStyle="rgba(18,26,28,.5)";c.fillRect(px,py,ts+.5,ts+.5);
+      if(w>0.5){const k=Math.min(1,s.L[i]/w/120);c.fillStyle=k<.5?mix([96,170,230],[176,160,70],k*2):mix([176,160,70],[120,44,30],(k-.5)*2);c.fillRect(px,py,ts+.5,ts+.5)}}
+    else if(w>0.5){const a=Math.min(.93,Math.log10(w/0.8+1)/2.3)*(view==="terrain"?1:.55);
+      c.fillStyle=w>600?"rgba(24,70,140,"+a+")":"rgba(40,112,190,"+a+")";c.fillRect(px,py,ts+.5,ts+.5)}
+    if(view==="terrain"){
+      if(cov[i]===4&&w>s.FLOOD){c.strokeStyle="#d8281c";c.lineWidth=2;c.strokeRect(px+1.5,py+1.5,ts-3,ts-3)}
+      else if(cov[i]===2&&S[i]<C[2].cap*.25){c.fillStyle="#b4441a";c.beginPath();c.arc(px+ts/2,py+ts/2,Math.max(1.5,ts/7),0,7);c.fill()}}
+    if(pump[i]){c.fillStyle="#fff";c.beginPath();c.arc(px+ts/2,py+ts/2,ts*.36,0,7);c.fill();c.fillStyle="#1b2a4a";c.beginPath();c.arc(px+ts/2,py+ts/2,ts*.22,0,7);c.fill()}
+  }
+  if(view==="qual"||(mode==="mission"&&M().quality)){const k=st.cap,px=(k%GW+.5)*ts,py=((k/GW|0)+.5)*ts,r=ts*.42;c.fillStyle="#fff";c.strokeStyle="#16242c";c.lineWidth=1.5;c.beginPath();c.moveTo(px,py-r);c.lineTo(px+r,py);c.lineTo(px,py+r);c.lineTo(px-r,py);c.closePath();c.fill();c.stroke()}
+  if(view==="vit"&&!reduce)drawParts(c,(x,y)=>[x*ts,y*ts]);
+  if(st.rain.left>0&&!reduce&&phase!=="prep"&&view!=="vit"){c.strokeStyle="rgba(235,244,255,.55)";c.lineWidth=1;c.beginPath();
+    const n=Math.min(260,st.rain.int*6),Wp=ts*GW,Hp=ts*(GH-2);
+    for(let k=0;k<n;k++){const x=Math.random()*Wp,y=Math.random()*Hp;c.moveTo(x,y);c.lineTo(x-3,y+8)}c.stroke()}
+  for(let i=0;i<N;i++)if(s.res[i]){const px=(i%GW)*ts,py=(i/GW|0)*ts,nR=s.res.reduce((a,v)=>a+v,0)||1,f=Math.max(0,Math.min(1,st.res.V/(nR*s.RES_D)));c.fillStyle="rgb(150,142,126)";c.fillRect(px,py,ts+.5,ts+.5);c.fillStyle="rgb(58,66,74)";c.fillRect(px+2,py+2,ts-4,ts-4);if(f>0.005){c.globalAlpha=0.35+0.65*f;c.fillStyle="rgb(52,120,196)";c.fillRect(px+2,py+2,ts-4,ts-4);c.globalAlpha=1}}
+  for(let i=0;i<N;i++)if(damMap[i]){const px=(i%GW)*ts,py=(i/GW|0)*ts;c.fillStyle="rgb(170,168,160)";c.fillRect(px,py,ts+.5,ts+.5);c.fillStyle="#7d7b74";
+    const dd=dams[damMap[i]-1];if(dd.along)c.fillRect(px,py+ts*.42,ts,ts*.16);else c.fillRect(px+ts*.42,py,ts*.16,ts);
+    if(dd.oriTile===i){c.fillStyle="rgb(40,112,190)";if(dd.along)c.fillRect(px+ts*.36,py+ts*.3,ts*.28,ts*.4);else c.fillRect(px+ts*.3,py+ts*.36,ts*.4,ts*.28)}}
+  if(preview&&tool==="dam"&&!damMap[hover]){const p=preview;if(p.ok){c.fillStyle="rgba(30,110,230,.55)";for(const j of p.up)c.fillRect((j%GW)*ts,(j/GW|0)*ts,ts,ts)}
+    c.strokeStyle=p.ok?"#f08c1a":"#e0301e";c.lineWidth=2.5;for(const j of p.line)c.strokeRect((j%GW)*ts+1.5,(j/GW|0)*ts+1.5,ts-3,ts-3);
+    const cx0=(hover%GW+.5)*ts,cy0=((hover/GW|0)+.5)*ts;c.strokeStyle="#fff";c.lineWidth=3;c.beginPath();c.moveTo(cx0-p.dn[0]*ts,cy0-p.dn[1]*ts);c.lineTo(cx0+p.dn[0]*ts*1.6,cy0+p.dn[1]*ts*1.6);c.stroke()}
+  else if(hover>=0){c.strokeStyle="#fff";c.lineWidth=1.5;const r=tool==="pump"?3:(brush&&tool!=="inspect"?1:0);
+    if(tool==="pump")c.setLineDash([4,3]);
+    c.strokeRect((hover%GW-r)*ts+.5,((hover/GW|0)-r)*ts+.5,ts*(2*r+1)-1,ts*(2*r+1)-1);c.setLineDash([])}
+  if(pin>=0){c.strokeStyle="#f2c230";c.lineWidth=2.5;c.strokeRect((pin%GW)*ts+1,((pin/GW|0))*ts+1,ts-2,ts-2)}
+}
+
+// traceurs : ils avancent à la vitesse de l'eau de leur case, dans le sens de la plus grande pente de la surface de l'eau
+const parts=[];for(let k=0;k<380;k++)parts.push({x:0,y:0,life:0});
+let stepped=0;
+function drawParts(c,pr){c.strokeStyle="rgba(255,255,255,.9)";c.fillStyle="#fff";c.lineWidth=1.2;c.beginPath();
+  for(const p of parts){
+    if(p.life<=0){for(let t=0;t<5;t++){const i=(Math.random()*GW*(GH-2))|0;if(V[i]>0.004&&W[i]>1){p.x=i%GW+Math.random();p.y=(i/GW|0)+Math.random();p.life=30+Math.random()*90;break}} if(p.life<=0)continue}
+    const xi=p.x|0,yi=p.y|0; if(xi<0||yi<0||xi>=GW||yi>=GH-2){p.life=0;continue}
+    const i=yi*GW+xi,v=V[i]; if(v<0.004||W[i]<0.5){p.life=0;continue}
+    const Hi=h[i]+W[i]/1000; let best=0,ux=0,uy=0,d;
+    if(xi>0){d=Hi-h[i-1]-W[i-1]/1000;if(d>best){best=d;ux=-1;uy=0}}
+    if(xi<GW-1){d=Hi-h[i+1]-W[i+1]/1000;if(d>best){best=d;ux=1;uy=0}}
+    if(yi>0){d=Hi-h[i-GW]-W[i-GW]/1000;if(d>best){best=d;ux=0;uy=-1}}
+    d=Hi-(sea[i+GW]?0:h[i+GW]+W[i+GW]/1000);if(d>best){best=d;ux=0;uy=1}
+    if(best<=0){p.life=0;continue}
+    const mv=Math.min(0.9,v*2.4*stepped),nx=p.x+ux*mv,ny=p.y+uy*mv;
+    const a=pr(p.x,p.y),b=pr(nx,ny);c.rect(a[0]-1,a[1]-1,2,2);c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);p.x=nx;p.y=ny;if(stepped)p.life--}
+  c.fill();c.stroke()}
+
+/* ---------- vue 3D isométrique ----------
+   Rendu au peintre : les cases sont triées de la plus lointaine à la plus proche selon l'angle de la caméra,
+   puis chacune dessine ses parois visibles, son dessus et ses objets (arbres, maisons, roseaux...). */
+const iso=$("iso"); let GX=iso.getContext("2d");
+const cam={th:-0.62,ph:0.78,S:10,px:0,py:0,auto:true,fitS:10};
+const VZ=0.07, ZB=-3.5*VZ;                       // exagération verticale (case par mètre) et socle du diorama
+let IW=600,IH=400,cth=1,sth=0,sph=1,cph=0,vf=1,_x=0,_y=0,ordTh=null,litDirty=true,isoDirty=true,view3d=true;
+const ord=new Int32Array(N), QX=new Float32Array(N*4), QY=new Float32Array(N*4), LIT=new Float32Array(N);
+function setCam(){cth=Math.cos(cam.th);sth=Math.sin(cam.th);sph=Math.sin(cam.ph);cph=Math.cos(cam.ph);vf=0.35+0.65*cph}
+function P(x,y,z){const dx=x-GW/2,dy=y-GH/2;_x=IW/2+cam.px+(dx*cth-dy*sth)*cam.S;_y=IH/2+cam.py+((dx*sth+dy*cth)*sph-z*cph)*cam.S}
+const zt=i=>sea[i]?-0.3*VZ:h[i]*VZ;
+const hash=(i,k)=>{let v=Math.imul(i+1,2654435761)^Math.imul(k+7,1597334677);v^=v>>>15;v=Math.imul(v,2246822519);v^=v>>>13;return(v>>>0)/4294967296};
+const rgb=(c,k)=>"rgb("+Math.min(255,c[0]*k|0)+","+Math.min(255,c[1]*k|0)+","+Math.min(255,c[2]*k|0)+")";
+let hMax=60;
+function fit(){setCam();let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;            // cadre l'emprise réelle du diorama, socle et sommets compris
+  for(const x of [0,GW])for(const y of [0,GH])for(const z of [ZB,hMax*VZ]){const dx=x-GW/2,dy=y-GH/2,u=dx*cth-dy*sth,v=(dx*sth+dy*cth)*sph-z*cph;
+    if(u<x0)x0=u;if(u>x1)x1=u;if(v<y0)y0=v;if(v>y1)y1=v}
+  cam.fitS=Math.min(IW*0.96/(x1-x0),IH*0.94/(y1-y0)); if(cam.auto){cam.S=cam.fitS;cam.px=-(x0+x1)/2*cam.S;cam.py=-(y0+y1)/2*cam.S}}
+function sortOrder(){ if(ordTh===cam.th)return; ordTh=cam.th; const key=new Float32Array(N),idx=[];
+  for(let i=0;i<N;i++){key[i]=((i%GW)+.5-GW/2)*sth+(((i/GW)|0)+.5-GH/2)*cth;idx.push(i)}
+  idx.sort((a,b)=>key[a]-key[b]); ord.set(idx) }
+function computeLit(){ hMax=1;for(let i=0;i<N;i++)if(!sea[i]&&h[i]>hMax)hMax=h[i]; const L=[-0.42,-0.58,0.7],ln=Math.hypot(L[0],L[1],L[2]);
+  for(let i=0;i<N;i++){ if(sea[i]){LIT[i]=1;continue} const x=i%GW,y=i/GW|0;
+    const hW=x>0&&!sea[i-1]?h[i-1]:h[i],hE=x<GW-1&&!sea[i+1]?h[i+1]:h[i],hN=y>0?h[i-GW]:h[i],hS=!sea[i+GW]?h[i+GW]:h[i];
+    const gx=(hE-hW)/2*VZ,gy=(hS-hN)/2*VZ,nl=Math.hypot(gx,gy,1),d=(-gx*L[0]-gy*L[1]+L[2])/nl/ln;
+    LIT[i]=Math.min(1.12,0.62+0.5*Math.max(0,d)) } litDirty=false; fit() }
+function quad(ax,ay,bx,by,cx,cy,dx,dy){GX.beginPath();GX.moveTo(ax,ay);GX.lineTo(bx,by);GX.lineTo(cx,cy);GX.lineTo(dx,dy);GX.closePath()}
+
+/* objets : chacun est dessiné au pied de sa position (x, y, z) dans la case */
+function tree(x,y,z,r,cone){P(x,y,z);const S=cam.S,bx=_x,by=_y,k=0.8+0.4*r;
+  GX.fillStyle="#5b3f24";GX.fillRect(bx-0.025*S,by-0.16*S*vf*k,0.05*S,0.16*S*vf*k);
+  if(cone){GX.fillStyle=r<.5?"#2c5a36":"#336a3e";GX.beginPath();GX.moveTo(bx,by-0.62*S*vf*k);GX.lineTo(bx-0.15*S*k,by-0.1*S*vf*k);GX.lineTo(bx+0.15*S*k,by-0.1*S*vf*k);GX.closePath();GX.fill()}
+  else{const cy=by-0.32*S*vf*k,rr=0.17*S*k;GX.fillStyle=r<.5?"#3f7a43":"#4b8a49";GX.beginPath();GX.arc(bx,cy,rr,0,7);GX.fill();
+    GX.fillStyle="rgba(170,215,140,.35)";GX.beginPath();GX.arc(bx-rr*.35,cy-rr*.35,rr*.45,0,7);GX.fill()}}
+function box(x0,y0,x1,y1,z0,z1,wall,roof){const f=[];
+  if(sth>0)f.push([x1,y0,x1,y1,0.78]);else f.push([x0,y1,x0,y0,0.9]);
+  if(cth>0)f.push([x1,y1,x0,y1,0.68]);else f.push([x0,y0,x1,y0,0.95]);
+  for(const q of f){P(q[0],q[1],z0);const ax=_x,ay=_y;P(q[2],q[3],z0);const bx=_x,by=_y;P(q[2],q[3],z1);const cx=_x,cy=_y;P(q[0],q[1],z1);
+    quad(ax,ay,bx,by,cx,cy,_x,_y);GX.fillStyle=rgb(wall,q[4]);GX.fill()}
+  P(x0,y0,z1);const ax=_x,ay=_y;P(x1,y0,z1);const bx=_x,by=_y;P(x1,y1,z1);const cx=_x,cy=_y;P(x0,y1,z1);
+  quad(ax,ay,bx,by,cx,cy,_x,_y);GX.fillStyle=roof;GX.fill()}
+function line(x0,y0,x1,y1,z,col,w){P(x0,y0,z);GX.beginPath();GX.moveTo(_x,_y);P(x1,y1,z);GX.lineTo(_x,_y);GX.strokeStyle=col;GX.lineWidth=w;GX.stroke()}
+function drawCover(k,i,x,y,z){const S=cam.S, det=S>=9;
+  if(k===0){const n=det?3:1;for(let t=0;t<n;t++){const r=hash(i,t);tree(x+0.18+0.64*hash(i,t+10),y+0.18+0.64*hash(i,t+20),z,r,r>.62)}}
+  else if(k===1&&det){GX.strokeStyle="#5f8c42";GX.lineWidth=Math.max(1,S*0.035);GX.beginPath();
+    for(let t=0;t<4;t++){P(x+0.15+0.7*hash(i,t),y+0.15+0.7*hash(i,t+9),z);GX.moveTo(_x-0.04*S,_y-0.08*S*vf);GX.lineTo(_x,_y);GX.lineTo(_x+0.04*S,_y-0.08*S*vf)}GX.stroke();
+    if(hash(i,30)<.45){P(x+0.2+0.6*hash(i,31),y+0.2+0.6*hash(i,32),z);GX.fillStyle=hash(i,33)<.5?"#f4e58a":"#ffffff";GX.beginPath();GX.arc(_x,_y-0.03*S,Math.max(1,S*0.025),0,7);GX.fill()}}
+  else if(k===2){if(s.soilv[i]){for(let r=0.08;r<0.95;r+=0.28)line(x+0.08,y+r,x+0.92,y+r,z,"#6f9a3c",Math.max(1,S*0.1))}
+    for(let r=0.22;r<0.9;r+=0.28)line(x+0.1,y+r,x+0.9,y+r,z,"#a37f2a",Math.max(1,S*0.07));
+    if(det){GX.fillStyle="#d9b64a";for(let t=0;t<3;t++){P(x+0.2+0.6*hash(i,t),y+0.36+0.28*(t%2),z);GX.fillRect(_x-S*0.02,_y-S*0.06*vf,S*0.04,S*0.06*vf)}}}
+  else if(k===3&&det){GX.fillStyle="#8a7058";for(let t=0;t<2;t++){P(x+0.2+0.6*hash(i,t),y+0.2+0.6*hash(i,t+5),z);GX.beginPath();GX.ellipse(_x,_y,S*0.05,S*0.035*sph,0,0,7);GX.fill()}
+    GX.strokeStyle="#8f6d4d";GX.lineWidth=1;GX.beginPath();P(x+0.25,y+0.6,z);GX.moveTo(_x,_y);P(x+0.45,y+0.5,z);GX.lineTo(_x,_y);P(x+0.6,y+0.72,z);GX.lineTo(_x,_y);GX.stroke()}
+  else if(k===4){const r=hash(i,1),hb=0.22+0.3*hash(i,2),roof=r<.55?"#b5583c":"#6f7a86",wall=[232,226,214];
+    if(hash(i,3)<.5)box(x+0.18,y+0.2,x+0.82,y+0.8,z,z+hb,wall,roof);
+    else{box(x+0.12,y+0.12,x+0.48,y+0.52,z,z+hb,wall,roof);box(x+0.52,y+0.48,x+0.9,y+0.88,z,z+0.18+0.22*hash(i,4),wall,hash(i,5)<.5?"#b5583c":"#8b5e4a")}}
+  else if(k===5){GX.fillStyle="#7fb7c6";for(let t=0;t<(det?2:1);t++){P(x+0.25+0.5*hash(i,t),y+0.25+0.5*hash(i,t+4),z);GX.beginPath();GX.ellipse(_x,_y,S*0.16,S*0.16*sph,0,0,7);GX.fill()}
+    if(det){GX.strokeStyle="#557a35";GX.lineWidth=Math.max(1,S*0.03);GX.beginPath();const tips=[];
+      for(let t=0;t<5;t++){P(x+0.12+0.76*hash(i,t+11),y+0.12+0.76*hash(i,t+17),z);const hgt=(0.14+0.08*hash(i,t+23))*S*vf;GX.moveTo(_x,_y);GX.lineTo(_x+S*0.01,_y-hgt);tips.push(_x+S*0.01,_y-hgt)}GX.stroke();
+      GX.fillStyle="#7a5230";for(let t=0;t<tips.length;t+=2){GX.fillRect(tips[t]-S*0.015,tips[t+1]-S*0.04,S*0.03,S*0.05)}}}}
+function drawFr(f,riv,x,y,z){const S=cam.S;
+  if(f===1){if(riv){tree(x+0.12,y+0.2,z,0.2,false);tree(x+0.88,y+0.78,z,0.7,false)}
+    else{GX.fillStyle="#2f5e34";for(let t=0;t<4;t++){P(x+0.14+0.24*t,y+0.5,z);GX.beginPath();GX.arc(_x,_y-0.07*S*vf,0.085*S,0,7);GX.fill()}}}
+  else if(f===2){if(riv){line(x+0.3,y,x+0.3,y+1,z+0.01,"#9aa3a8",Math.max(1,S*0.06));line(x+0.7,y,x+0.7,y+1,z+0.01,"#9aa3a8",Math.max(1,S*0.06))}
+    else line(x+0.5,y+0.06,x+0.5,y+0.94,z+0.005,"#4f7391",Math.max(1.2,S*0.08))}}
+function drawRes(x,y,z){const R=st.res,nR=s.res.reduce((a,v)=>a+v,0)||1,f=Math.max(0,Math.min(1,R.V/(nR*s.RES_D)));
+  box(x+0.03,y+0.03,x+0.97,y+0.97,z,z+0.24,[176,168,150],"rgb(58,66,74)");                     // digue de terre et bâche
+  if(f>0.005){const zw=z+0.04+0.19*f;P(x+0.1,y+0.1,zw);const ax=_x,ay=_y;P(x+0.9,y+0.1,zw);const bx=_x,by=_y;P(x+0.9,y+0.9,zw);const cx=_x,cy=_y;P(x+0.1,y+0.9,zw);
+    quad(ax,ay,bx,by,cx,cy,_x,_y);const cc=R.V>1?R.M/R.V:s.CN,g=Math.max(0,Math.min(1,(cc-s.CN)/10));GX.fillStyle=mix([52,120,196],[70,140,90],g);GX.fill()}}
+function drawPump(x,y,z){const S=cam.S;box(x+0.36,y+0.36,x+0.64,y+0.64,z,z+0.16,[70,120,170],"#d7e6f2");
+  P(x+0.5,y+0.5,z+0.16);GX.strokeStyle="#2c4a66";GX.lineWidth=Math.max(1,S*0.04);GX.beginPath();GX.moveTo(_x,_y);GX.lineTo(_x,_y-0.2*S*vf);GX.stroke();
+  GX.fillStyle="#2c4a66";GX.beginPath();GX.arc(_x,_y-0.2*S*vf,Math.max(1.5,0.05*S),0,7);GX.fill()}
+function drawCap(x,y,z){const S=cam.S;box(x+0.3,y+0.3,x+0.7,y+0.7,z,z+0.14,[240,240,240],"#2d7fc0");
+  P(x+0.5,y+0.5,z+0.14);const cy=_y-0.42*S*vf,r=Math.max(5,0.16*S);GX.fillStyle="#fff";GX.strokeStyle="#16242c";GX.lineWidth=1.5;
+  GX.beginPath();GX.moveTo(_x,cy-r);GX.lineTo(_x+r,cy);GX.lineTo(_x,cy+r);GX.lineTo(_x-r,cy);GX.closePath();GX.fill();GX.stroke();
+  GX.beginPath();GX.moveTo(_x,cy+r);GX.lineTo(_x,_y);GX.stroke()}
+const COVCOL=[[96,140,88],[156,186,104],[222,196,112],[190,154,112],[178,176,180],[92,146,134]];
+function topColor(i){const w=W[i];
+  if(view==="sol")return roomCol(i)
+  if(view==="nappe")return mix([226,208,170],[30,78,150],G0(i));
+  if(view==="vit"){if(w>0.5&&V[i]>0.002){const k=Math.max(0,Math.min(1,(Math.log10(V[i])+2.3)/2.5));return k<.5?mix([255,240,170],[244,150,50],k*2):mix([244,150,50],[200,30,60],(k-.5)*2)}return rgb(COVCOL[cov[i]],0.42*LIT[i])}
+  if(view==="qual"){if(w>0.5){const k=Math.min(1,s.L[i]/w/120);return k<.5?mix([96,170,230],[176,160,70],k*2):mix([176,160,70],[120,44,30],(k-.5)*2)}return rgb(COVCOL[cov[i]],0.45*LIT[i])}
+  return rgb(COVCOL[cov[i]],LIT[i]*(0.95+0.1*hash(i,99)))}
+const G0=i=>s.G[i]/GMAX;
+function render3d(){ if(litDirty)computeLit(); setCam(); sortOrder();
+  GX.setTransform(dpr,0,0,dpr,0,0); const sky=GX.createLinearGradient(0,0,0,IH);sky.addColorStop(0,css3.panel);sky.addColorStop(1,css3.bg);GX.fillStyle=sky;GX.fillRect(0,0,IW,IH);
+  const sc=cam.S, terr=view==="terrain", dE=sth>0, dS=cth>0;
+  for(let k=0;k<N;k++){const i=ord[k],x=i%GW,y=i/GW|0,z=zt(i);
+    // parois tournées vers la caméra
+    for(let f=0;f<2;f++){let j=-1,ex0,ey0,ex1,ey1,sh;
+      if(f===0){if(dE){j=x<GW-1?i+1:-1;ex0=x+1;ey0=y;ex1=x+1;ey1=y+1}else{j=x>0?i-1:-1;ex0=x;ey0=y+1;ex1=x;ey1=y}sh=dE?0.72:0.86}
+      else{if(dS){j=y<GH-1?i+GW:-1;ex0=x+1;ey0=y+1;ex1=x;ey1=y+1}else{j=y>0?i-GW:-1;ex0=x;ey0=y;ex1=x+1;ey1=y}sh=dS?0.6:0.92}
+      const zn=j<0?ZB:zt(j); if(zn>=z-1e-4)continue;
+      P(ex0,ey0,z);const ax=_x,ay=_y;P(ex1,ey1,z);const bx=_x,by=_y;P(ex1,ey1,zn);const cx=_x,cy=_y;P(ex0,ey0,zn);
+      quad(ax,ay,bx,by,cx,cy,_x,_y);
+      const raised=damMap[i]>0||(ctx&&!sea[i]&&h[i]>ctx.h0[i]+0.1);
+      GX.fillStyle=sea[i]?rgb([40,86,128],sh):raised?rgb([150,150,146],sh):rgb([150,118,84],sh*(j<0?0.85:1));GX.fill()}
+    // dessus
+    P(x,y,z);QX[i*4]=_x;QY[i*4]=_y;P(x+1,y,z);QX[i*4+1]=_x;QY[i*4+1]=_y;P(x+1,y+1,z);QX[i*4+2]=_x;QY[i*4+2]=_y;P(x,y+1,z);QX[i*4+3]=_x;QY[i*4+3]=_y;
+    const o=i*4; quad(QX[o],QY[o],QX[o+1],QY[o+1],QX[o+2],QY[o+2],QX[o+3],QY[o+3]);
+    if(sea[i]){GX.fillStyle=(x+y)%2?"rgb(70,126,172)":"rgb(74,131,178)";GX.fill();continue}
+    GX.fillStyle=damMap[i]&&terr?"rgb(176,174,166)":topColor(i);GX.fill();
+    if(damMap[i]){const d=dams[damMap[i]-1],wc=[206,203,194],rc="#a8a59c";
+      if(d.oriTile===i){if(d.along){box(x,y+0.3,x+0.36,y+0.7,z,z+0.16,wc,rc);box(x+0.36,y+0.3,x+0.64,y+0.7,z+0.09,z+0.16,wc,rc);box(x+0.64,y+0.3,x+1,y+0.7,z,z+0.16,wc,rc)}
+        else{box(x+0.3,y,x+0.7,y+0.36,z,z+0.16,wc,rc);box(x+0.3,y+0.36,x+0.7,y+0.64,z+0.09,z+0.16,wc,rc);box(x+0.3,y+0.64,x+0.7,y+1,z,z+0.16,wc,rc)}}
+      else if(d.along)box(x,y+0.3,x+1,y+0.7,z,z+0.16,wc,rc);else box(x+0.3,y,x+0.7,y+1,z,z+0.16,wc,rc)}
+    const w=W[i];
+    if(terr){
+      if(w>2){const a=Math.min(.92,0.3+Math.log10(w/2)/2.6);quad(QX[o],QY[o],QX[o+1],QY[o+1],QX[o+2],QY[o+2],QX[o+3],QY[o+3]);GX.fillStyle=w>600?"rgba(22,66,150,"+a+")":"rgba(28,104,214,"+a+")";GX.fill()}
+      if(sc>=4.5&&!damMap[i]&&!s.res[i]&&!(w>300&&cov[i]!==4)){drawCover(cov[i],i,x,y,z); if(s.fr[i])drawFr(s.fr[i],dist[i]===0,x,y,z)}
+      if(cov[i]===4&&w>s.FLOOD){quad(QX[o],QY[o],QX[o+1],QY[o+1],QX[o+2],QY[o+2],QX[o+3],QY[o+3]);GX.strokeStyle="#e0301e";GX.lineWidth=2.2;GX.stroke()}
+      else if(cov[i]===2&&S[i]<C[2].cap*.25){P(x+.5,y+.5,z);GX.fillStyle="#d4561c";GX.beginPath();GX.arc(_x,_y-0.3*sc*vf,Math.max(2,sc*0.09),0,7);GX.fill()}}
+    else if(cov[i]===4&&sc>=4.5)drawCover(4,i,x,y,z);
+    if(s.res[i])drawRes(x,y,z);
+    if(pump[i])drawPump(x,y,z);
+    if(i===st.cap&&(view==="qual"||(mode==="mission"&&M().quality)))drawCap(x,y,z);
+  }
+  // survol : la ou les cases que l'outil va toucher
+  if(preview&&tool==="dam"&&!damMap[hover]){const p=preview;
+    if(p.ok){GX.fillStyle="rgba(30,110,230,.55)";for(const j of p.up){const o=j*4;quad(QX[o],QY[o],QX[o+1],QY[o+1],QX[o+2],QY[o+2],QX[o+3],QY[o+3]);GX.fill()}}
+    GX.strokeStyle=p.ok?"#f08c1a":"#e0301e";GX.lineWidth=3;for(const j of p.line){const o=j*4;quad(QX[o],QY[o],QX[o+1],QY[o+1],QX[o+2],QY[o+2],QX[o+3],QY[o+3]);GX.stroke()}
+    const cx0=hover%GW+.5,cy0=(hover/GW|0)+.5,zz=zt(hover)+0.02;P(cx0-p.dn[0]*0.9,cy0-p.dn[1]*0.9,zz);const ax=_x,ay=_y;P(cx0+p.dn[0]*1.6,cy0+p.dn[1]*1.6,zz);
+    const ang=Math.atan2(_y-ay,_x-ax),hl=Math.max(7,cam.S*0.35);GX.strokeStyle="#fff";GX.lineWidth=Math.max(2.5,cam.S*0.12);GX.beginPath();GX.moveTo(ax,ay);GX.lineTo(_x,_y);GX.stroke();
+    GX.fillStyle="#fff";GX.beginPath();GX.moveTo(_x+Math.cos(ang)*hl*.4,_y+Math.sin(ang)*hl*.4);GX.lineTo(_x-Math.cos(ang-0.5)*hl,_y-Math.sin(ang-0.5)*hl);GX.lineTo(_x-Math.cos(ang+0.5)*hl,_y-Math.sin(ang+0.5)*hl);GX.closePath();GX.fill()}
+  else if(hover>=0){const r=tool==="pump"?3:(brush&&tool!=="inspect"?1:0),hx=hover%GW,hy=hover/GW|0;GX.strokeStyle="#fff";GX.lineWidth=1.6;
+    for(let yy=hy-r;yy<=hy+r;yy++)for(let xx=hx-r;xx<=hx+r;xx++){if(xx<0||yy<0||xx>=GW||yy>=GH-2)continue;const o=(yy*GW+xx)*4;
+      quad(QX[o],QY[o],QX[o+1],QY[o+1],QX[o+2],QY[o+2],QX[o+3],QY[o+3]);GX.stroke()}}
+  if(pin>=0){const o=pin*4;GX.strokeStyle="#f2c230";GX.lineWidth=Math.max(2,cam.S*0.1);quad(QX[o],QY[o],QX[o+1],QY[o+1],QX[o+2],QY[o+2],QX[o+3],QY[o+3]);GX.stroke()}
+  if(view==="vit"&&!reduce)drawParts(GX,(x,y)=>{const i=Math.min(GH-3,y|0)*GW+Math.min(GW-1,x|0);P(x,y,zt(i)+0.01);return[_x,_y]});
+  if(st.rain.left>0&&!reduce&&phase!=="prep"&&view!=="vit"){GX.strokeStyle="rgba(120,150,190,.45)";GX.lineWidth=1;GX.beginPath();
+    const n=Math.min(320,st.rain.int*7);for(let k=0;k<n;k++){const x=Math.random()*IW,y=Math.random()*IH;GX.moveTo(x,y);GX.lineTo(x-3,y+9)}GX.stroke()}
+  isoDirty=false }
+function pick3(e){const r=iso.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  for(let k=N-1;k>=0;k--){const i=ord[k];if(sea[i])continue;const o=i*4;let pos=0,neg=0;
+    for(let a=0;a<4;a++){const b=(a+1)%4,cr=(QX[o+b]-QX[o+a])*(my-QY[o+a])-(QY[o+b]-QY[o+a])*(mx-QX[o+a]);if(cr>0)pos++;else if(cr<0)neg++}
+    if(!pos||!neg)return i}
+  return -1}
+const css3={bg:"#e9eeea",panel:"#f6f8f5"};
+function readTheme(){css3.bg=css("--bg")||css3.bg;css3.panel=css("--panel")||css3.panel}
+
+/* contrôles : glisser pour tourner (outil Sonder, ou clic droit / Maj pour déplacer), molette ou pincement pour zoomer */
+let drag=null; const touches=new Map();
+function zoomTo(S2){const k=Math.max(cam.fitS*0.7,Math.min(cam.fitS*6,S2))/cam.S;cam.S*=k;cam.px*=k;cam.py*=k;cam.auto=false;isoDirty=true}
+iso.addEventListener("contextmenu",e=>e.preventDefault());
+let downPt=null;
+iso.addEventListener("click",e=>{if(tool!=="inspect"||e.button!==0||e.shiftKey||!downPt||Math.hypot(e.clientX-downPt[0],e.clientY-downPt[1])>6)return;openProbe(pick3(e))});
+iso.addEventListener("pointerdown",e=>{try{iso.setPointerCapture(e.pointerId)}catch(_){ } touches.set(e.pointerId,[e.clientX,e.clientY]);downPt=touches.size===1?[e.clientX,e.clientY]:null;
+  if(touches.size===2){const p=[...touches.values()];drag={mode:"pinch",d0:Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]),S0:cam.S};painting=false;return}
+  hover=pick3(e);isoDirty=true;
+  if(tool==="inspect"||e.button!==0||e.shiftKey)drag={mode:(e.button===2||e.shiftKey)?"pan":"orbit",x:e.clientX,y:e.clientY};
+  else{painting=true;stroke=new Set();apply(hover)}});
+iso.addEventListener("pointermove",e=>{ if(touches.has(e.pointerId))touches.set(e.pointerId,[e.clientX,e.clientY]);
+  if(drag&&drag.mode==="pinch"){const p=[...touches.values()];if(p.length===2){cam.auto=false;zoomTo(drag.S0*Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])/drag.d0)}return}
+  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
+    if(drag.mode==="orbit"){cam.th+=dx*0.009;cam.ph=Math.max(0.42,Math.min(1.45,cam.ph+dy*0.006));fit()}else{cam.px+=dx;cam.py+=dy;cam.auto=false}
+    isoDirty=true;return}
+  const hv=pick3(e);if(hv!==hover){hover=hv;isoDirty=true;updPreview()} if(painting)apply(hover)});
+const endPtr=e=>{touches.delete(e.pointerId);if(touches.size<2&&drag&&drag.mode==="pinch")drag=null;if(!touches.size){drag=null;painting=false}};
+iso.addEventListener("pointerup",endPtr);iso.addEventListener("pointercancel",endPtr);
+iso.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&!drag&&!painting){hover=-1;isoDirty=true}});
+iso.addEventListener("wheel",e=>{e.preventDefault();cam.auto=false;zoomTo(cam.S*Math.exp(-e.deltaY*0.0015))},{passive:false});
+let spin=null;
+function turn(a){const t0=performance.now(),a0=cam.th;spin=t=>{const k=Math.min(1,(t-t0)/320),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam.th=a0+a*e;fit();isoDirty=true;if(k>=1)spin=null}}
+$("rotl").addEventListener("click",()=>turn(-Math.PI/4));$("rotr").addEventListener("click",()=>turn(Math.PI/4));
+$("zin").addEventListener("click",()=>{cam.auto=false;zoomTo(cam.S*1.25)});$("zout").addEventListener("click",()=>{cam.auto=false;zoomTo(cam.S/1.25)});
+$("zreset").addEventListener("click",()=>{cam.th=-0.62;cam.ph=0.78;cam.auto=true;fit();isoDirty=true});
+function setMode3d(on){view3d=on;if(typeof legText==="function"&&$("legend"))legText();iso.hidden=!on;cv.hidden=on;$("isoctl").hidden=!on;document.querySelectorAll("[data-proj]").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.proj==="3d")===on));isoDirty=true;baseDirty=true}
+document.querySelectorAll("[data-proj]").forEach(b=>b.addEventListener("click",()=>setMode3d(b.dataset.proj==="3d")));
+
+/* ---------- légende ---------- */
+const LGD=[
+ "A sponge: humus absorbs fast, leaf litter slows the water. Trees drink a lot in summer.",
+ "Soil covered all year round: absorbs well, slows a little, costs little.",
+ "Tilled, compacted soil: absorbs less, water runs between the rows and carries soil and fertiliser away. The harvest drops if the field is thirsty or stays under water.",
+ "A crust forms in the rain: water barely gets in and rushes down the slope.",
+ "Roofs and tarmac: almost all the rain runs off, very fast, to the river.",
+ "A marsh: holds water, releases it slowly and cleans it, but evaporates a lot."];
+const word=(v,t)=>v>=t[0]?"high":v>=t[1]?"medium":"low";
+function bars(c,k){const fr=(Math.log(c.n)-Math.log(0.015))/(Math.log(0.5)-Math.log(0.015)),src=s.SRC[k],trap=s.TRAP[k];
+  return [["Absorbs rain",c.inf/40,c.inf+" mm/h"],["Holds water in the soil",c.cap/250,c.cap+" mm"],["Slows the flow",fr,word(c.n,[0.3,0.1])],
+    ["Returns water to the sky",c.kc/1.1,c.kc>=0.9?"a lot":c.kc>=0.5?"medium":"little"],["Dirties runoff",src/100,trap>0.05?"cleans":src>=80?"a lot":src>=30?"medium":"very little"]]}
+function iconCanvas(draw,w,hgt){const c=document.createElement("canvas");c.className="lg-ico";c.width=Math.round((w||76)*dpr);c.height=Math.round((hgt||62)*dpr);
+  c.style.width=(w||76)+"px";c.style.height=(hgt||62)+"px";
+  const saved={GX,IW,IH,th:cam.th,ph:cam.ph,S:cam.S,px:cam.px,py:cam.py};
+  GX=c.getContext("2d");GX.setTransform(dpr,0,0,dpr,0,0);IW=w||76;IH=hgt||62;cam.th=-0.62;cam.ph=0.68;cam.S=36;cam.px=0;cam.py=9;setCam();
+  const x=GW/2-0.5,y=GH/2-0.5;
+  const block=(col,z,wall)=>{z=z||0;const zb=z-0.35;for(const f of [[x+1,y,x+1,y+1,0.72],[x+1,y+1,x,y+1,0.6]]){P(f[0],f[1],z);const ax=_x,ay=_y;P(f[2],f[3],z);const bx=_x,by=_y;P(f[2],f[3],zb);const cx=_x,cy=_y;P(f[0],f[1],zb);quad(ax,ay,bx,by,cx,cy,_x,_y);GX.fillStyle=rgb(wall||[150,118,84],f[4]);GX.fill()}
+    P(x,y,z);const ax=_x,ay=_y;P(x+1,y,z);const bx=_x,by=_y;P(x+1,y+1,z);const cx=_x,cy=_y;P(x,y+1,z);quad(ax,ay,bx,by,cx,cy,_x,_y);GX.fillStyle=col;GX.fill();return z};
+  draw(block,x,y);
+  GX=saved.GX;IW=saved.IW;IH=saved.IH;Object.assign(cam,{th:saved.th,ph:saved.ph,S:saved.S,px:saved.px,py:saved.py});setCam();return c}
+function buildLegend(){const lgc=$("lgcov");lgc.innerHTML="";
+  C.forEach((c,k)=>{const card=document.createElement("button");card.type="button";card.className="lg-card";card.dataset.tool="c"+k;
+    card.appendChild(iconCanvas((block,x,y)=>{block(rgb(COVCOL[k],1));drawCover(k,k*37+5,x,y,0)}));
+    const tx=document.createElement("div");tx.className="lg-tx";
+    tx.innerHTML="<b>"+c.name+"</b><p>"+LGD[k]+"</p>";card.appendChild(tx);
+    const dl=document.createElement("dl");dl.innerHTML=bars(c,k).map(b=>"<dt>"+b[0]+"</dt><dd><span class=\"lg-bar\"><i style=\"width:"+Math.round(Math.max(0.04,Math.min(1,b[1]))*100)+"%\"></i></span><em>"+b[2]+"</em></dd>").join("");card.appendChild(dl);card.addEventListener("click",()=>{const ok=[...tb.querySelectorAll("button")].some(b=>b.dataset.tool===card.dataset.tool);if(ok){setTool(card.dataset.tool);closeModal("legendModal")}});lgc.appendChild(card)});
+  const ex=$("lgextra");ex.innerHTML="";
+  const items=[
+    ["River","Its bed drains the groundwater: that is what keeps it flowing without rain.",(b,x,y)=>{b(rgb(COVCOL[1],1));P(x+0.32,y,0);const a=[_x,_y];P(x+0.68,y,0);const c2=[_x,_y];P(x+0.68,y+1,0);const d=[_x,_y];P(x+0.32,y+1,0);quad(a[0],a[1],c2[0],c2[1],d[0],d[1],_x,_y);GX.fillStyle="rgb(40,112,190)";GX.fill()}],
+    ["Sea","All the water that runs off or flows ends up here.",(b)=>b("rgb(70,126,172)",0,[40,86,128])],
+    ["Hedges & meanders","Slow the water and hold back part of the pollution. In a field, a hedge takes a tenth of the area, but it shelters neighbouring fields from the wind: they evaporate 10% less and gain 5 to 8% in harvest.",(b,x,y)=>{b(rgb(COVCOL[2],1));drawCover(2,3,x,y,0);drawFr(1,false,x,y,0)}],
+    ["Ditches & straightened bed","Speed water up on its way downstream.",(b,x,y)=>{b(rgb(COVCOL[2],1));drawCover(2,3,x,y,0);drawFr(2,false,x,y,0)}],
+    ["Solid dam","Placed with one click across the valley: holds back all the water from upstream until it overflows, and floods the land behind it.",(b,x,y)=>{b("rgb(176,174,166)",0.14,[150,150,146]);box(x,y+0.3,x+1,y+0.7,0.14,0.3,[206,203,194],"#a8a59c")}],
+    ["Flood-control dam","A bottom outlet lets normal flow through: the reservoir only fills during floods, then empties.",(b,x,y)=>{b("rgb(176,174,166)",0.14,[150,150,146]);box(x,y+0.3,x+0.36,y+0.7,0.14,0.3,[206,203,194],"#a8a59c");box(x+0.36,y+0.3,x+0.64,y+0.7,0.23,0.3,[206,203,194],"#a8a59c");box(x+0.64,y+0.3,x+1,y+0.7,0.14,0.3,[206,203,194],"#a8a59c")}],
+    ["Embankment","Ground raised by 2 m, tile by tile: for a levee along a bank.",(b)=>b(rgb(COVCOL[1],1),0.14,[150,118,84])],
+    ["Hollow","Ground lowered by 2 m: collects passing water.",(b,x,y)=>{b(rgb(COVCOL[3],1));P(x+.5,y+.5,0);GX.fillStyle="rgba(40,112,190,.75)";GX.beginPath();GX.ellipse(_x,_y,cam.S*0.3,cam.S*0.3*sph,0,0,7);GX.fill()}],
+    ["Living soil","Cover crops and organic matter on a crop: the soil infiltrates better and holds 20 mm more water.",(b,x,y)=>{b(rgb(COVCOL[2],1));for(let r=0.08;r<0.95;r+=0.28)line(x+0.08,y+r,x+0.92,y+r,0,"#6f9a3c",3);drawCover(2,3,x,y,0)}],
+    ["Pump","Irrigates crops within 3 tiles.",(b,x,y)=>{b(rgb(COVCOL[2],1));drawPump(x,y,0)}],
+    ["Reservoir","Lined basin filled by pumping the groundwater, irrigating within 6 tiles. Sealed off from the soil, it evaporates and its water becomes more concentrated.",(b,x,y)=>{b(rgb(COVCOL[2],1));box(x+0.03,y+0.03,x+0.97,y+0.97,0,0.24,[176,168,150],"rgb(52,120,196)")}],
+    ["Water intake","The town's drinking water intake on the river.",(b,x,y)=>{b(rgb(COVCOL[1],1));drawCap(x,y,0)}],
+    ["Flooded town","More than 15 cm of water in the streets.",(b,x,y)=>{b(rgb(COVCOL[4],1));drawCover(4,8,x,y,0);P(x,y,0);GX.beginPath();GX.moveTo(_x,_y);P(x+1,y,0);GX.lineTo(_x,_y);P(x+1,y+1,0);GX.lineTo(_x,_y);P(x,y+1,0);GX.lineTo(_x,_y);GX.closePath();GX.fillStyle="rgba(40,112,190,.45)";GX.fill();GX.strokeStyle="#e0301e";GX.lineWidth=2.2;GX.stroke()}],
+    ["Thirsty crop","Less than a quarter of soil moisture left.",(b,x,y)=>{b(rgb(COVCOL[2],1));drawCover(2,3,x,y,0);P(x+.5,y+.5,0);GX.fillStyle="#d4561c";GX.beginPath();GX.arc(_x,_y-0.3*cam.S*vf,cam.S*0.09,0,7);GX.fill()}]];
+  for(const it of items){const row=document.createElement("div");row.className="lg-row";row.appendChild(iconCanvas(it[2],54,46));
+    const tx=document.createElement("div");tx.innerHTML="<b>"+it[0]+"</b><span>"+it[1]+"</span>";row.appendChild(tx);ex.appendChild(row)}
+  markLegend()}
+function markLegend(){document.querySelectorAll(".lg-card").forEach(c=>{const on=[...tb.querySelectorAll("button")].some(b=>b.dataset.tool===c.dataset.tool);c.classList.toggle("off",!on);c.setAttribute("aria-pressed",c.dataset.tool===tool)})}
+
+/* ---------- tutoriel : les notions de base, puis une visite guidée de l'écran ---------- */
+const AR='<defs><marker id="tar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>';
+const TXT='style="font:500 13px var(--body);fill:var(--ink)"';
+const ILL={
+cycle:`<svg viewBox="0 0 600 300" role="img" aria-label="Diagram of the water cycle">${AR}
+ <rect width="600" height="300" fill="var(--sky)"/>
+ <path d="M0 140 C90 120 150 150 230 175 S380 205 440 214 L440 300 L0 300Z" fill="var(--soil)"/>
+ <path d="M0 140 C90 120 150 150 230 175 S380 205 440 214" fill="none" stroke="var(--leaf)" stroke-width="7"/>
+ <path d="M0 236 C150 236 300 240 440 246 L440 300 L0 300Z" fill="var(--water)" opacity=".35"/>
+ <rect x="440" y="214" width="160" height="86" fill="var(--water)"/>
+ <g fill="var(--leaf)"><circle cx="60" cy="116" r="13"/><circle cx="88" cy="114" r="15"/><circle cx="118" cy="122" r="12"/></g>
+ <g fill="var(--panel)" stroke="var(--muted)"><rect x="300" y="178" width="18" height="16"/><rect x="322" y="182" width="16" height="14"/><rect x="342" y="186" width="18" height="13"/></g>
+ <g fill="var(--cloud)"><circle cx="210" cy="52" r="24"/><circle cx="242" cy="42" r="30"/><circle cx="276" cy="54" r="22"/><rect x="200" y="54" width="86" height="20" rx="10"/></g>
+ <g stroke="var(--water)" stroke-width="2.5" stroke-linecap="round"><path d="M205 88l-6 16M228 90l-6 16M251 88l-6 16M274 90l-6 16M216 114l-6 16M240 116l-6 16M263 114l-6 16"/></g>
+ <g fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#tar)">
+  <path d="M515 205 C510 160 470 110 300 50" stroke-dasharray="5 4"/><path d="M92 96 C96 80 120 62 192 54" stroke-dasharray="5 4"/>
+  <path d="M170 160 L170 222"/><path d="M250 180 C300 190 360 204 432 214"/><path d="M120 262 C250 262 360 266 452 262"/></g>
+ <text x="430" y="120" ${TXT}>evaporation</text><text x="20" y="72" ${TXT}>transpiration</text><text x="300" y="34" ${TXT}>clouds</text>
+ <text x="282" y="110" ${TXT}>rain</text><text x="178" y="212" ${TXT}>infiltration</text><text x="300" y="232" ${TXT}>runoff</text>
+ <text x="150" y="285" ${TXT}>groundwater: underground flow</text><text x="500" y="250" ${TXT}>sea</text></svg>`,
+infil:`<svg viewBox="0 0 600 230" role="img" aria-label="Infiltration on covered soil, runoff on bare soil">${AR}
+ <rect width="600" height="230" fill="var(--sky)"/>
+ <g stroke="var(--water)" stroke-width="2.5" stroke-linecap="round"><path d="M60 22l-5 14M100 22l-5 14M140 22l-5 14M180 22l-5 14M220 22l-5 14M380 22l-5 14M420 22l-5 14M460 22l-5 14M500 22l-5 14M540 22l-5 14"/></g>
+ <path d="M30 90 L270 120 L270 220 L30 220Z" fill="var(--soil)"/><path d="M30 90 L270 120" stroke="var(--leaf)" stroke-width="8"/>
+ <g fill="var(--leaf)"><circle cx="70" cy="76" r="14"/><circle cx="130" cy="84" r="16"/><circle cx="200" cy="94" r="13"/></g>
+ <path d="M330 90 L570 120 L570 220 L330 220Z" fill="var(--soil)"/><path d="M330 90 L570 120" stroke="var(--muted)" stroke-width="5"/>
+ <g fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#tar)"><path d="M80 110 L80 170"/><path d="M140 118 L140 180"/><path d="M200 126 L200 188"/><path d="M200 60 L262 70" stroke-dasharray="4 4"/>
+  <path d="M360 80 L560 106"/><path d="M400 60 L560 82"/><path d="M450 128 L450 150"/></g>
+ <text x="40" y="208" ${TXT}>Forest, grassland: water soaks in</text><text x="340" y="208" ${TXT}>Bare soil, town: water runs off</text></svg>`,
+bassin:`<svg viewBox="0 0 600 240" role="img" aria-label="A watershed seen from above">${AR}
+ <rect width="600" height="240" fill="var(--sky)"/><rect x="0" y="206" width="600" height="34" fill="var(--water)"/>
+ <path d="M90 200 C40 140 60 40 170 26 C260 14 300 50 360 30 C460 0 560 70 520 150 C500 190 470 200 450 206 L330 206 C300 200 140 210 90 200Z" fill="var(--leaf)" opacity=".35" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 5"/>
+ <g fill="none" stroke="var(--water)" stroke-width="4" stroke-linecap="round"><path d="M300 50 C300 100 330 150 360 206"/><path d="M150 70 C200 110 270 130 316 150"/><path d="M470 70 C440 110 380 120 340 160"/><path d="M110 150 C180 160 260 170 330 178"/></g>
+ <g fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#tar)"><path d="M220 60 L250 96"/><path d="M420 50 L400 92"/><path d="M130 110 L170 130"/><path d="M500 130 L440 140"/></g>
+ <text x="380" y="24" ${TXT}>ridge line</text><text x="250" y="40" ${TXT}>upstream</text><text x="372" y="228" ${TXT}>outlet: downstream</text></svg>`,
+nappe:`<svg viewBox="0 0 600 230" role="img" aria-label="Cross-section of a valley: groundwater feeds the river">${AR}
+ <rect width="600" height="230" fill="var(--sky)"/>
+ <path d="M0 40 L270 150 L330 150 L600 40 L600 230 L0 230Z" fill="var(--soil)"/>
+ <path d="M0 40 L270 150 L330 150 L600 40" fill="none" stroke="var(--leaf)" stroke-width="7"/>
+ <path d="M0 110 C150 130 240 156 300 160 C360 156 450 130 600 110 L600 230 L0 230Z" fill="var(--water)" opacity=".35"/>
+ <path d="M0 110 C150 130 240 156 300 160 C360 156 450 130 600 110" fill="none" stroke="var(--water)" stroke-width="2" stroke-dasharray="6 4"/>
+ <path d="M272 150 Q300 166 328 150Z" fill="var(--water)"/>
+ <g fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#tar)"><path d="M90 160 C160 175 220 172 270 164"/><path d="M510 160 C440 175 380 172 330 164"/><path d="M130 60 L130 108"/></g>
+ <text x="20" y="200" ${TXT}>groundwater</text><text x="140" y="90" ${TXT}>soil water seeps down</text><text x="226" y="128" ${TXT}>river</text><text x="350" y="205" ${TXT}>groundwater slowly drains into the river</text></svg>`,
+hydro:`<svg viewBox="0 0 600 230" role="img" aria-label="Reading a hydrograph">${AR}
+ <rect width="600" height="230" fill="var(--panel)"/>
+ <g fill="var(--rain)"><rect x="90" y="14" width="14" height="34"/><rect x="104" y="14" width="14" height="52"/><rect x="118" y="14" width="14" height="22"/></g>
+ <path d="M50 70 L560 70 M50 70 L50 200 L560 200" stroke="var(--line)" fill="none"/>
+ <path d="M50 190 C100 190 115 186 130 160 C140 100 150 84 160 84 C180 84 200 140 240 170 C290 188 400 190 560 192" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4"/>
+ <path d="M50 190 C110 190 130 188 150 170 C170 132 185 124 200 124 C225 124 250 160 300 176 C360 188 440 190 560 192" fill="none" stroke="var(--water)" stroke-width="3"/>
+ <g fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#tar)"><path d="M210 92 L166 88"/><path d="M262 112 L208 126"/><path d="M470 160 L470 186"/></g>
+ <text x="140" y="34" ${TXT}>rain</text><text x="214" y="96" ${TXT}>reference peak</text><text x="266" y="116" ${TXT}>your peak: lower, later</text>
+ <text x="410" y="152" ${TXT}>base flow</text><text x="56" y="218" style="font:400 12px var(--mono);fill:var(--muted)">time →</text></svg>`};
+const TUTO=[
+ {ill:"cycle",t:"Welcome to Drop by Drop",b:"<p>You are going to shape a valley and follow what happens to every raindrop: the one that enters the soil, the one that races to the river, the one that rises back to the sky.</p><p>A few pages on the basics, then a tour of the screen. You can close this at any time and come back with the “Tutorial” button.</p><p>Drop by Drop is a teaching tool: it helps you understand mechanisms, it does not predict what would happen on a real piece of land. The “Game or reality?” button explains why.</p>"},
+ {ill:"cycle",t:"The water cycle",b:"<p>Water is not lost, it circulates. The sea and plants send water back to the sky (<b>evaporation</b>, <b>transpiration</b>). It falls again as <b>rain</b>.</p><p>On the ground, it either <b>infiltrates</b> or <b>runs off</b>. Infiltrated water can reach the <b>groundwater</b>, an underground store that slowly drains towards the river and the sea.</p>"},
+ {ill:"infil",t:"Soak in or run off",b:"<p>That is the choice made with every shower. A covered, porous soil (forest, grassland) drinks the rain and slows the water. A bare, compacted or concreted soil lets it race across the surface, fast.</p><p>Even the best soil eventually fills up: after several days of rain, everything runs off.</p>"},
+ {ill:"bassin",t:"The watershed",b:"<p>All the rain that falls between the ridge lines ends up in the same river and leaves through the same point, the <b>outlet</b>. That is the watershed.</p><p>The consequence: what you do <b>upstream</b> is paid for, or gained, <b>downstream</b>. A field, a town or a hedge at the top of the valley changes the flood at the bottom.</p>"},
+ {ill:"nappe",t:"Groundwater keeps the river flowing in summer",b:"<p>Infiltrated water slowly seeps down to the groundwater. The groundwater in turn drains into the river, day after day. That is why a river still flows after weeks without rain.</p><p>Water that ran off in winter, on the other hand, has already gone to sea: it will be missing in summer.</p>"},
+ {ill:"hydro",t:"Reading the hydrograph",b:"<p>It is the river's dashboard. At the top, rainfall; at the bottom, the flow where the river reaches the sea. A flood shows up as a <b>peak</b>: the higher it is and the closer to the rain, the more violent the flood.</p><p>Dotted: the <b>reference</b>, the same weather without your changes. Your goal is often to flatten or delay the peak, or to keep some flow in summer.</p>"},
+ {sel:"#burger",t:"How to play · the menu",b:"<p>The ☰ button opens the menu: the list of missions with your progress, the sandbox, the terrain legend, what the views show, this tutorial and the “Game or reality?” page.</p>"},
+ {sel:"#mcard",t:"How to play · the mission",b:"<p>Each mission poses a real issue: flood, drought, pollution, sharing water. Read the <b>goals</b>, the <b>set weather</b> and your <b>budget</b> in credits. “A hint” gives you a lead if you get stuck.</p>"},
+ {sel:"#tools",t:"How to play · shaping the land",b:"<p>Choose a measure, then paint on the map. Each one has a cost, shown on its button; the budget updates with every tile. The “3 × 3” brush covers nine tiles at once. The <b>dam</b> is placed with a single click in the bottom of a valley: it orients itself across the flow, and the preview shows the area it will flood.</p><p>Paint over a tile with another tool to change it, or use “Back to the original terrain”.</p>"},
+ {sel:"#mapbox",t:"How to play · the map",b:"<p>With the “Probe” tool, drag to orbit around the valley; scroll wheel or pinch to zoom; right-click or Shift to pan. Clicking a tile opens its card on the right-hand side, without hiding the terrain.</p><p>The “Top” view, seen from above, is handier for painting tile by tile.</p>"},
+ {sel:"#openLegend",t:"How to play · the legend",b:"<p>The “Terrain legend” button, below the map, opens a card for each terrain: what it does, and five bars to compare it with the others. Clicking a card selects it as your tool.</p>"},
+ {sel:"#mact",t:"How to play · run and compare",b:"<p>When your terrain is ready, run the simulation. The weather plays out; speed it up if needed. At the end, each goal is checked against the reference.</p><p>Success or not, you can edit and try again: the curve from your previous attempt stays on screen for comparison.</p>"},
+ {sel:"#viewsel",t:"How to play · the views",b:"<p>Look at the valley in different ways: <b>room for rain</b> (where the storm will run off), <b>groundwater</b>, water <b>speed</b> with tracers, water <b>quality</b>. They help you understand why a measure works or not.</p>"},
+ {ill:"bassin",t:"Your turn",b:"<p>The first mission asks you to replant stripped hillsides to tame a storm. There is no trick: try, look, start again.</p>",end:true}];
+let tk=0;
+function tutoShow(k){tk=Math.max(0,Math.min(TUTO.length-1,k));const st0=TUTO[tk],box=$("tuto");box.hidden=false;
+  document.querySelectorAll(".tuto-hl").forEach(e=>e.classList.remove("tuto-hl"));
+  const tgt=st0.sel&&document.querySelector(st0.sel);box.classList.toggle("docked",!!tgt);
+  if(tgt){tgt.classList.add("tuto-hl");tgt.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"})}
+  $("tutoIll").innerHTML=st0.ill?ILL[st0.ill]:"";$("tutoIll").hidden=!st0.ill;
+  $("tutoStep").textContent=(tk<6?"The basics · ":"How to play · ")+(tk+1)+" of "+TUTO.length;
+  {const tt=st0.t.replace(/^Comment jouer · /,"");$("tutoTitle").textContent=tt.charAt(0).toUpperCase()+tt.slice(1)}$("tutoBody").innerHTML=st0.b;
+  $("tutoPrev").disabled=tk===0;$("tutoNext").textContent=st0.end?"Start mission 1":"Next";
+  $("tutoDots").innerHTML=TUTO.map((_,j)=>'<i class="'+(j===tk?"on":"")+'"></i>').join("");$("tutoNext").focus({preventScroll:true})}
+function tutoClose(){$("tuto").hidden=true;document.querySelectorAll(".tuto-hl").forEach(e=>e.classList.remove("tuto-hl"));try{$("tutoOff").checked?localStorage.setItem("gag-tuto-off","1"):localStorage.removeItem("gag-tuto-off")}catch(e){}}
+$("tutoNext").addEventListener("click",()=>{if(TUTO[tk].end){tutoClose();if(!(mode==="mission"&&mi===0))loadMission(0)}else tutoShow(tk+1)});
+$("tutoPrev").addEventListener("click",()=>tutoShow(tk-1));$("tutoSkip").addEventListener("click",tutoClose);
+document.addEventListener("keydown",e=>{if($("tuto").hidden)return;if(e.key==="Escape")tutoClose();else if(e.key==="ArrowRight")$("tutoNext").click();else if(e.key==="ArrowLeft"&&tk>0)tutoShow(tk-1)});
+
+/* ---------- hydrogramme ---------- */
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function drawHydro(){const c=$("hydro"),g=c.getContext("2d"),w=c.width/dpr,hh=c.height/dpr;
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,hh);
+  const ink=css("--muted"),line=css("--line"),wat=css("--water"),bis=css("--bistre"),rn=css("--rain");
+  const L=38,R=8,T=6,B=18,pw=w-L-R,ph=hh-T-B,rh=ph*.24,qh=ph-rh-16,y0=T+ph;
+  const mis=mode==="mission"&&ctx&&ctx.baseHist, sq=mis&&M().sqrt, cur=st.hist;
+  const total=mis?ctx.baseHist.length:432, dx=pw/total;
+  let mq=1;for(const p of cur)if(p.q>mq)mq=p.q; if(mis){for(const p of ctx.baseHist)if(p.q>mq)mq=p.q;if(lastHist)for(const p of lastHist)if(p.q>mq)mq=p.q}
+  const top=[1,2,5,10,20,50,100,150,200,300,500,1000,2000].find(v=>v>=mq)||mq;
+  const Y=q=>y0-(sq?Math.sqrt(Math.min(q,top)/top):Math.min(q,top)/top)*qh;
+  g.font="10px "+css("--mono");g.lineWidth=1;
+  if(mis&&SCR().lowFrom>0){const ws=SCR().low||[[SCR().lowFrom,SCR().days]];g.globalAlpha=.1;g.fillStyle=bis;for(const w of ws)g.fillRect(L+w[0]*48*dx,y0-qh,(w[1]-w[0])*48*dx,qh);g.globalAlpha=1;g.fillStyle=bis;const xs=L+ws[ws.length-1][0]*48*dx;g.textAlign="right";g.fillText("summer flow measured here",L+pw-3,y0-qh+11)}
+  g.strokeStyle=line;g.beginPath();g.moveTo(L,T);g.lineTo(L,y0);g.lineTo(L+pw,y0);g.moveTo(L,y0-qh);g.lineTo(L+pw,y0-qh);
+  if(sq){g.moveTo(L,Y(top/4));g.lineTo(L+pw,Y(top/4))}g.stroke();
+  g.fillStyle=ink;g.textAlign="right";g.fillText(top,L-4,y0-qh+9);g.fillText("0",L-4,y0);g.fillText("60",L-4,T+rh+2);g.fillText("0",L-4,T+9);
+  if(sq)g.fillText(fx(top/4),L-4,Y(top/4)+3);
+  g.textAlign="left";g.fillText(mis?"day 0":"9 days ago",L,hh-4);g.textAlign="right";g.fillText(mis?"day "+SCR().days:"now",L+pw,hh-4);
+  const lp=mis&&SCR().loop, rs=mis&&!lp?ctx.baseHist:cur, xr=mis?L:L+pw-cur.length*dx;
+  if(lp){g.fillStyle=line;for(let k=0;k<ctx.baseHist.length;k++){const r=Math.min(60,ctx.baseHist[k].r);if(r>0)g.fillRect(L+k*dx,T,Math.max(1,dx+.3),r/60*rh)}}
+  g.fillStyle=rn;for(let k=0;k<rs.length;k++){const r=Math.min(60,rs[k].r);if(r>0)g.fillRect(xr+k*dx,T,Math.max(1,dx+.3),r/60*rh*(lp?.7:1))}
+  const path=(H,x0)=>{g.beginPath();for(let k=0;k<H.length;k++){const X=x0+(k+.5)*dx,Yv=Y(H[k].q);k?g.lineTo(X,Yv):g.moveTo(X,Yv)}};
+  if(mis){g.setLineDash([4,3]);g.strokeStyle=ink;g.lineWidth=1.2;path(ctx.baseHist,L);g.stroke();g.setLineDash([]);
+    if(lastHist){g.strokeStyle=bis;g.lineWidth=1;path(lastHist,L);g.stroke()}}
+  const n=cur.length,x0=mis?L:L+pw-n*dx;
+  if(mis&&M().quality){const al=css("--alert"),ct=Math.max(60,ctx.base.cMax*1.1),pc=(H)=>{g.beginPath();for(let k=0;k<H.length;k++){const X=L+(k+.5)*dx,Yv=y0-Math.min(1,H[k].c/ct)*qh;k?g.lineTo(X,Yv):g.moveTo(X,Yv)}};
+    g.strokeStyle=al;g.lineWidth=1;g.setLineDash([2,3]);pc(ctx.baseHist);g.stroke();g.setLineDash([]);if(n>1){g.lineWidth=1.6;pc(cur);g.stroke()}
+    g.fillStyle=al;g.textAlign="right";g.fillText(Math.round(ct)+" mg/L",L+pw-2,y0-qh+11)}
+  if(n>1){path(cur,x0);g.lineTo(x0+(n-.5)*dx,y0);g.lineTo(x0+.5*dx,y0);g.closePath();g.globalAlpha=.2;g.fillStyle=wat;g.fill();g.globalAlpha=1;
+    path(cur,x0);g.strokeStyle=wat;g.lineWidth=1.8;g.stroke();
+    g.fillStyle=wat;g.beginPath();g.arc(x0+(n-.5)*dx,Y(cur[n-1].q),2.8,0,7);g.fill()}
+}
+function drawNappe(){const c=$("ncurve"),g=c.getContext("2d"),w=c.width/dpr,hh=c.height/dpr;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,hh);
+  const mis=mode==="mission"&&ctx&&ctx.baseHist,cur=st.hist,L=38,R=8,T=12,B=4,pw=w-L-R,ph=hh-T-B,total=mis?ctx.baseHist.length:432,dx=pw/total;
+  let lo=1,hi=0;const scan=H=>{for(const p of H)if(p.g!=null){lo=Math.min(lo,p.g);hi=Math.max(hi,p.g)}};scan(cur);if(mis)scan(ctx.baseHist);
+  if(hi<=lo){lo=0;hi=1}const pad=(hi-lo)*0.15+0.01;lo=Math.max(0,lo-pad);hi=Math.min(1,hi+pad);const Y=v=>T+ph-(v-lo)/(hi-lo)*ph;
+  g.font="10px "+css("--mono");g.fillStyle=css("--muted");g.textAlign="left";g.fillText("Groundwater (average level)",L,9);g.textAlign="right";g.fillText(Math.round(hi*100)+"%",L-4,T+8);g.fillText(Math.round(lo*100)+"%",L-4,T+ph);
+  g.strokeStyle=css("--line");g.lineWidth=1;g.beginPath();g.moveTo(L,T);g.lineTo(L,T+ph);g.lineTo(L+pw,T+ph);g.stroke();
+  const path=(H,x0)=>{g.beginPath();let st0=false;for(let k=0;k<H.length;k++){if(H[k].g==null)continue;const X=x0+(k+.5)*dx,Yv=Y(H[k].g);st0?g.lineTo(X,Yv):(g.moveTo(X,Yv),st0=true)}};
+  if(mis){g.setLineDash([4,3]);g.strokeStyle=css("--muted");g.lineWidth=1.2;path(ctx.baseHist,L);g.stroke();g.setLineDash([])}
+  if(cur.length>1){g.strokeStyle=css("--water");g.lineWidth=1.8;path(cur,mis?L:L+pw-cur.length*dx);g.stroke()}}
+function hydroStatic(){const mis=mode==="mission";
+  $("hkey").innerHTML='<span style="--c:var(--rain)">Rain</span><span style="--c:var(--water)">Flow</span>'+(mis?'<span style="--c:var(--muted)">Reference without changes</span>'+(lastHist?'<span style="--c:var(--bistre)">Previous attempt</span>':"")+(M().quality?'<span style="--c:var(--alert)">Pollution at the intake (dotted: reference)</span>':"")+(SCR().loop?'<span style="--c:var(--line)">Reference rains</span>':""):"");
+  $("hcap").textContent="Rain at the top (mm/h), river flow where it reaches the sea at the bottom (m³/s)."+(mis&&M().sqrt?" The flow scale is compressed towards the top so that low summer flows stay readable.":" The higher the peak and the closer to the rain, the more violent the flood.")}
+
+/* ---------- panneaux ---------- */
+function updatePanels(){
+  const m=st.m, d=(st.t/144|0)+1, hr=(st.t%144)/6|0;
+  if(phase==="load")$("clock").textContent="Preparing the terrain…";
+  else if(phase==="prep")$("clock").textContent="Preparation · the weather has not started";
+  else if(phase==="done")$("clock").textContent="End of simulation · "+SCR().days+" days elapsed";
+  else $("clock").innerHTML="Day "+d+(mode==="mission"?" of "+SCR().days:"")+" · "+hr+":00 · "+(st.rain.left>0?"<b>rain "+Math.round(st.rain.int)+" mm/h</b>":"dry weather")+" · evaporation "+String(st.etpDay)+" mm/d";
+  let sw=0,ss=0,sc=0,sg=0;
+  for(let i=0;i<N;i++){if(sea[i])continue;sw+=W[i];ss+=S[i];sc+=C[cov[i]].cap;sg+=G[i]}
+  const stats=[["Current flow",fx(st.qNow)+" m³/s"]];
+  if(mode==="mission"&&ctx&&ctx.base){stats.push(["Flood peak",fx(m.peak)+" m³/s"],["Reference peak",fx(ctx.base.peak)+" m³/s"])}
+  else stats.push(["Peak of the last flood",st.lastPeak>0?fx(st.lastPeak)+" m³/s":"–"],["Peak of the previous flood",st.prevPeak>0?fx(st.prevPeak)+" m³/s":"–"]);
+  $("hstats").innerHTML=stats.map(r=>"<dt>"+r[0]+"</dt><dd>"+r[1]+"</dd>").join("");
+  $("flood").textContent=m.floodNow+(m.floodMax>m.floodNow?" (up to "+m.floodMax+")":"");$("flood").className=m.floodNow?"warn":"";
+  {let nc=0;for(let i=0;i<N;i++)if(cov[i]===2&&!sea[i])nc++;const hv=s.harvest();$("harv").textContent=nc?Math.round(hv/nc*100)+"% of potential":"–";}
+  $("dry").textContent=m.dryNow;$("dry").className=m.dryNow?"warn":"";
+  $("cnow").textContent=Math.round(m.cNow)+" mg/L (peak "+Math.round(m.cMax)+")";$("pol").textContent=Math.round(m.polOut*M3/1e6)+" tonnes";
+  $("cyc").hidden=!st.loop; if(st.loop){const P=st.cumP/st.nLand,E=st.cumE/st.nLand,rc=s.REC*E,mm=v=>Math.round(v)+" mm";
+    $("cyA").setAttribute("width",Math.max(0,Math.min(1,st.A/s.ATH))*190);$("cyAt").textContent="Atmosphere "+Math.round(st.A)+" / "+s.ATH+" mm";
+    $("cy1").textContent=mm(st.cumSea);$("cy2").textContent=mm(P);$("cy3").textContent=mm(E);$("cy4").textContent=mm(st.cumQ/st.nLand);$("cy5").textContent=mm(E-rc);
+    $("cycap").textContent="It rains when the atmosphere is full. "+(rc+st.cumSea>1?Math.round(rc/(rc+st.cumSea)*100)+"% of the water that filled it comes from the land, the rest from the sea.":"")}
+  {const nR=s.res.reduce((a,v)=>a+v,0),R=st.res;$("resv").textContent=nR?Math.round(R.V/(nR*s.RES_D)*100)+"% · "+kM3(R.V)+(R.V>1?" · "+Math.round(R.M/R.V)+" mg/L":""):"–";}
+  $("evo").textContent=kM3(m.evapOpen+m.resEvap);$("pw").textContent=kM3(m.pumpW);$("pg").textContent=kM3(m.pumpG);
+  const P=st.cumP/st.nLand,E=st.cumE/st.nLand,Q=st.cumQ/st.nLand,St=Math.max(0,P-E-Q),tot=Math.max(1e-6,E+Q+St);
+  $("bp").textContent=Math.round(P)+" mm";
+  $("be").style.width=E/tot*100+"%";$("bq").style.width=Q/tot*100+"%";$("bs").style.width=St/tot*100+"%";
+  $("ke").textContent="Evaporated "+Math.round(E)+" mm";$("kq").textContent="Gone to sea "+Math.round(Q)+" mm";$("ks").textContent="Stored "+Math.round(St)+" mm";
+  $("s1").textContent=fx(sw/st.nLand)+" mm";$("s2").textContent=Math.round(ss/st.nLand)+" mm · "+Math.round(ss/sc*100)+"%";$("m2").style.width=ss/sc*100+"%";
+  $("s3").textContent=Math.round(sg/st.nLand)+" mm · "+Math.round(sg/st.nLand/GMAX*100)+"%";$("m3").style.width=sg/st.nLand/GMAX*100+"%";
+  if(pin>=0&&!$("probePop").hidden)fillProbe(false);
+  if(mode==="mission"&&phase==="run")renderObjectives();
+}
+// fiche de la case sondée : caractéristiques du terrain et état en direct
+let pin=-1, pinCov=-1;
+function probeHTML(i){const c=C[cov[i]];return "<dt>Land cover</dt><dd>"+c.name+(dist[i]===0?" · river bed":"")+(pump[i]?" · pump":"")+"</dd><dt>Elevation</dt><dd>"+fx(h[i])+" m</dd><dt>Surface water depth</dt><dd>"+(W[i]>=1000?fx(W[i]/1000)+" m":fx(W[i])+" mm")+"</dd><dt>Flow speed</dt><dd>"+(V[i]*100<1?"0":V[i]<1?Math.round(V[i]*100)+" cm/s":fx(V[i])+" m/s")+"</dd><dt>Flow</dt><dd>"+(s.fr[i]===1?"slowed":s.fr[i]===2?"sped up":"natural")+" · n = "+String(+s.nOf(i).toFixed(3))+"</dd><dt>Soil</dt><dd>"+(s.soilv[i]&&cov[i]===2?"living (+20 mm)":"ordinary")+"</dd><dt>Water pollution</dt><dd>"+(W[i]>0.5?Math.round(s.L[i]/W[i])+" mg/L":"–")+"</dd><dt>Soil filled to</dt><dd>"+Math.round(S[i]/c.cap*100)+"% of "+c.cap+" mm</dd><dt>Can absorb in a 2-hour storm</dt><dd>"+(room2h(i)<0?"–":Math.round(room2h(i))+" mm")+"</dd><dt>Groundwater below surface</dt><dd>"+fx(DAQ*(1-G[i]/GMAX))+" m</dd>"}
+function fillProbe(full){const i=pin;if(i<0||sea[i]){closeProbe();return}const k=cov[i],c=C[k];
+  if(full||k!==pinCov){pinCov=k;$("ppIcon").innerHTML="";$("ppIcon").appendChild(iconCanvas((block,x,y)=>{block(rgb(COVCOL[k],1));drawCover(k,k*37+5,x,y,0)}));
+    $("ppName").textContent=c.name+(s.res[i]?" · reservoir":"");$("ppTxt").textContent=s.res[i]?"Lined water reservoir: sealed off from the soil, it does not infiltrate and does not recharge the groundwater. It fills by pumping the groundwater during the filling season, then irrigates the surrounding crops.":LGD[k];
+    $("ppBars").innerHTML=bars(c,k).map(b=>"<dt>"+b[0]+"</dt><dd><span class=\"lg-bar\"><i style=\"width:"+Math.round(Math.max(0.04,Math.min(1,b[1]))*100)+"%\"></i></span><em>"+b[2]+"</em></dd>").join("")}
+  $("ppPos").textContent="tile "+(i%GW)+","+(i/GW|0)+" · "+fx(h[i])+" m elevation";$("ppState").innerHTML=probeHTML(i)}
+function openProbe(i){if(i<0||sea[i])return;const was=$("probePop").hidden;pin=i;$("probePop").hidden=false;fillProbe(true);isoDirty=true;if(was)$("ppClose").focus({preventScroll:true})}
+function closeProbe(){$("probePop").hidden=true;pin=-1;pinCov=-1;isoDirty=true}
+$("ppClose").addEventListener("click",closeProbe);
+// place pour la pluie : ce qu'une case peut absorber en 2 heures d'orage (place libre du sol, vitesse d'infiltration qui baisse quand le sol se remplit)
+function room2h(i){if(s.res[i]||W[i]>200)return -1;const cap=s.capOf(i),k=S[i]/cap;let a=0,sv=S[i];for(let q=0;q<12;q++){const v=Math.min(s.capOf(i)-sv,(C[cov[i]].inf+(s.soilv[i]&&cov[i]===2?8:0))*s.DT*(1-0.8*sv/cap));if(v<=0)break;a+=v;sv+=v}return a}
+function roomCol(i){const a=room2h(i);if(a<0)return "rgb(128,136,140)";const k=Math.min(1,a/60);
+  return k<.35?mix([196,64,46],[232,190,84],k/.35):mix([232,190,84],[44,96,170],(k-.35)/.65)}
+function legText(){$("legend").textContent=view3d&&view==="terrain"?LEG.t3:LEG[view]}
+const LEG={t3:"Blue: surface water, darker where it is deeper. Red frame: flooded town. Orange dot: thirsty crop. A tile is 250 m across and the relief is exaggerated for readability. The detailed legend is below the map.",terrain:"Blue: surface water, darker where it is deeper. Brown lines: contour lines every 5 m. Red frame: flooded town. Orange dot: crop short of water. Disc: pump. A tile is 250 m across.",
+ sol:"How much each tile can still absorb during a 2-hour storm, depending on the room left in its soil and how fast water gets in. Red: almost nothing, the rain will run off. Yellow: some of it. Blue: 60 mm or more, the storm soaks into the soil. Grey: lined surface or open water.",
+ vit:"From pale yellow (a few cm/s: the water lingers and can soak in) to red (over 1 m/s: it races downstream). The white dots are tracers carried by the current; they are easiest to follow at speed ×1. Green zigzag: hedge or meander. Light line: ditch or straightened bed.",
+ qual:"From light blue (clean water) to dark brown (water heavily loaded with soil, fertilisers and pesticides). Water picks up a load as it runs off crops, bare soil and the town; it sheds it by soaking in or crossing grassland, forest, hedges and wetlands. White diamond: the town's drinking water intake. The figures are an index, not a real measurement.",
+ nappe:"From sand (groundwater 15 m below the surface) to deep blue (groundwater at the surface). The river drains the groundwater where it is high: that is what keeps it flowing without rain."};
+
+/* ---------- outils ---------- */
+const tb=$("tools");
+function buildTools(){tb.innerHTML="";const allow=TOOLS.map(t=>t.id);          // tous les aménagements, dans toutes les missions
+  TOOLS.forEach(tl=>{ if(allow.indexOf(tl.id)<0)return; const b=document.createElement("button");b.className="tool";b.dataset.tool=tl.id;
+    if(tl.cov!==undefined){const sp=document.createElement("span");sp.className="sw";sp.style.background="rgb("+C[tl.cov].col+")";b.appendChild(sp)}
+    b.appendChild(document.createTextNode(tl.name));
+    if(mode==="mission"&&tl.cost!==undefined){const c=document.createElement("small");c.textContent=tl.cost+" cr.";b.appendChild(c)}
+    tb.appendChild(b)});markLegend()}
+function setTool(id){tool=id;markLegend();isoDirty=true;preview=null;tb.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tool===id));
+  const tl=TOOLS.find(x=>x.id===id);$("tooltext").textContent=tl.txt;cv.style.touchAction=id==="inspect"?"pan-y":"none";
+  const p=$("toolprops");
+  if(id==="dam"){p.innerHTML='<span>Type</span><button type="button" data-damt="0" aria-pressed="'+!damEcr+'">Solid</button> <button type="button" data-damt="1" aria-pressed="'+damEcr+'">Flood-control (+'+COST_ECR+' cr.)</button><span style="margin-left:10px">Height</span>'+[2,4,6].map(v=>'<button type="button" data-damh="'+v+'" aria-pressed="'+(v===damH)+'">'+v+' m</button>').join(" ");
+    p.querySelectorAll("[data-damt]").forEach(b=>b.addEventListener("click",()=>{damEcr=b.dataset.damt==="1";p.querySelectorAll("[data-damt]").forEach(o=>o.setAttribute("aria-pressed",o===b));updPreview();isoDirty=true}));
+    p.querySelectorAll("[data-damh]").forEach(b=>b.addEventListener("click",()=>{damH=+b.dataset.damh;p.querySelectorAll("[data-damh]").forEach(o=>o.setAttribute("aria-pressed",o===b));updPreview();isoDirty=true}));return}
+  if(tl.cov!==undefined){const c=C[tl.cov];p.innerHTML="<span>infiltration <b>"+c.inf+" mm/h</b></span><span>soil storage <b>"+c.cap+" mm</b></span><span>roughness <b>n = "+String(c.n)+"</b></span><span>transpiration <b>× "+String(c.kc)+"</b></span>"}else p.innerHTML=""}
+tb.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(mode==="mission"&&(phase==="run"||phase==="done")&&b.dataset.tool!=="inspect"){backToPrep();toast("Simulation stopped: the terrain is back to its preparation state, you can shape it.")}
+  if(mode==="mission"&&phase==="load")return;
+  setTool(b.dataset.tool)});
+// message bref sous la barre d'outils
+let toastT=0;function toast(msg){const el=$("toolmsg");el.textContent=msg;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,4500)}
+function group(attr,fn){document.querySelectorAll("["+attr+"]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("["+attr+"]").forEach(o=>o.setAttribute("aria-pressed",o===b));fn(b.getAttribute(attr))}))}
+function setSpeed(v){speed=v;document.querySelectorAll("[data-speed]").forEach(o=>o.setAttribute("aria-pressed",+o.dataset.speed===v))}
+group("data-speed",v=>speed=+v);group("data-brush",v=>brush=+v);group("data-view",v=>{view=v;legText();isoDirty=true});
+document.querySelectorAll("[data-rain]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.rain.split(",");s.startRain(+a[0],+a[1])}));
+$("meteo").addEventListener("change",e=>{if(mode==="sandbox")st.meteo=e.target.value});
+$("etp").addEventListener("input",e=>{const v=+e.target.value;$("etpv").textContent=String(v)+" mm/d";if(mode==="sandbox")st.etpDay=v});
+$("newmap").addEventListener("click",()=>{clearDams();s.generate((Math.random()*1e9)|0);baseDirty=true});
+
+let painting=false,stroke=null;
+function tileAt(e){const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*GW),y=Math.floor((e.clientY-r.top)/r.height*GH);
+  return x<0||y<0||x>=GW||y>=GH?-1:y*GW+x}
+function flashBudget(){const b=$("mbudget");b.classList.add("flash");$("mbudtxt").textContent="Budget used up: "+tal.cost+" / "+M().budget+" credits";setTimeout(()=>b.classList.remove("flash"),900)}
+function clearDams(){dams=[];damMap.fill(0);preview=null;s.setOrifices([])}
+function syncOris(){s.setOrifices(dams.filter(d=>d.ori).map(d=>d.ori))}
+function updPreview(){preview=tool==="dam"&&hover>=0&&!sea[hover]?s.damPlan(hover,damH):null;
+  if(tool!=="dam")return; const p=preview,el=$("tooltext");
+  if(!p){el.textContent=TOOLS.find(x=>x.id==="dam").txt;return}
+  if(damMap[hover]){el.textContent="Click to remove this dam.";return}
+  if(!p.ok){el.textContent=p.why==="ville"?"You can't dam a valley across the town: choose a spot upstream or downstream of the houses.":"Here, the dam would not rest on two slopes higher than its crest: the water would go around it. Click lower down in the bottom of a valley, or lower its height.";return}
+  let c=0;for(const j of p.line)c+=Math.max(0,p.crest-h[j])/2*s.COST_UP;
+  if(damEcr)c+=COST_ECR;
+  el.textContent=(damEcr?"Flood-control dam":"Solid dam")+","+p.line.length+" tiles long, crest "+damH+" m above the valley floor, reservoir of about "+p.up.length+" tiles ("+(Math.round(p.up.length*0.0625*10)/10+"")+" km²): "+Math.round(c)+" credits."+(damEcr?" Its bottom outlet lets up to 30 m³/s through: the reservoir only fills during floods and empties afterwards.":" It lets nothing through until the reservoir is full.")}
+function placeDam(i,H,ecr,quiet){const mis=mode==="mission";
+  if(!quiet&&damMap[i]){const d=dams[damMap[i]-1];d.tiles.forEach((j,k)=>{h[j]=d.prev[k];damMap[j]=0});dams[dams.indexOf(d)]={tiles:[],prev:[]};
+    syncOris();if(mis){tal=tally();renderObjectives()}baseDirty=true;updPreview();return false}
+  const p=s.damPlan(i,H); if(!p||!p.ok){if(!quiet)updPreview();return false}
+  const ori=ecr?s.orificeFor(p,i):null, prev=p.line.map(j=>h[j]); p.line.forEach(j=>{h[j]=Math.max(h[j],p.crest)});
+  dams.push({tiles:p.line,prev,along:p.along,ori,oriTile:ecr?i:-1});p.line.forEach(j=>damMap[j]=dams.length);
+  if(mis){const t2=tally();if(t2.cost>M().budget){const d=dams.pop();d.tiles.forEach((j,k)=>{h[j]=d.prev[k];damMap[j]=0});if(!quiet)flashBudget();return false}tal=t2;if(!quiet)renderObjectives()}
+  syncOris();baseDirty=true;if(!quiet)updPreview();return true}
+function apply(i){ if(i<0||tool==="inspect")return; const mis=mode==="mission"; if(mis&&phase!=="prep"){toast("The simulation is running or finished: choose “Stop and edit” to shape the land.");return}
+  if(!$("probePop").hidden&&!sea[i]){pin=i;pinCov=-1}
+  if(tool==="dam"){if(!stroke.dd){stroke.dd=1;placeDam(i,damH,damEcr)}return}
+  const tl=TOOLS.find(x=>x.id===tool),r=(brush&&tool!=="pump")?1:0,x0=i%GW,y0=i/GW|0; let changed=false,refused=false;
+  for(let y=y0-r;y<=y0+r;y++)for(let x=x0-r;x<=x0+r;x++){ if(x<0||y<0||x>=GW||y>=GH-2)continue; const j=y*GW+x;
+    if(mis&&ctx.cov0[j]===4)continue;                       // la ville existante ne se déplace pas
+    const oc=cov[j],oh=h[j],op=pump[j],of=s.fr[j],orr=s.res[j],osv=s.soilv[j];
+    if(tl.cov!==undefined){ if(oc===tl.cov)continue; cov[j]=tl.cov; if(tl.cov!==2)s.setSoil(j,0) }
+    else if(tool==="soil"){ if(oc!==2)continue; if(stroke.erase===undefined)stroke.erase=!!osv; const nv=stroke.erase?0:1; if(osv===nv)continue; s.setSoil(j,nv) }
+    else if(tool==="res"){ if(oc===4||dist[j]===0)continue; if(stroke.erase===undefined)stroke.erase=!!orr; const nv=stroke.erase?0:1; if(orr===nv)continue; s.setRes(j,nv) }
+    else if(tool==="slow"||tool==="fast"){ if(oc===4)continue; const val=tool==="slow"?1:2;
+      if(stroke.erase===undefined)stroke.erase=(of===val);          // repasser sur une case aménagée efface
+      const nv=stroke.erase?(mis&&ctx.fr0[j]!==val?ctx.fr0[j]:0):val; if(of===nv)continue; s.fr[j]=nv }
+    else { if(stroke.has(j))continue; stroke.add(j);
+      if(tool==="pump")s.setPump(j,!op); else h[j]=Math.max(0.5,Math.min(95,oh+(tool==="up"?2:-2))) }
+    if(mis){const t2=tally(); if(t2.cost>M().budget){cov[j]=oc;h[j]=oh;s.fr[j]=of;if(s.res[j]!==orr)s.setRes(j,orr);s.setSoil(j,osv);if(pump[j]!==op)s.setPump(j,op);refused=true;continue} tal=t2}
+    if(S[j]>C[cov[j]].cap)S[j]=C[cov[j]].cap; changed=true }
+  if(changed){baseDirty=true;if(mis)renderObjectives()} if(refused)flashBudget() }
+cv.addEventListener("pointerdown",e=>{hover=tileAt(e);if(tool!=="inspect"){painting=true;stroke=new Set();try{cv.setPointerCapture(e.pointerId)}catch(_){ }apply(hover)}});
+cv.addEventListener("pointermove",e=>{const hv=tileAt(e);if(hv!==hover){hover=hv;updPreview()}if(painting)apply(hover)});
+cv.addEventListener("pointerup",()=>painting=false);
+cv.addEventListener("click",e=>{if(tool==="inspect")openProbe(tileAt(e))});cv.addEventListener("pointercancel",()=>painting=false);
+cv.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&!painting)hover=-1});
+
+let frame=0;
+function loop(){
+  stepped=0;
+  if(mode==="sandbox"){ if(playing){for(let k=0;k<speed;k++)s.step();stepped=speed} }
+  else if(phase==="run"&&playing){ const end=SCR().days*144; for(let k=0;k<speed&&st.t<end;k++){s.step();stepped++} if(st.t>=end)finish() }
+  if(view3d&&baseDirty){litDirty=true;baseDirty=false;isoDirty=true}
+  if(spin)spin(performance.now());
+  if(phase!=="load"){ if(view3d){ if(isoDirty||stepped||frame%30===0){if(frame%60===0)readTheme();render3d()} } else draw();
+    if(frame%6===0){updatePanels();drawHydro();drawNappe();if(frame%60===0)hydroStatic()}} frame++; requestAnimationFrame(loop) }
+renderNav(); buildTools(); resize(); readTheme(); buildLegend(); setTool("inspect"); setMode3d(true); legText(); hydroStatic();
+window.addEventListener("resize",resize); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(resize);
+loadMission(0); loop();
+let tutoOff=false;try{tutoOff=!!localStorage.getItem("gag-tuto-off")}catch(e){}
+$("tutoOff").checked=tutoOff;
+if(!tutoOff)setTimeout(()=>tutoShow(0),700);   // le tutoriel s'ouvre à chaque démarrage, sauf si le joueur l'a désactivé
+})();
+</script>
