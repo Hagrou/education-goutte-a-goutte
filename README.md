@@ -2,9 +2,9 @@
 
 *Comprendre le cycle de l'eau en aménageant un territoire*
 
-**[▶ Jouer en ligne](https://hagrou.github.io/goutte-a-goutte/)** — dans le navigateur, sans rien installer.
+**[▶ Jouer en ligne](https://hagrou.github.io/education-goutte-a-goutte/)** — dans le navigateur, sans rien installer.
 
-🇬🇧 *English version: [play online](https://hagrou.github.io/goutte-a-goutte/en/) · [README in English](README.en.md)*
+🇬🇧 *English version: [play online](https://hagrou.github.io/education-goutte-a-goutte/en/) · [README in English](README.en.md)*
 
 Voici un "serious game" pour comprendre le cycle de l'eau et ses enjeux. Le joueur aménage un bassin versant (forêts, prairies, cultures, ville, barrages, haies, pompes) et observe ce que chaque choix change pour les crues, la rivière en été, la nappe, la qualité de l'eau et la pluie elle-même.
 
@@ -17,9 +17,9 @@ Voici un "serious game" pour comprendre le cycle de l'eau et ses enjeux. Le joue
 
 ## Lancer le jeu
 
-**En ligne** : ouvrez [https://hagrou.github.io/goutte-a-goutte/](https://hagrou.github.io/goutte-a-goutte/) dans un navigateur récent (Chrome, Firefox, Safari, Edge). Il n'y a rien à installer.
+**En ligne** : ouvrez [https://hagrou.github.io/education-goutte-a-goutte/](https://hagrou.github.io/education-goutte-a-goutte/) dans un navigateur récent (Chrome, Firefox, Safari, Edge). Il n'y a rien à installer.
 
-**En anglais** : [https://hagrou.github.io/goutte-a-goutte/en/](https://hagrou.github.io/goutte-a-goutte/en/) (« Drop by Drop »). Un bouton en haut à droite du jeu passe d'une langue à l'autre.
+**En anglais** : [https://hagrou.github.io/education-goutte-a-goutte/en/](https://hagrou.github.io/education-goutte-a-goutte/en/) (« Drop by Drop »). Un bouton en haut à droite du jeu passe d'une langue à l'autre.
 
 **Hors ligne** : téléchargez le fichier `index.html` (ou `en/index.html` pour l'anglais) (ou tout le dépôt avec « Code » → « Download ZIP ») et ouvrez-le dans un navigateur.
 
