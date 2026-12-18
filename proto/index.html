@@ -139,7 +139,45 @@ button.pill.mission{cursor:pointer}
 .star.lit{color:#ffc61a;transform:scale(1);text-shadow:0 4px 0 #d49b00}
 .end h2{text-align:center}
 .btn.badge{background:var(--purple);color:#fff;box-shadow:0 5px 0 #5a43d0}
-#share{z-index:41}
+#share{z-index:42}
+#award,#case{z-index:41}
+#award{background:rgba(12,16,40,.84);overflow:hidden}
+.award{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;max-width:min(520px,92vw);perspective:900px}
+.award .rays{position:absolute;left:50%;top:150px;width:1000px;height:1000px;margin:-500px 0 0 -500px;border-radius:50%;pointer-events:none;opacity:0;
+  background:repeating-conic-gradient(rgba(var(--glow),.4) 0 8deg,transparent 8deg 22.5deg);
+  -webkit-mask:radial-gradient(circle,#000 0,#000 14%,transparent 60%);mask:radial-gradient(circle,#000 0,#000 14%,transparent 60%);animation:spin 16s linear infinite}
+.award.go .rays{opacity:1;transition:opacity .8s .55s}
+@keyframes spin{to{transform:rotate(360deg)}}
+#awMedal{position:relative;width:300px;height:327px;filter:drop-shadow(0 0 30px rgba(var(--glow),.55))}
+.award.go #awMedal{animation:medal 1.15s cubic-bezier(.25,1.2,.4,1) both}
+@keyframes medal{0%{transform:translateY(-75vh) rotateY(0) scale(.5);opacity:0}15%{opacity:1}60%{transform:translateY(0) rotateY(720deg) scale(1.12)}80%{transform:scale(.96)}100%{transform:none}}
+.award .awk,.award h2,.award .aws,.award .awq,.award .prow{position:relative;opacity:0}
+.award.go .awk{animation:rise .45s .95s cubic-bezier(.2,1.5,.4,1) both}
+.award.go h2{animation:rise .5s 1.05s cubic-bezier(.2,1.5,.4,1) both}
+.award.go .aws{animation:rise .45s 1.2s both}
+.award.go .awq{animation:rise .45s 1.7s both}
+.award.go .prow{animation:rise .45s 2s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.85)}to{opacity:1;transform:none}}
+.award .awk{font-weight:700;color:rgb(var(--glow));text-transform:uppercase;letter-spacing:.08em;font-size:18px;margin-top:-4px}
+.award h2{font-size:42px;margin:4px 0 2px;line-height:1.05;text-shadow:0 4px 0 rgba(0,0,0,.3)}
+.award .aws{font-size:18px;opacity:.85}
+.award .awq{display:flex;gap:12px;align-items:center;background:#fff;color:var(--ink);border-radius:20px;padding:10px 16px;margin-top:16px;text-align:left;font-size:16px;line-height:1.3;max-width:440px}
+.award .awq>span{font-size:34px}
+.award .awq p{margin:0}
+.award .awq b{color:var(--purple);font-size:14px}
+.award .prow{justify-content:center;margin-top:16px}
+.award .btn:not(.big){color:var(--ink)}
+.panel.case{width:min(720px,94vw);max-width:none}
+.panel.case h2 small{font-size:18px;color:var(--muted);font-weight:500}
+.panel.case h3{margin:14px 0 8px;font-size:18px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.bcell{display:flex;flex-direction:column;align-items:center;gap:2px;background:#f3f5ff;border:0;border-radius:18px;padding:8px 6px 10px;font:inherit;color:var(--ink);cursor:default}
+.bcell:disabled{opacity:.8}
+.bcell canvas{width:80px;height:85px}
+.bcell b{font-size:14px;line-height:1.1;text-align:center}
+.bcell small{font-size:12px;color:var(--muted);text-align:center;line-height:1.15}
+.bcell.got{background:#fff;box-shadow:0 4px 0 rgba(29,35,64,.12),inset 0 0 0 2px #e6e9f8;cursor:pointer;transition:transform .15s}
+.bcell.got:hover{transform:translateY(-3px)}
 .panel.share{text-align:center}
 #shareImg{display:block;height:min(68vh,640px);width:auto;max-width:100%;margin:0 auto;border-radius:18px;box-shadow:0 8px 24px rgba(29,35,64,.25)}
 .shint{font-size:15px!important;color:var(--muted);margin:12px 0 0!important}
@@ -277,7 +315,7 @@ button.pill.mission{cursor:pointer}
     <div class="kicker">Goutte à goutte</div>
     <h2>Missions 🗺️</h2>
     <div class="mlist" id="mlist"></div>
-    <div class="prow"><button class="btn" id="bMClose">Fermer</button></div>
+    <div class="prow"><button class="btn badge" id="bCase">🏅 Mes badges</button><button class="btn" id="bMClose">Fermer</button></div>
   </div>
 </div>
 
@@ -294,6 +332,30 @@ button.pill.mission{cursor:pointer}
       <button class="btn badge" id="bBadge" hidden>📸 Mon badge</button>
       <button class="btn big" id="bNext">Mission suivante ▶</button>
     </div>
+  </div>
+</div>
+
+<div id="award" class="overlay" hidden>
+  <div class="award">
+    <div class="rays"></div>
+    <canvas id="awMedal" width="440" height="480"></canvas>
+    <div class="awk" id="awKick"></div>
+    <h2 id="awName"></h2>
+    <div class="aws" id="awSub"></div>
+    <div class="awq"><span>👵</span><p><b>Mamie Josette</b><br><span id="awQuote"></span></p></div>
+    <div class="prow">
+      <button class="btn" id="bAwShare">📸 Partager</button>
+      <button class="btn big" id="bAwNext">Continuer</button>
+    </div>
+  </div>
+</div>
+
+<div id="case" class="overlay" hidden>
+  <div class="panel case">
+    <div class="kicker">Goutte à goutte</div>
+    <h2>Mes badges 🏅 <small id="caseCount"></small></h2>
+    <div id="caseList"></div>
+    <div class="prow"><button class="btn" id="bCaseClose">Fermer</button></div>
   </div>
 </div>
 
@@ -717,6 +779,13 @@ const Snd=(()=>{
     const e=ac.createGain();e.gain.setValueAtTime(o.vol||0.5,t);e.gain.exponentialRampToValueAtTime(0.0001,t+dur);
     src.connect(fl);fl.connect(e);e.connect(o.dest||sfx);src.start(t,Math.random()*1.2);src.stop(t+dur+0.05)}
   const mtof=n=>440*Math.pow(2,(n-69)/12);
+  // cuivre : dents de scie désaccordées, filtre qui s'ouvre à l'attaque, vibrato sur les notes longues
+  function brass(m,t,dur,vol){const f=mtof(m),e=ac.createGain(),lp=filt("lowpass",f*2,1.4);
+    lp.frequency.setValueAtTime(f*1.1,t);lp.frequency.linearRampToValueAtTime(f*7,t+0.05);lp.frequency.exponentialRampToValueAtTime(f*3,t+dur);
+    e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(vol,t+0.025);e.gain.setValueAtTime(vol*0.8,t+Math.max(0.03,dur*0.75));e.gain.exponentialRampToValueAtTime(0.0001,t+dur+0.1);
+    const vib=ac.createOscillator(),vg=ac.createGain();vib.frequency.value=5.6;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(dur>0.3?f*0.012:0,t+Math.min(dur,0.35));vib.connect(vg);
+    for(const d of [1,1.005,0.996]){const o=ac.createOscillator();o.type="sawtooth";o.frequency.value=f*d;vg.connect(o.frequency);o.connect(lp);o.start(t);o.stop(t+dur+0.15)}
+    vib.start(t);vib.stop(t+dur+0.15);lp.connect(e);e.connect(sfx)}
   // musique : arpèges doux au calme, mineur et rythmé pendant l'orage
   const CALM=[[48,60,64,67,71],[45,57,60,64,67],[41,57,60,65,69],[43,59,62,67,69]];
   const STORM=[[45,57,60,64,69],[41,57,60,65,69],[38,57,62,65,69],[40,56,59,64,68]];
@@ -747,6 +816,10 @@ const Snd=(()=>{
     chirp(){const b=2500+Math.random()*1300,n=2+(Math.random()*3|0);for(let k=0;k<n;k++)tone(b,0.08,{vol:0.045,when:k*0.11,slide:b*1.4})},
     splash(){burst(0.25,{f:1500,f2:400,type:"bandpass",vol:0.18,q:1.5})},
     star(k){tone(660*Math.pow(1.26,k),0.45,{type:"triangle",vol:0.25});tone(1320*Math.pow(1.26,k),0.6,{vol:0.1,when:0.05})},
+    fanfare(){if(!ac)return;const t=ac.currentTime+0.05;   // trompettes : ta-ta-ta taaa, ta-ta-ta taaaaa
+      for(const [ns,w,d] of [[[67],0,.11],[[67],.14,.11],[[67],.28,.11],[[72,64,60],.42,.55],[[67],1.0,.15],[[72],1.18,.15],[[76],1.36,.15],[[79,76,72],1.56,1.2]])ns.forEach((m,j)=>brass(m,t+w,d,j?0.07:0.15));
+      for(const w of [.42,1.56]){tone(98,0.5,{slide:55,vol:0.4,at:t+w});burst(0.25,{f:300,vol:0.25,at:t+w})}
+      burst(1.6,{type:"highpass",f:5000,vol:0.16,at:t+1.56})},
     win(){[523,659,784,1047,1319].forEach((f,k)=>tone(f,0.55,{type:"triangle",vol:0.2,when:k*0.1}))},
     fail(){[392,370,349,330].forEach((f,k)=>tone(f,k===3?0.9:0.35,{type:"sawtooth",vol:0.07,when:k*0.3}))},
     thud(){tone(90,0.35,{slide:45,vol:0.5});burst(0.25,{f:600,f2:120,vol:0.35})},
@@ -1094,7 +1167,7 @@ const PM=[
   tools:["forest","prairie","erase"],
   goals:[{g:"peak",k:0.30},{g:"infl",k:0.40},{g:"town",bonus:true}],
   win:r=>r.peak&&r.infl,
-  badge:{em:"🌳",nm:"Dompteur·se d'orage",
+  badge:{em:"⚡",nm:"Dompteur·se d'orage",
     facts:r=>[["🌊",pctS(-r.peakRed),"de vague"],["🧽",pctS(r.inflGain),"de pluie bue"],["🏠",String(r.flood),r.flood>1?"maisons inondées":"maison inondée"]],
     quote:"Je t'ai fait une tarte aux pommes pour te remercier 🥧 Passe la prendre, elle est encore tiède."},
   stars:[{l:"Vague −30 %",ok:r=>r.peak},{l:"Sol +40 %",ok:r=>r.infl},{l:"Ville au sec",ok:r=>r.town}],
@@ -1126,6 +1199,9 @@ const PM=[
          "Ta mission : freiner l'eau. Ton arme secrète : <b>la haie</b> 🌳. Posée sur la rivière, elle devient un méandre."],
   tools:["hedge","erase"],newTools:["hedge"],
   goals:[{g:"peak",k:0.20},{g:"lag",h:1},{g:"town"},{g:"harvest",k:0.95}],
+  badge:{em:"🐌",nm:"Pro du ralentissement",
+    facts:r=>[["🌊",pctS(-r.peakRed),"de vague"],["⏱️",(r.lagH>=0?"+":"−")+Math.abs(r.lagH).toFixed(1).replace(".",",")+" h","de retard"],["🌾",String(r.harvestPct).replace(".",",")+" %","de récolte"]],
+    quote:"Pas une goutte chez moi 💙 Je te garde un pot de confiture de mûres, celles de tes haies 🫐"},
   win:r=>r.peak&&r.lag&&r.town&&r.harvest,
   stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Vague −35 %",ok:r=>r.win&&r.peakRed>=35},{l:"Récolte ≥ 99 %",ok:r=>r.win&&r.harvestPct>=99}],
   learn:["Une crue, c'est de l'eau qui arrive <b>en même temps</b>. Freine-la : elle arrive étalée, et la vague est plus basse 🐢.",
@@ -1158,6 +1234,9 @@ const PM=[
          "Problème : le béton et le bitume ne boivent pas. La pluie qui tombe sur un toit, une route ou un parking file direct à la rivière. Construis sans faire grossir la vague… et sans mouiller la boulangerie 🥖."],
   tools:["town","forest","prairie","wetland","erase"],newTools:["town","wetland"],zone:6,
   goals:[{g:"build",n:60},{g:"peak",k:-0.05},{g:"town"}],
+  badge:{em:"🏡",nm:"Architecte au sec",
+    facts:r=>[["🏗️",String(r.newTown),"maisons construites"],["🌊",pctS(-r.peakRed),"de vague"],floodF(r)],
+    quote:"Kevin et moi, on a regardé l'orage depuis la fenêtre en mangeant des crêpes 🥞💙"},
   win:r=>r.build&&r.peak&&r.town,
   stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Vague −20 %",ok:r=>r.win&&r.peakRed>=20},{l:"150 pièces max",ok:r=>r.win&&r.cost<=150}],
   learn:["Le béton et le bitume ne boivent pas : chaque toit, chaque route renvoie sa pluie à la rivière, et plus vite 🏎️.",
@@ -1194,6 +1273,9 @@ PM.push({key:"m4",mi:3,num:4,title:"Sol saturé",emoji:"💦",
          "Cette fois, planter ne suffira pas. Il faut <b>stocker l'eau</b> le temps que la vague passe. Nouvel outil : <b>le barrage</b> 🧱."],
   tools:["dam","forest","prairie","wetland","erase"],newTools:["dam"],
   goals:[{g:"town"},{g:"peak",k:0.15},{g:"soil",info:true}],
+  badge:{em:"🦫",nm:"Ingénieur·e castor",
+    facts:r=>[floodF(r),["🌊",pctS(-r.peakRed),"de vague"],["🪙",String(r.cost),"pièces"]],
+    quote:"Pompon est ressorti. C'est bon signe 🐈💙"},
   win:r=>r.town&&r.peak,
   stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Vague −25 %",ok:r=>r.win&&r.peakRed>=25},{l:"100 pièces max",ok:r=>r.win&&r.cost<=100}],
   learn:["Une éponge pleine ne boit plus : après de longues pluies, presque toute l'eau ruisselle, forêt ou pas 🧽💦.",
@@ -1228,6 +1310,9 @@ PM.push({key:"m5",mi:4,num:5,title:"Opération eau propre",emoji:"🚰",
          "Problème : la ville pompe son eau potable dans la rivière, au <b>captage 🚰</b>. Si la pollution dépasse 50 mg/L, on coupe le robinet. Ta mission : nettoyer l'eau <b>avant</b> qu'elle arrive dans la rivière… sans supprimer les champs."],
   tools:["wetland","prairie","hedge","forest","erase"],newTools:[],
   goals:[{g:"tap",k:0.45},{g:"sea",k:0.5},{g:"crops",k:0.85}],
+  badge:{em:"🚰",nm:"Filtre humain",
+    facts:r=>[["🚰",pctS(-r.tapRed),"pollution au robinet"],["🌊",pctS(-r.seaRed),"pollution en mer"],["🌽",r.cropsPct+" %","de champs gardés"]],
+    quote:"Mon thé a retrouvé son goût 🫖💙 Kevin et moi, on trinque à l'eau du robinet."},
   win:r=>r.tap&&r.sea&&r.crops,
   stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Robinet −70 %",ok:r=>r.win&&r.tapRed>=70},{l:"Champs ≥ 90 %",ok:r=>r.win&&r.cropsPct>=90}],
   loseTitle:"L'eau a gagné 🟤",
@@ -1280,6 +1365,9 @@ PM.push({key:"m6",mi:5,num:6,title:"Canicule",emoji:"🥵",season:true,only:["me
          "Les pentes pelées laissent filer la pluie d'hiver à la mer en quelques heures 🏃‍♂️💨. Ta mission : faire entrer l'eau de l'hiver dans le sol, pour qu'il en reste dans la rivière à la fin de l'été 🏞️."],
   tools:["prairie","forest","wetland","dam","erase"],newTools:[],
   goals:[{g:"low",k:1.15},{g:"nappe",info:true},{g:"winter",k:0.40,bonus:true}],
+  badge:{em:"🏞️",nm:"Gardien·ne de la rivière",
+    facts:r=>[["🏞️",pctS(r.lowGain),"de rivière fin août"],["🌊",pctS(-r.peakRed),"de crue d'hiver"],["🪙",String(r.cost),"pièces"]],
+    quote:"Ma rivière coule encore fin août ! Kevin et moi, on y trempe les pieds 🦶💙"},
   win:r=>r.low,
   stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Rivière +25 %",ok:r=>r.win&&r.lowGain>=25},{l:"Crue d'hiver −40 %",ok:r=>r.win&&r.winter}],
   loseTitle:"La rivière a séché 🏜️",
@@ -1328,6 +1416,9 @@ PM.push({key:"m7",mi:6,num:7,title:"Partage de l'eau",emoji:"🌽",season:true,o
          "Mais l'eau pompée vient de la nappe, celle qui nourrit la rivière en été 🏞️. La loi oblige à laisser assez d'eau aux poissons : c'est le <b>débit réservé</b> 🐟⚖️. Ta mission : arroser les champs sans assécher la rivière."],
   tools:["pump","erase"],newTools:["pump"],
   goals:[{g:"stress",k:0.45},{g:"low",k:0.6},{g:"nappe",info:true}],
+  badge:{em:[{e:"🗡️",s:1.2},{e:"🛡️",s:0.8,y:0.06}],nm:"Juge de paix de l'eau",
+    facts:r=>[["🌽",pctS(-r.stressRed),"de soif des champs"],["🏞️",r.riverPct+" %","de rivière en été"],["🪙",String(r.cost),"pièces"]],
+    quote:"Jeannot m'a apporté un panier de tomates, et la rivière coule encore 🍅💙 Tout le monde est content !"},
   win:r=>r.stress&&r.low,
   stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Rivière ≥ 70 %",ok:r=>r.win&&r.riverPct>=70},{l:"100 pièces max",ok:r=>r.win&&r.cost<=100}],
   loseTitle:"Pas assez d'eau pour tout le monde 😬",
@@ -1379,6 +1470,9 @@ PM.push({key:"m8",mi:7,num:8,title:"D'où vient la pluie ?",emoji:"☁️",seaso
          "<small>🗺️ Pour cette mission, imagine que la carte représente une grande région, pas une petite vallée.</small>"],
   tools:["prairie","forest","wetland","erase"],newTools:[],
   goals:[{g:"et",k:0.12},{g:"stress",k:0.4,ref:"Sans toi"},{g:"crops",k:0.9},{g:"sky",info:true}],
+  badge:{em:"☁️",nm:"Faiseur·se de nuages",
+    facts:r=>[["💨",pctS(r.etGain),"d'eau vers le ciel"],["🌽",pctS(-r.stressRed),"de soif des champs"],["🌾",r.cropsPct+" %","de champs gardés"]],
+    quote:"Il a plu plus souvent cet été ! Pompon a sauté dans les flaques. Enfin… il a regardé les flaques 🐈💧"},
   win:r=>r.et&&r.stress&&r.crops,
   stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Soif −60 %",ok:r=>r.win&&r.stressRed>=60},{l:"400 pièces max",ok:r=>r.win&&r.cost<=400}],
   loseTitle:"Le ciel est resté vide 🏜️",
@@ -1430,6 +1524,9 @@ PM.push({key:"m9",mi:8,num:9,title:"3 ans de galère",emoji:"🏜️",season:tru
          "<small>⚖️ Le jeu simplifie beaucoup : il montre ce que chaque idée apporte et coûte, pas qui a raison dans la vraie vie.</small>"],
   tools:["res","soil","hedge","prairie","dam","erase"],newTools:["res","soil"],
   goals:[{g:"stress",k:0.25,ref:"Sans toi"},{g:"each",k:0.9},{g:"nappeEnd"},{g:"crops",k:0.9}],
+  badge:{em:"🌵",nm:"Survivant·e de la sécheresse",
+    facts:r=>[["🌽",pctS(-r.stressRed),"de soif des champs"],["🏞️",Math.min(...r.summers.filter(v=>v!=null))+" %","de rivière, pire été"],["🌾",r.cropsPct+" %","de champs gardés"]],
+    quote:"Trois ans de sécheresse et la vallée tient debout. Kevin dit que c'est grâce à toi. Moi aussi 💙"},
   win:r=>r.stress&&r.each&&r.nappeEnd&&r.crops,
   stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Soif −30 %",ok:r=>r.win&&r.stressRed>=30},{l:"Rivière ≥ 100 % chaque été",ok:r=>r.win&&r.summers.every(v=>v!=null&&v>=100)}],
   loseTitle:"La sécheresse a gagné 🏜️",
@@ -1484,6 +1581,9 @@ PM.push({key:"m10",mi:9,num:10,title:"Le grand final",emoji:"🏆",season:true,s
          "<small>🧱 Nouveauté : ici, le barrage a un <b>trou au fond</b>. La rivière passe dessous, seule la vague est retenue.</small>"],
   tools:["dam","prairie","forest","hedge","wetland","pump","erase"],newTools:[],
   goals:[{g:"town"},{g:"peak",k:0.15},{g:"stress",k:0.4,ref:"Sans toi"},{g:"low",k:0.5,ref:"Sans toi"},{g:"crops",k:0.8}],
+  badge:{em:"🏆",nm:"Sauveur·se de la vallée",
+    facts:r=>[floodF(r),["🏞️",r.riverPct+" %","de rivière en été"],["🌽",pctS(-r.stressRed),"de soif des champs"]],
+    quote:"Mes 79 ans au bord de la rivière : Kevin, Jeannot, Pompon et même le castor sont venus 🎂🦫 Le plus beau des cadeaux, c'est toi 💙"},
   win:r=>r.town&&r.peak&&r.stress&&r.low&&r.crops,
   stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Rivière ≥ 70 %",ok:r=>r.win&&r.riverPct>=70},{l:"Vague −35 %",ok:r=>r.win&&r.peakRed>=35}],
   winTitle:"La vallée est sauvée ! 🏆",loseTitle:"La vallée n'a pas tout encaissé 😬",
@@ -1742,11 +1842,12 @@ function badgesHTML(r){const own=r.allB||[],nw=r.newB||[];
 function finish(){
   st.m.t50=s.half();st.m.harvest=s.harvest();st.m.gEnd=s.gAvg();setPhase("end");
   const r=result();r.chaos=P_.badges?chaosStats():null;const lit=P_.stars.map(S=>S.ok(r)),n=lit.filter(Boolean).length;
-  const pr=PROG[P_.key]||{stars:0,won:false};pr.stars=Math.max(pr.stars,n);pr.won=pr.won||r.win;
-  if(P_.badges){r.newB=[];pr.badges=pr.badges||[];for(const B of P_.badges)if(B.ok(r)&&!pr.badges.includes(B.id)){pr.badges.push(B.id);r.newB.push(B.id)}r.allB=pr.badges}PROG[P_.key]=pr;if(!HASH)LS.set("gag-proto",PROG);   // les raccourcis de test n'enregistrent rien
+  const pr=PROG[P_.key]||{stars:0,won:false},wasWon=pr.won,failed=pr.fails||0;pr.stars=Math.max(pr.stars,n);pr.won=pr.won||r.win;if(!r.win&&!wasWon)pr.fails=failed+1;
+  if(P_.badges){r.newB=[];pr.badges=pr.badges||[];for(const B of P_.badges)if(B.ok(r)&&!pr.badges.includes(B.id)){pr.badges.push(B.id);r.newB.push(B.id)}r.allB=pr.badges}PROG[P_.key]=pr;
+  const awards=collectAwards(r,n,wasWon?0:failed);saveProg();
   $("endTitle").textContent=r.win?(n===3?P_.perfectTitle||"Parfait ! 🎉":P_.winTitle||"Mission réussie ! 💪"):(n||r.peak)?"Presque ! 😬":(P_.loseTitle||"La vague a gagné 🌊");
   $("endRows").innerHTML=rowsHTML(r);
-  lastEnd={r,n};$("bBadge").hidden=!(r.win&&P_.badge);
+  $("bBadge").hidden=!(r.win&&P_.badge&&PROG.bdg[P_.key]);
   $("starLbl").innerHTML=P_.stars.map((S,j)=>`<span class="${lit[j]?"on":""}">${S.l}</span>`).join("");
   $("learn").innerHTML="<b>💡 À retenir</b>"+(P_.learnFn?P_.learnFn(r):P_.learn).map(t=>"<p>"+t+"</p>").join("");
   const k=PM.indexOf(P_),nx=$("bNext");
@@ -1756,18 +1857,83 @@ function finish(){
   const stEls=document.querySelectorAll(".star");stEls.forEach(e=>e.classList.remove("lit"));
   setTimeout(()=>{$("end").hidden=false;if(HASH)stEls.forEach((e,j)=>lit[j]&&e.classList.add("lit"));drawWave($("endChart"),st.hist,baseHist,true);
     let c=0;lit.forEach((v,j)=>{if(v){const kk=c++;setTimeout(()=>{stEls[j].classList.add("lit");Snd.star(kk)},450+kk*380)}});
-    setTimeout(()=>{if(r.win){Snd.win();confettiBurst()}else Snd.fail()},450+c*380+200)},HASH?0:900);
+    setTimeout(()=>{if(r.win){Snd.win();confettiBurst()}else Snd.fail()},450+c*380+200);
+    if(awards.length&&(!HASH||/award$/.test(HASH)))setTimeout(()=>showAwards(awards),HASH?200:450+c*380+1700)},HASH?0:900);
 }
 
 /* =====================================================================
-   CARTE-BADGE À PARTAGER (format story 1080 × 1920)
-   Dessinée dans un canvas puis partagée en image : rien ne part sur
-   un serveur. Le QR code mène au jeu.
+   BADGES : catalogue, cérémonie (fanfare), carte à partager (format
+   story 1080 × 1920) et vitrine « Mes badges ».
+   Tout reste dans le navigateur : la carte est dessinée dans un canvas
+   et partagée en image. Le QR code mène au jeu.
    ===================================================================== */
-let lastEnd=null,shareFile=null,shareURL=null;
 const GAME_URL=/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,""):"https://hagrou.github.io/education-goutte-a-goutte/";
-const TIERS=[{nm:"bronze",a:[244,186,130],b:[184,106,58],c:[122,63,30]},{nm:"argent",a:[246,248,252],b:[172,182,200],c:[104,116,142]},{nm:"or",a:[255,230,110],b:[240,180,0],c:[168,111,0]}];
+// niveaux : 0 bronze, 1 argent, 2 or (selon les étoiles), 3 chaos, 4 spécial, 5 pas encore gagné
+const TIERS=[
+  {nm:"bronze",a:[244,186,130],b:[184,106,58],c:[122,63,30],rb:["#7b61ff","#5a43d0"],glow:"255,170,90"},
+  {nm:"argent",a:[246,248,252],b:[172,182,200],c:[104,116,142],rb:["#7b61ff","#5a43d0"],glow:"215,232,255"},
+  {nm:"or",a:[255,230,110],b:[240,180,0],c:[168,111,0],rb:["#7b61ff","#5a43d0"],glow:"255,210,63"},
+  {nm:"chaos",a:[255,104,84],b:[130,26,40],c:[44,14,24],rb:["#2a2233","#e03131"],glow:"255,90,70"},
+  {nm:"spécial",a:[206,192,255],b:[123,97,255],c:[70,46,170],rb:["#ffd23f","#e0a800"],glow:"180,160,255"},
+  {nm:"",a:[226,230,240],b:[196,202,216],c:[160,166,184],rb:["#c4c9d8","#aab0c8"],glow:"255,255,255"}];
 const css=c=>"rgb("+c.map(v=>v|0)+")";
+const floodF=r=>["🏠",String(r.flood),r.flood>1?"maisons inondées":"maison inondée"];
+const MAMIE_NEW=["Kevin dit que t'as un nouveau badge ! Je l'ai mis sur le frigo 🧲","Je l'ai montré à tout le club de belote. Elles sont jalouses 🃏😎","Kevin l'a mis en fond d'écran. Moi, je l'ai mis sur le frigo 🧲💙"];
+const MAMIE_UP=["Il brille encore plus que l'autre ! Je change celui du frigo 🧲✨","Encore mieux ? Pompon en a lâché sa croquette 🐈😮"];
+const MAMIE_CHAOS=["Un badge… de catastrophe ? Kevin trouve ça génial. Moi, je cache Pompon 🙈","Kevin l'a encadré. Moi, je l'ai mis dans les toilettes, c'est tout ce qu'il mérite 😤"];
+const BADGES={},BORDER=[];
+function addBadge(b){BADGES[b.id]=b;BORDER.push(b.id)}
+for(const p of PM)if(p.badge)addBadge(Object.assign({id:p.key,kind:"mission",kick:"Mission "+p.num+" · "+p.title,how:"Réussir la mission "+p.num},p.badge));
+addBadge({id:"legend",kind:"special",em:"👑",nm:"Légende de la vallée",how:"★★★ sur les 10 missions",sub:"Toutes les étoiles, toutes les missions",group:"mission",
+  quote:"Kevin a imprimé tous tes badges. Le frigo est plein, on a dû en acheter un deuxième 🧲😅"});
+addBadge({id:"radin",kind:"special",em:"🪙",nm:"Radin·e de génie",how:"Réussir une mission en dépensant la moitié du budget au plus",sub:"La vallée sauvée à prix mini",
+  quote:"Sauver la vallée sans vider la caisse ! Tu tiens ça de moi : je garde les bouts de ficelle depuis 1962 🧵"});
+addBadge({id:"tetu",kind:"special",em:"🔁",nm:"Têtu·e",how:"Réussir une mission après 5 essais ratés",sub:"Tomber 5 fois, se relever 6",
+  quote:"Tomber, se relever, recommencer. C'est ce que je disais à ton âge… à propos du vélo 🚲💙"});
+addBadge({id:"chaosall",kind:"special",em:"😈",nm:"Collectionneur·se du chaos",how:"Décrocher les 6 pires badges",sub:"Six catastrophes sur six",group:"chaos",
+  quote:"Six catastrophes sur six. Kevin est impressionné. Moi, je laisse les géraniums au grenier pour de bon 🌸🙈"});
+{const CH=PM.find(p=>p.badges);if(CH)for(const b of CH.badges)addBadge({id:"chaos-"+b.id,kind:"chaos",em:b.em,nm:b.nm,sub:b.txt,how:b.how,kick:"Pire badge · "+CH.title,group:"chaos",
+  quote:"Pompon et moi, on est sur l'armoire. Encore. J'espère que c'était pour la science 🐈🔬"})}
+const emTxt=em=>typeof em==="string"?em:em.map(l=>l.e).join("");
+// badges gagnés : PROG.bdg[id] = {t: niveau, f: chiffres de la carte, v: image de la vallée, k: mission, d: date}
+PROG.bdg=PROG.bdg||{};
+for(const p of PM){const pr=PROG[p.key];if(!pr)continue;   // progression d'avant les badges
+  if(p.badge&&pr.won&&!PROG.bdg[p.key])PROG.bdg[p.key]={t:clamp(pr.stars-1,0,2)};
+  if(pr.badges)for(const id of pr.badges)if(!PROG.bdg["chaos-"+id])PROG.bdg["chaos-"+id]={t:3}}
+function saveProg(){if(HASH)return;   // les raccourcis de test n'enregistrent rien
+  try{localStorage.setItem("gag-proto",JSON.stringify(PROG))}catch(e){   // stockage plein : on oublie les images des vallées, les plus anciennes d'abord
+    const ids=Object.keys(PROG.bdg).filter(k=>PROG.bdg[k].v).sort((a,b)=>(PROG.bdg[a].d||0)-(PROG.bdg[b].d||0));
+    for(const k of ids){delete PROG.bdg[k].v;try{localStorage.setItem("gag-proto",JSON.stringify(PROG));return}catch(e2){}}}}
+const chaosFacts=r=>[["🌊","× "+String(r.boomX).replace(".",","),"de vague"],["🏠",String(r.flood),r.flood>1?"maisons sous l'eau":"maison sous l'eau"],["🪓",String(r.chaos.forest),"cases de forêt rasées"]];
+// badges gagnés à la fin d'une partie (appelée par finish, PROG déjà à jour)
+function collectAwards(r,n,failed){
+  const A=[],B=PROG.bdg,d=Date.now();let shot;const V=()=>shot===undefined?(shot=valleyShot()):shot;
+  const give=(id,t,f,k,withV,up)=>{B[id]={t,f,v:withV?V():null,k,d};A.push({id,up})};
+  const mk="Mission "+P_.num+" · "+P_.title;
+  if(r.win&&P_.badge){const t=clamp(n-1,0,2),old=B[P_.key];if(!old||old.t<t)give(P_.key,t,P_.badge.facts(r),null,true,!!old)}
+  if(r.newB)for(const id of r.newB)give("chaos-"+id,3,chaosFacts(r),null,true,false);
+  if(r.win&&P_.badge&&r.cost<=BUDGET*0.5&&!B.radin)give("radin",4,[["🪙",r.cost+" / "+BUDGET,"pièces dépensées"],...P_.badge.facts(r).slice(0,2)],mk,true);
+  if(r.win&&P_.badge&&failed>=5&&!B.tetu)give("tetu",4,[["🔁",String(failed+1),"essais"],...P_.badge.facts(r).slice(0,2)],mk,true);
+  const ms=PM.filter(p=>p.badge);
+  if(!B.legend&&ms.every(p=>PROG[p.key]&&PROG[p.key].stars>=3))give("legend",2,[["⭐",ms.length*3+" / "+ms.length*3,"étoiles"],["🗺️",ms.length+" / "+ms.length,"missions"],["🥇",String(ms.length),"badges en or"]],null,false);
+  const cb=BORDER.filter(id=>BADGES[id].kind==="chaos");
+  if(!B.chaosall&&cb.length&&cb.every(id=>B[id]))give("chaosall",3,[["😈",cb.length+" / "+cb.length,"pires badges"],["🐈","1","chat traumatisé"],["🔬","100 %","pour la science"]],null,false);
+  return A}
+// la vallée du joueur, vue sous un angle fixe, dans un canvas à part (fond transparent)
+function renderValley(w,h,zoom){
+  const oc=document.createElement("canvas");oc.width=w;oc.height=h;
+  const sv={g,SS,OX,OY,cs,sn,order,orderRot,TR,TG,TB,LK,NIGHT,STORM,WIND};
+  g=oc.getContext("2d");TR=TG=TB=LK=1;NIGHT=STORM=WIND=0;cs=Math.cos(0.42);sn=Math.sin(0.42);
+  SS=1;OX=OY=0;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(let c=0;c<NC;c++)for(const z of [HC[c],-9]){P(c%CW,c/CW|0,z);x0=Math.min(x0,pt[0]);x1=Math.max(x1,pt[0]);y0=Math.min(y0,pt[1]);y1=Math.max(y1,pt[1])}
+  y0-=1.4;   // place pour les arbres du fond
+  SS=Math.min(w*0.96/(x1-x0),h*0.96/(y1-y0))*(zoom||1);OX=w/2-SS*(x0+x1)/2;OY=h/2-SS*(y0+y1)/2;
+  sortOrder();for(let c=0;c<NC;c++){P(c%CW,c/CW|0,HC[c]);CX[c]=pt[0];CY[c]=pt[1]}
+  resStats();for(let k=0;k<order.length;k++)drawTile(order[k]);skirts();
+  ({g,SS,OX,OY,cs,sn,order,orderRot,TR,TG,TB,LK,NIGHT,STORM,WIND}=sv);return oc}
+const VBG="#d9effd";   // fond de l'encadré « Ma vallée » (l'image est gardée en JPEG)
+function valleyShot(){const oc=document.createElement("canvas");oc.width=960;oc.height=430;const c=oc.getContext("2d");
+  c.fillStyle=VBG;c.fillRect(0,0,960,430);c.drawImage(renderValley(960,430,1.22),0,0);try{return oc.toDataURL("image/jpeg",0.82)}catch(e){return null}}
 // QR code : mode octet, correction M, versions 1 à 6 (jusqu'à 106 octets). Renvoie une grille de booléens (true = noir).
 function qrMatrix(text){
   const data=Array.from(new TextEncoder().encode(text));
@@ -1809,86 +1975,121 @@ function qrMatrix(text){
     for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])dark++;s+=Math.floor(Math.abs(dark*20-n*n*10)/(n*n))*10;return s};
   let best=0,bs=1e9;for(let m=0;m<8;m++){apply(m);fmt(m);const sc=score();if(sc<bs){bs=sc;best=m}apply(m)}
   apply(best);fmt(best);return M}
-// la vallée du joueur, vue sous un angle fixe, dans un canvas à part (fond transparent)
-function renderValley(w,h,zoom){
-  const oc=document.createElement("canvas");oc.width=w;oc.height=h;
-  const sv={g,SS,OX,OY,cs,sn,order,orderRot,TR,TG,TB,LK,NIGHT,STORM,WIND};
-  g=oc.getContext("2d");TR=TG=TB=LK=1;NIGHT=STORM=WIND=0;cs=Math.cos(0.42);sn=Math.sin(0.42);
-  SS=1;OX=OY=0;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
-  for(let c=0;c<NC;c++)for(const z of [HC[c],-9]){P(c%CW,c/CW|0,z);x0=Math.min(x0,pt[0]);x1=Math.max(x1,pt[0]);y0=Math.min(y0,pt[1]);y1=Math.max(y1,pt[1])}
-  y0-=1.4;   // place pour les arbres du fond
-  SS=Math.min(w*0.96/(x1-x0),h*0.96/(y1-y0))*(zoom||1);OX=w/2-SS*(x0+x1)/2;OY=h/2-SS*(y0+y1)/2;
-  sortOrder();for(let c=0;c<NC;c++){P(c%CW,c/CW|0,HC[c]);CX[c]=pt[0];CY[c]=pt[1]}
-  resStats();for(let k=0;k<order.length;k++)drawTile(order[k]);skirts();
-  ({g,SS,OX,OY,cs,sn,order,orderRot,TR,TG,TB,LK,NIGHT,STORM,WIND}=sv);return oc}
 function textLines(c,t,maxW){const L=[];let line="";for(const w of t.split(" ")){const tt=line?line+" "+w:w;if(c.measureText(tt).width>maxW&&line){L.push(line);line=w}else line=tt}L.push(line);return L}
-function fitFont(c,t,weight,size,maxW){while(size>20){c.font=weight+" "+size+"px Fredoka,sans-serif";if(c.measureText(t).width<=maxW)break;size-=2}return size}
+function fitFont(c,t,weight,size,maxW){while(size>14){c.font=weight+" "+size+"px Fredoka,sans-serif";if(c.measureText(t).width<=maxW)break;size-=2}return size}
 function rrect(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
-function makeBadge(r,n){
-  const B=P_.badge,T=TIERS[clamp(n-1,0,2)],W_=1080,H_=1920,c=document.createElement("canvas");c.width=W_;c.height=H_;const x=c.getContext("2d");
-  // fond : ciel du jeu et facettes low-poly
-  const bg=x.createLinearGradient(0,0,0,H_);bg.addColorStop(0,"#5bbcff");bg.addColorStop(0.55,"#a9e2ff");bg.addColorStop(1,"#e4f6ff");x.fillStyle=bg;x.fillRect(0,0,W_,H_);
+// emoji simple, ou plusieurs emojis superposés : [{e, x, y (fraction de la taille), s (échelle), r (rotation)}]
+function drawEm(c,em,cx,cy,size){c.save();c.textAlign="center";c.textBaseline="middle";
+  for(const l of typeof em==="string"?[{e:em}]:em){c.save();c.translate(cx+(l.x||0)*size,cy+(l.y||0)*size);if(l.r)c.rotate(l.r);c.font=Math.round(size*(l.s||1))+"px sans-serif";c.fillText(l.e,0,0);c.restore()}
+  c.restore()}
+// médaille low-poly : rubans, ombre, facettes, disque, emoji
+function drawMedal(c,cx,cy,R,t,em,ribbon){const T=TIERS[t],K=14,k=R/150;
+  if(ribbon)for(const [sx,col] of [[-1,T.rb[0]],[1,T.rb[1]]]){c.fillStyle=col;c.beginPath();c.moveTo(cx+sx*20*k,cy);c.lineTo(cx+sx*110*k,cy+150*k);c.lineTo(cx+sx*80*k,cy+210*k);
+    c.lineTo(cx+sx*55*k,cy+170*k);c.lineTo(cx+sx*20*k,cy+215*k);c.lineTo(cx-sx*40*k,cy+60*k);c.closePath();c.fill()}
+  const pp=(i,rad)=>[cx+Math.cos(i/K*2*Math.PI-Math.PI/2)*rad,cy+Math.sin(i/K*2*Math.PI-Math.PI/2)*rad];
+  c.fillStyle="rgba(29,35,64,.25)";c.beginPath();for(let i=0;i<K;i++){const p=pp(i,R+8*k);c.lineTo(p[0],p[1]+12*k)}c.closePath();c.fill();
+  for(let i=0;i<K;i++){const p=pp(i,R),q=pp(i+1,R),m=pp(i+0.5,R*0.72),f=0.35+0.65*((Math.cos(i/K*2*Math.PI+2.3)+1)/2);
+    c.fillStyle=css(mixc(T.b,T.a,f));c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.lineTo(m[0],m[1]);c.closePath();c.fill();
+    const p2=pp(i-0.5,R*0.72);c.fillStyle=css(mixc(T.c,T.b,f));c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(m[0],m[1]);c.lineTo(p2[0],p2[1]);c.closePath();c.fill()}
+  c.fillStyle=css(mixc(T.a,[255,255,255],t===3?0.1:0.35));c.beginPath();for(let i=0;i<K;i++){const p=pp(i+0.5,R*0.72);c.lineTo(p[0],p[1])}c.closePath();c.fill();
+  if(t===5)c.globalAlpha=0.55;drawEm(c,em,cx,cy+R*0.05,R*0.85);c.globalAlpha=1}
+
+/* ----- la carte à partager ----- */
+async function makeBadge(id){
+  const B=BADGES[id],rec=PROG.bdg[id],T=TIERS[rec.t],dark=rec.t===3,W_=1080,H_=1920,cv_=document.createElement("canvas");cv_.width=W_;cv_.height=H_;const x=cv_.getContext("2d");
+  const ink=dark?"#fff":"#1d2340",accent=dark?"#ffb0a3":"#7b61ff";
+  // fond : ciel du jeu (ou ciel d'apocalypse) et facettes low-poly
+  const bg=x.createLinearGradient(0,0,0,H_);
+  if(dark){bg.addColorStop(0,"#1c1230");bg.addColorStop(0.55,"#5a1a2c");bg.addColorStop(1,"#b8432c")}else{bg.addColorStop(0,"#5bbcff");bg.addColorStop(0.55,"#a9e2ff");bg.addColorStop(1,"#e4f6ff")}
+  x.fillStyle=bg;x.fillRect(0,0,W_,H_);
   const cols=6,rows=11,cw_=W_/cols,ch_=H_/rows,V=(i,j)=>[i*cw_+(i%cols&&i<cols?(hsh(i*31+j,3)-0.5)*cw_*0.5:0),j*ch_+(j%rows&&j<rows?(hsh(i*17+j,5)-0.5)*ch_*0.5:0)];
   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const a=V(i,j),b=V(i+1,j),cc=V(i+1,j+1),d=V(i,j+1);
-    for(const [p,q,s_,k] of [[a,b,cc,0],[a,cc,d,1]]){x.fillStyle=hsh(i*7+j*13,k)<0.5?"rgba(255,255,255,"+(0.04+0.1*hsh(i+j*9,k+2)).toFixed(3)+")":"rgba(20,80,160,"+(0.03+0.05*hsh(i+j*5,k+4)).toFixed(3)+")";
+    for(const [p,q,s_,k] of [[a,b,cc,0],[a,cc,d,1]]){x.fillStyle=hsh(i*7+j*13,k)<0.5?"rgba(255,255,255,"+(0.04+0.1*hsh(i+j*9,k+2)).toFixed(3)+")":"rgba(20,"+(dark?20:80)+","+(dark?40:160)+","+(0.03+0.05*hsh(i+j*5,k+4)).toFixed(3)+")";
       x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.lineTo(s_[0],s_[1]);x.closePath();x.fill()}}
   x.textAlign="center";x.textBaseline="alphabetic";
   // logo
-  x.font="700 58px Fredoka,sans-serif";const l1="Goutte ",l2="à",l3=" goutte",wl=x.measureText(l1+l2+l3).width;let lx=W_/2-wl/2;x.textAlign="left";
-  for(const [s_,col,sh] of [[l1,"#fff","#2b7fd0"],[l2,"#ffd23f","#c98a00"],[l3,"#fff","#2b7fd0"]]){x.fillStyle=sh;x.fillText(s_,lx,124);x.fillStyle=col;x.fillText(s_,lx,118);lx+=x.measureText(s_).width}
+  x.font="700 58px Fredoka,sans-serif";const l1="Goutte ",l2="à",l3=" goutte";let lx=W_/2-x.measureText(l1+l2+l3).width/2;x.textAlign="left";
+  for(const [s_,col,sh] of [[l1,"#fff","#2b7fd0"],[l2,"#ffd23f","#c98a00"],[l3,"#fff","#2b7fd0"]]){x.fillStyle=dark?"#000":sh;x.fillText(s_,lx,124);x.fillStyle=col;x.fillText(s_,lx,118);lx+=x.measureText(s_).width}
   x.textAlign="center";
-  // médaille : rubans, facettes, anneau, emoji
-  const mx=W_/2,my=340,R=150;
-  for(const [sx,col] of [[-1,"#7b61ff"],[1,"#5a43d0"]]){x.fillStyle=col;x.beginPath();x.moveTo(mx+sx*20,my);x.lineTo(mx+sx*110,my+150);x.lineTo(mx+sx*80,my+210);x.lineTo(mx+sx*55,my+170);x.lineTo(mx+sx*20,my+215);x.lineTo(mx-sx*40,my+60);x.closePath();x.fill()}
-  const K=14,pt_=(k,rad)=>[mx+Math.cos(k/K*2*Math.PI-Math.PI/2)*rad,my+Math.sin(k/K*2*Math.PI-Math.PI/2)*rad];
-  x.fillStyle="rgba(29,35,64,.25)";x.beginPath();for(let k=0;k<K;k++){const p=pt_(k,R+8);x.lineTo(p[0],p[1]+12)}x.closePath();x.fill();
-  for(let k=0;k<K;k++){const p=pt_(k,R),q=pt_(k+1,R),m=pt_(k+0.5,R*0.72),f=0.35+0.65*((Math.cos(k/K*2*Math.PI+2.3)+1)/2);
-    x.fillStyle=css(mixc(T.b,T.a,f));x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.lineTo(m[0],m[1]);x.closePath();x.fill();
-    const p2=pt_(k-0.5,R*0.72);x.fillStyle=css(mixc(T.c,T.b,f));x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(m[0],m[1]);x.lineTo(p2[0],p2[1]);x.closePath();x.fill()}
-  x.fillStyle=css(mixc(T.a,[255,255,255],0.35));x.beginPath();for(let k=0;k<K;k++){const p=pt_(k+0.5,R*0.72);x.lineTo(p[0],p[1])}x.closePath();x.fill();
-  x.font="128px sans-serif";x.textBaseline="middle";x.fillText(B.em,mx,my+8);x.textBaseline="alphabetic";
+  drawMedal(x,W_/2,340,150,rec.t,B.em,true);
   // titre
-  x.fillStyle="#7b61ff";x.font="600 34px Fredoka,sans-serif";x.fillText(("Badge "+T.nm+" · Mission "+P_.num+" · "+P_.title).toUpperCase(),W_/2,598);
-  x.fillStyle="#1d2340";fitFont(x,B.nm,"700",84,980);x.fillText(B.nm,W_/2,688);
-  x.font="700 64px Fredoka,sans-serif";for(let k=0;k<3;k++){const sx=W_/2+(k-1)*78;if(k<n){x.fillStyle="#d49b00";x.fillText("★",sx,766);x.fillStyle="#ffc61a";x.fillText("★",sx,760)}else{x.fillStyle="rgba(255,255,255,.75)";x.fillText("★",sx,760)}}
-  // ma vallée
-  const vx=60,vy=790,vw=960,vh=430;
-  x.save();rrect(x,vx,vy,vw,vh,40);x.fillStyle="rgba(255,255,255,.45)";x.fill();x.clip();x.drawImage(renderValley(vw*2,vh*2,1.22),vx,vy,vw,vh);x.restore();
-  x.font="600 30px Fredoka,sans-serif";const lab="🗺️ Ma vallée",lw=x.measureText(lab).width+40;rrect(x,vx+24,vy+24,lw,52,26);x.fillStyle="#7b61ff";x.fill();x.fillStyle="#fff";x.fillText(lab,vx+24+lw/2,vy+61);
+  const kick=(B.kind==="mission"?"Badge "+T.nm+" · "+B.kick:B.kind==="chaos"?B.kick:"Badge spécial"+(rec.k?" · "+rec.k:"")).toUpperCase();
+  x.fillStyle=accent;fitFont(x,kick,"600",34,980);x.fillText(kick,W_/2,598);
+  x.fillStyle=ink;fitFont(x,B.nm,"700",84,980);x.fillText(B.nm,W_/2,688);
+  if(B.kind==="mission"){x.font="700 64px Fredoka,sans-serif";for(let k=0;k<3;k++){const sx=W_/2+(k-1)*78;if(k<=rec.t){x.fillStyle="#d49b00";x.fillText("★",sx,766);x.fillStyle="#ffc61a";x.fillText("★",sx,760)}else{x.fillStyle="rgba(255,255,255,.75)";x.fillText("★",sx,760)}}}
+  else{x.fillStyle=dark?"rgba(255,255,255,.85)":"#5d6488";fitFont(x,B.sub,"500",38,980);x.fillText(B.sub,W_/2,752)}
+  // ma vallée, ou ma collection
+  const vx=60,vy=790,vw=960,vh=430;let y=vy+vh;
+  const img=rec.v?await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=rec.v}):null;
+  x.save();rrect(x,vx,vy,vw,vh,40);
+  if(img){x.fillStyle=VBG;x.fill();x.clip();x.drawImage(img,vx,vy,vw,vh)}
+  else{x.fillStyle=dark?"rgba(255,255,255,.12)":"rgba(255,255,255,.5)";x.fill();
+    const ids=BORDER.filter(k=>BADGES[k].kind===(B.group==="chaos"||B.kind==="chaos"?"chaos":"mission")),nc=ids.length>6?5:3,nr=Math.ceil(ids.length/nc),R=nc===5?62:72;
+    ids.forEach((k,i)=>{const own=PROG.bdg[k],cx=vx+vw*((i%nc)+0.5)/nc,cy=vy+50+(vh-50)*((i/nc|0)+0.5)/nr;drawMedal(x,cx,cy,R,own?own.t:5,own?BADGES[k].em:"❔",false)})}
+  x.restore();
+  x.font="600 30px Fredoka,sans-serif";const lab=img?"🗺️ Ma vallée":"🏅 Ma collection",lw=x.measureText(lab).width+40;rrect(x,vx+24,vy+24,lw,52,26);x.fillStyle=dark?"#e03131":"#7b61ff";x.fill();x.fillStyle="#fff";x.fillText(lab,vx+24+lw/2,vy+61);
   // chiffres
-  const F=B.facts(r),fw=300,gap=(W_-120-fw*3)/2;
-  F.forEach(([em,val,lb],k)=>{const fx_=60+k*(fw+gap),fy=1244;rrect(x,fx_,fy,fw,150,32);x.fillStyle="#fff";x.fill();
-    x.font="44px sans-serif";x.fillText(em,fx_+fw/2,fy+50);x.fillStyle="#1d2340";fitFont(x,val,"700",52,fw-30);x.fillText(val,fx_+fw/2,fy+104);
-    x.fillStyle="#5d6488";x.font="500 26px Fredoka,sans-serif";x.fillText(lb,fx_+fw/2,fy+136)});
+  if(rec.f){const fw=300,gap=(W_-120-fw*3)/2,fy=y+24;
+    rec.f.slice(0,3).forEach(([em,val,lb],k)=>{const fx_=60+k*(fw+gap);rrect(x,fx_,fy,fw,150,32);x.fillStyle="#fff";x.fill();
+      x.font="44px sans-serif";x.fillText(em,fx_+fw/2,fy+50);x.fillStyle="#1d2340";fitFont(x,val,"700",52,fw-30);x.fillText(val,fx_+fw/2,fy+104);
+      x.fillStyle="#5d6488";fitFont(x,lb,"500",26,fw-24);x.fillText(lb,fx_+fw/2,fy+136)});y=fy+150}
   // Mamie Josette
-  x.font="500 32px Fredoka,sans-serif";const Lq=textLines(x,"« "+B.quote+" »",760),qh=Math.max(150,70+Lq.length*42),qy=1420;
+  x.font="500 32px Fredoka,sans-serif";const Lq=textLines(x,("« "+B.quote+" »").replace(/« /g,"«\u00a0").replace(/ ([!?:;»])/g,"\u00a0$1"),760),qh=Math.max(150,70+Lq.length*42),qy=y+26;
   rrect(x,60,qy,960,qh,36);x.fillStyle="#fff";x.fill();
-  x.fillStyle="#eef1ff";x.beginPath();x.arc(140,qy+qh/2,56,0,7);x.fill();x.font="64px sans-serif";x.textBaseline="middle";x.fillStyle="#1d2340";x.fillText("👵",140,qy+qh/2+4);x.textBaseline="alphabetic";
+  x.fillStyle="#eef1ff";x.beginPath();x.arc(140,qy+qh/2,56,0,7);x.fill();x.fillStyle="#1d2340";drawEm(x,"👵",140,qy+qh/2+4,64);
   x.textAlign="left";x.fillStyle="#7b61ff";x.font="700 28px Fredoka,sans-serif";x.fillText("Mamie Josette",224,qy+50);
   x.fillStyle="#1d2340";x.font="500 32px Fredoka,sans-serif";Lq.forEach((t,k)=>x.fillText(t,224,qy+92+k*42));
   // invitation + QR code
-  const zy=qy+qh+26,zh=200;rrect(x,60,zy,960,zh,36);x.fillStyle="#1d2340";x.fill();
+  const zy=qy+qh+26,zh=200;rrect(x,60,zy,960,zh,36);x.fillStyle=dark?"#120a1c":"#1d2340";x.fill();
   const M=qrMatrix(GAME_URL);if(M){const qn=M.length,qs=176,cell=Math.floor(qs/(qn+6)),q0=(qs-cell*qn)/2;rrect(x,82,zy+12,qs,qs,18);x.fillStyle="#fff";x.fill();x.fillStyle="#000";   // marge blanche de 3 modules au moins
-    for(let y=0;y<qn;y++)for(let xx=0;xx<qn;xx++)if(M[y][xx])x.fillRect(82+q0+xx*cell,zy+12+q0+y*cell,cell,cell)}
-  x.fillStyle="#fff";x.font="700 44px Fredoka,sans-serif";x.fillText("Et toi, tu ferais mieux ? 😏",286,zy+76);
-  x.fillStyle="#ffd23f";x.font="600 30px Fredoka,sans-serif";x.fillText("Scanne et sauve ta vallée, c'est gratuit 📲",286,zy+124);
+    for(let yy=0;yy<qn;yy++)for(let xx=0;xx<qn;xx++)if(M[yy][xx])x.fillRect(82+q0+xx*cell,zy+12+q0+yy*cell,cell,cell)}
+  x.fillStyle="#fff";x.font="700 44px Fredoka,sans-serif";x.fillText(dark?"Et toi, tu ferais pire ? 😈":"Et toi, tu ferais mieux ? 😏",286,zy+76);
+  x.fillStyle="#ffd23f";x.font="600 30px Fredoka,sans-serif";x.fillText(dark?"Scanne et casse ta vallée, c'est gratuit 📲":"Scanne et sauve ta vallée, c'est gratuit 📲",286,zy+124);
   x.fillStyle="rgba(255,255,255,.7)";x.font="500 24px Fredoka,sans-serif";x.fillText(GAME_URL.replace(/^https?:\/\//,"").replace(/\/$/,""),286,zy+166);
-  x.textAlign="center";return c}
-async function openBadge(){
-  if(!lastEnd||!P_.badge)return;Snd.click();
+  x.textAlign="center";return cv_}
+let shareFile=null,shareURL=null,shareId=null;
+async function openShare(id){
+  if(!BADGES[id]||!PROG.bdg[id])return;Snd.click();
   try{await document.fonts.load("700 60px Fredoka")}catch(e){}
-  const c=makeBadge(lastEnd.r,lastEnd.n),blob=await new Promise(res=>c.toBlob(res,"image/png"));if(!blob)return;
-  if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(blob);
-  shareFile=new File([blob],"badge-goutte-a-goutte-"+P_.key+".png",{type:"image/png"});
+  const c=await makeBadge(id),blob=await new Promise(res=>c.toBlob(res,"image/png"));if(!blob)return;
+  if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(blob);shareId=id;
+  shareFile=new File([blob],"badge-goutte-a-goutte-"+id+".png",{type:"image/png"});
   const canShare=!!(navigator.canShare&&navigator.canShare({files:[shareFile]}));
   $("shareImg").src=shareURL;$("bShareGo").hidden=!canShare;
   $("shareHint").textContent=canShare?"Partage-le en story, à tes potes, à ta famille… Le QR code mène au jeu 📲":"Télécharge l'image, puis poste-la où tu veux. Le QR code mène au jeu 📲";
   $("share").hidden=false}
-$("bBadge").onclick=openBadge;
+$("bBadge").onclick=()=>openShare(P_.key);
 $("bShareClose").onclick=()=>{Snd.click();$("share").hidden=true};
 $("bShareDl").onclick=()=>{if(!shareURL)return;Snd.click();const a=document.createElement("a");a.href=shareURL;a.download=shareFile.name;document.body.append(a);a.click();a.remove()};
-$("bShareGo").onclick=async()=>{if(!shareFile)return;Snd.click();
-  try{await navigator.share({files:[shareFile],title:"Goutte à goutte",text:"J'ai décroché le badge « "+P_.badge.nm+" » "+P_.badge.em+" dans Goutte à goutte. Et toi, tu ferais mieux ? "+GAME_URL})}catch(e){}};
+$("bShareGo").onclick=async()=>{if(!shareFile)return;Snd.click();const B=BADGES[shareId],ch=B.kind==="chaos";
+  try{await navigator.share({files:[shareFile],title:"Goutte à goutte",text:"J'ai décroché le "+(ch?"pire ":"")+"badge « "+B.nm+" » "+emTxt(B.em)+" dans Goutte à goutte. Et toi, tu ferais "+(ch?"pire ? 😈 ":"mieux ? ")+GAME_URL})}catch(e){}};
+
+/* ----- la cérémonie : médaille qui tombe, rayons, fanfare ----- */
+let awQ=[],awCur=null;
+function showAwards(list){awQ=list.slice();nextAward()}
+function nextAward(){const a=awQ.shift();if(!a){$("award").hidden=true;awCur=null;return}awCur=a;
+  const B=BADGES[a.id],rec=PROG.bdg[a.id],T=TIERS[rec.t],cv_=$("awMedal"),c=cv_.getContext("2d");
+  c.clearRect(0,0,cv_.width,cv_.height);drawMedal(c,cv_.width/2,200,170,rec.t,B.em,true);
+  $("awKick").textContent=a.up?"Badge amélioré ! ⬆️":B.kind==="chaos"?"Pire badge débloqué 😈":B.kind==="special"?"Badge spécial !":"Nouveau badge !";
+  $("awName").textContent=B.nm;
+  $("awSub").textContent=B.kind==="mission"?"Badge "+T.nm+" · "+"★".repeat(rec.t+1)+"☆".repeat(2-rec.t):B.sub;
+  const pool=B.kind==="chaos"?MAMIE_CHAOS:a.up?MAMIE_UP:B.kind==="special"?[B.quote]:MAMIE_NEW;$("awQuote").textContent=pool[Math.random()*pool.length|0];
+  const el=$("award"),box=el.querySelector(".award");el.style.setProperty("--glow",T.glow);el.hidden=false;box.classList.remove("go");void box.offsetWidth;box.classList.add("go");
+  $("bAwNext").textContent=awQ.length?"Suivant ▶":"Continuer";Snd.fanfare()}
+$("bAwNext").onclick=()=>{Snd.click();nextAward()};
+$("bAwShare").onclick=()=>{if(awCur)openShare(awCur.id)};
+
+/* ----- la vitrine « Mes badges » ----- */
+function openCase(){
+  const own=BORDER.filter(id=>PROG.bdg[id]).length;$("caseCount").textContent=own+" / "+BORDER.length;
+  $("caseList").innerHTML=[["🗺️ Missions","mission"],["✨ Badges spéciaux","special"],["😈 Pires badges","chaos"]].map(([t,kind])=>`<h3>${t}</h3><div class="bgrid">`+
+    BORDER.filter(id=>BADGES[id].kind===kind).map(id=>{const B=BADGES[id],rec=PROG.bdg[id];
+      return `<button class="bcell ${rec?"got":""}" data-id="${id}" ${rec?"":"disabled"} title="${rec?"Partager ce badge":B.how}"><canvas width="160" height="170"></canvas><b>${B.nm}</b><small>${rec?(B.kind==="mission"?"Badge "+TIERS[rec.t].nm:B.sub):"🔒 "+B.how}</small></button>`}).join("")+"</div>").join("");
+  for(const b of $("caseList").querySelectorAll(".bcell")){const id=b.dataset.id,rec=PROG.bdg[id];drawMedal(b.querySelector("canvas").getContext("2d"),80,72,58,rec?rec.t:5,rec?BADGES[id].em:"❔",true);
+    if(rec)b.onclick=()=>openShare(id)}
+  $("case").hidden=false}
+$("bCase").onclick=()=>{Snd.click();openCase()};
+$("bCaseClose").onclick=()=>{Snd.click();$("case").hidden=true};
 
 /* ----- peinture ----- */
 function pick(mx,my){
@@ -2407,13 +2608,13 @@ window.addEventListener("keydown",e=>{if(phase!=="prep")return;const n=+e.key;if
 $("coach").addEventListener("click",e=>{if(e.target.tagName==="BUTTON")return;const c=P_.coach[coachStep];if(c&&c.btn&&!c.target)showCoach(coachStep+1)});
 
 /* ----- démarrage -----
-   Raccourcis de test dans l'adresse : #prep, #sol, #run, #end, #badge (mission 1)
+   Raccourcis de test dans l'adresse : #prep, #sol, #run, #end, #badge (carte), #award (cérémonie) (mission 1)
    et #m2, #m2-sol, #m2-run, #m2-end pour la mission 2. */
-const HM=/^(?:m(\d+))?-?(prep|sol|run|end|badge)?$/.exec(HASH)||[];
+const HM=/^(?:m(\d+))?-?(prep|sol|run|end|badge|award)?$/.exec(HASH)||[];
 const startK=HM[1]?clamp(+HM[1]-1,0,PM.length-1):0;
 resize();loadMission(startK);sortOrder();setPhase("title");
 if(HASH&&(HM[1]||HM[2])){$("title").hidden=true;setPhase("prep");const mode=HM[2]||"prep";
-  if(mode!=="prep"){applySolution();if(mode==="run"){launch();acc=60}if(mode==="end"||mode==="badge"){launch();while(st.t<DAYS*144)stepSim();peakSoFar=st.m.peak;finish();if(mode==="badge")openBadge()}}}
+  if(mode!=="prep"){applySolution();if(mode==="run"){launch();acc=60}if(mode==="end"||mode==="badge"||mode==="award"){launch();while(st.t<DAYS*144)stepSim();peakSoFar=st.m.peak;finish();if(mode==="badge")openShare(PM[startK].badge?PM[startK].key:BORDER.find(id=>PROG.bdg[id]))}}}
 requestAnimationFrame(frame);
 })();
 </script>
