@@ -274,5 +274,11 @@ Ce jeu a été conçu et développé avec l'aide d'une IA (Claude, d'Anthropic) 
 | `sources/fonts/` | Police Fredoka embarquée dans la nouvelle version (licence SIL OFL, voir `OFL.txt`) |
 | `sources/mdtest.js` | Compare réserves, bon cycle de l'eau et mélanges sur trois ans (mission 9) |
 | `sources/bilan.js` | Vérifie que l'eau est conservée (bilan de masse) sur plusieurs missions |
+| `Makefile` | Fabrique les pages web et les applis Android (`make` pour l'aide) |
+| `app/` | Appli Android autonome (Capacitor) : le jeu `proto/index.html` est embarqué dans l'APK |
+| `twa/` | Appli Android « web » (TWA, Bubblewrap) : ouvre la version en ligne de `proto/` |
+| `container/Containerfile` | Conteneur de build (JDK, SDK Android, Node, Capacitor, Bubblewrap) utilisé par le Makefile |
 
 Pour modifier le jeu : éditer `sim.js` (modèle, missions, seuils) ou `template.html` (interface), lancer `node test.js` pour vérifier que les missions restent gagnables (`node test.js m1` pour une seule), puis `python3 build.py` pour régénérer le fichier du jeu. Il faut Node.js et Python 3 ; aucune autre dépendance.
+
+Pour fabriquer les applis Android : `make apk` (APK à installer à la main), `make aab` (paquet pour le Play Store), `make twa` (version qui ouvre le site), `make all` pour tout ; les fichiers arrivent dans `dist/`. Il faut seulement Podman (ou Docker avec `make ENGINE=docker …`) : tout l'outillage est dans le conteneur, construit au premier lancement. La signature utilise une clé gardée hors du dépôt, décrite par `~/.android-keys/goutte-a-goutte.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) ; `make debug` produit un APK de test sans clé. À chaque mise à jour publiée : `make VERSION=1.1.0 BUILD=2 aab` (`BUILD` doit toujours augmenter).

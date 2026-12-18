@@ -1599,7 +1599,10 @@ function finish(){
    Tout reste dans le navigateur : la carte est dessinée dans un canvas
    et partagée en image. Le QR code mène au jeu.
    ===================================================================== */
-const GAME_URL=/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,""):"https://hagrou.github.io/education-goutte-a-goutte/";
+// APP : le jeu tourne dans l'appli Android (Capacitor, app/) : la page y est servie par https://localhost,
+// le QR code et le message de partage doivent donc donner l'adresse publique du jeu
+const APP=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+const GAME_URL=APP?"https://hagrou.github.io/education-goutte-a-goutte/proto/":/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,""):"https://hagrou.github.io/education-goutte-a-goutte/";
 // niveaux : 0 bronze, 1 argent, 2 or (selon les étoiles), 3 chaos, 4 spécial, 5 pas encore gagné
 const TIERS=[
   {nm:"bronze",a:[244,186,130],b:[184,106,58],c:[122,63,30],rb:["#7b61ff","#5a43d0"],glow:"255,170,90"},
@@ -1786,15 +1789,21 @@ async function openShare(id){
   const c=await makeBadge(id),blob=await new Promise(res=>c.toBlob(res,"image/png"));if(!blob)return;
   if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(blob);shareId=id;
   shareFile=new File([blob],"badge-goutte-a-goutte-"+id+".png",{type:"image/png"});
-  const canShare=!!(navigator.canShare&&navigator.canShare({files:[shareFile]}));
-  $("shareImg").src=shareURL;$("bShareGo").hidden=!canShare;
+  const canShare=APP||!!(navigator.canShare&&navigator.canShare({files:[shareFile]}));
+  $("shareImg").src=shareURL;$("bShareGo").hidden=!canShare;$("bShareDl").hidden=APP;   // appli : la feuille de partage d'Android sait aussi enregistrer l'image
   $("shareHint").textContent=canShare?"Partage-le en story, à tes potes, à ta famille… Le QR code mène au jeu 📲":"Télécharge l'image, puis poste-la où tu veux. Le QR code mène au jeu 📲";
   $("share").hidden=false}
 $("bBadge").onclick=()=>openShare(P_.key);
 $("bShareClose").onclick=()=>{Snd.click();$("share").hidden=true};
 $("bShareDl").onclick=()=>{if(!shareURL)return;Snd.click();const a=document.createElement("a");a.href=shareURL;a.download=shareFile.name;document.body.append(a);a.click();a.remove()};
 $("bShareGo").onclick=async()=>{if(!shareFile)return;Snd.click();const B=BADGES[shareId],ch=B.kind==="chaos";
-  try{await navigator.share({files:[shareFile],title:"Goutte à goutte",text:"J'ai décroché le "+(ch?"pire ":"")+"badge « "+B.nm+" » "+emTxt(B.em)+" dans Goutte à goutte. Et toi, tu ferais "+(ch?"pire ? 😈 ":"mieux ? ")+GAME_URL})}catch(e){}};
+  const text="J'ai décroché le "+(ch?"pire ":"")+"badge « "+B.nm+" » "+emTxt(B.em)+" dans Goutte à goutte. Et toi, tu ferais "+(ch?"pire ? 😈 ":"mieux ? ")+GAME_URL;
+  if(APP){   // appli : l'image passe par un fichier du cache de l'appli, puis la feuille de partage native
+    try{const data=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=ko;r.readAsDataURL(shareFile)});
+      const f=await Capacitor.nativePromise("Filesystem","writeFile",{path:shareFile.name,data,directory:"CACHE"});
+      await Capacitor.nativePromise("Share","share",{title:"Goutte à goutte",text,files:[f.uri],dialogTitle:"Partager ton badge"})}catch(e){}
+    return}
+  try{await navigator.share({files:[shareFile],title:"Goutte à goutte",text})}catch(e){}};
 
 /* ----- la cérémonie : médaille qui tombe, rayons, fanfare ----- */
 let awQ=[],awCur=null;
@@ -2367,6 +2376,7 @@ $("vZin").onclick=()=>{zoomAt(1.35,VW/2,VH/2);Snd.click()};$("vZout").onclick=()
 new ResizeObserver(()=>document.documentElement.style.setProperty("--dh",$("dock").offsetHeight+"px")).observe($("dock"));
 /* ----- appli : installation sur l'écran d'accueil et jeu hors ligne (rien n'est collecté) ----- */
 (()=>{const web=location.protocol.startsWith("http"),b=$("bInstall");let ev=null;
+  if(APP){window.goLandscape=()=>{};return}   // l'appli Android est déjà installée, en paysage et en plein écran (MainActivity)
   const alone=matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true;
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   if(web&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});

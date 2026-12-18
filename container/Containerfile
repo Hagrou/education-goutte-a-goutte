@@ -1,0 +1,30 @@
+# Image de build des applis Android de Goutte à goutte : tout l'outillage reste dans le conteneur.
+#   construite par « make image » (podman), utilisée par make apk / aab / debug / twa / icons
+# JDK 21 pour Capacitor (Gradle), JDK 17 pour Bubblewrap (il n'accepte que celui-là), Node 24+.
+FROM docker.io/library/node:24-bookworm-slim AS node
+FROM docker.io/library/eclipse-temurin:17-jdk-noble AS jdk17
+FROM docker.io/library/eclipse-temurin:21-jdk-noble
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        make python3 python3-pil unzip curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=node /usr/local/ /usr/local/
+COPY --from=jdk17 /opt/java/openjdk /opt/jdk17
+
+ENV ANDROID_HOME=/opt/android-sdk
+ARG CMDLINE_TOOLS=commandlinetools-linux-9862592_latest.zip
+# outils SDK à la racine de ANDROID_HOME (bin/) : c'est la disposition qu'attend Bubblewrap
+RUN curl -sSLo /tmp/t.zip https://dl.google.com/android/repository/$CMDLINE_TOOLS \
+    && unzip -q /tmp/t.zip -d /tmp && mkdir -p $ANDROID_HOME && mv /tmp/cmdline-tools/* $ANDROID_HOME/ && rm -rf /tmp/t.zip /tmp/cmdline-tools \
+    && yes | $ANDROID_HOME/bin/sdkmanager --sdk_root=$ANDROID_HOME --licenses >/dev/null \
+    && $ANDROID_HOME/bin/sdkmanager --sdk_root=$ANDROID_HOME \
+        "platform-tools" "platforms;android-36" "platforms;android-37.0" \
+        "build-tools;35.0.0" "build-tools;36.0.0" "build-tools;36.1.0" >/dev/null
+
+ARG BUBBLEWRAP=1.28.1
+RUN npm install -g @bubblewrap/cli@$BUBBLEWRAP && npm cache clean --force \
+    && mkdir -p /root/.bubblewrap \
+    && printf '{"jdkPath":"/opt/jdk17","androidSdkPath":"%s"}' "$ANDROID_HOME" > /root/.bubblewrap/config.json
+
+WORKDIR /src
