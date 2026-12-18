@@ -1,7 +1,7 @@
 # Goutte à goutte : génère les pages web et les applis Android.
 #
 #   make            aide
-#   make web        pages HTML (index.html, en/, proto/) depuis sources/ (python3 suffit)
+#   make web        pages HTML (index.html, en/, proto/ et proto/en/) depuis sources/ (python3 suffit)
 #   make apk        appli autonome (Capacitor, jeu embarqué) : APK signé, à copier sur le téléphone
 #   make aab        appli autonome : paquet pour le Play Store
 #   make debug      appli autonome : APK de test (sans la clé de signature)
@@ -38,9 +38,10 @@ help:
 	@sed -n '3,17p' Makefile | sed 's/^# \{0,1\}//'
 
 # ---------- pages web (sur la machine) ----------
-WEB := index.html en/index.html proto/index.html
+WEB := index.html en/index.html proto/index.html proto/en/index.html
 web: $(WEB)
-$(WEB) &: sources/build.py sources/sim.js sources/template.html sources/en/template.html sources/proto/template.html
+$(WEB) &: sources/build.py sources/sim.js sources/template.html sources/en/template.html sources/proto/template.html \
+          sources/proto/en.json sources/proto/i18n.py
 	python3 sources/build.py
 
 all: web apk aab twa
@@ -81,9 +82,9 @@ app/node_modules: app/package.json app/package-lock.json
 	cd app && npm ci
 	@touch $@
 
-# le jeu tient en un seul fichier : c'est lui qu'on embarque
-sync: proto/index.html app/node_modules
-	mkdir -p app/www && cp proto/index.html app/www/index.html
+# le jeu tient en un seul fichier par langue : ce sont eux qu'on embarque
+sync: proto/index.html proto/en/index.html app/node_modules
+	mkdir -p app/www/en && cp proto/index.html app/www/index.html && cp proto/en/index.html app/www/en/index.html
 	cd app && npx cap sync android
 
 apk: signing-check sync | $(DIST)

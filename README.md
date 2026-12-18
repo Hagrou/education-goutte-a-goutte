@@ -271,6 +271,8 @@ Ce jeu a été conçu et développé avec l'aide d'une IA (Claude, d'Anthropic) 
 | `proto/index.html` | La nouvelle version (ados), qui est aussi une appli installable (PWA) |
 | `proto/manifest.webmanifest`, `proto/sw.js`, `proto/icon*` | Fiche de l'appli, service worker (jeu hors ligne) et icônes ; produits par `build.py` et `sources/proto/icon.py` |
 | `sources/proto/template.html` | Interface de la nouvelle version |
+| `proto/en/index.html` | La nouvelle version en anglais (« Drop by Drop »), produite par `build.py` |
+| `sources/proto/en.json`, `sources/proto/i18n.py` | Traduction anglaise de la nouvelle version, texte par texte, et l'outil qui la tient à jour |
 | `sources/fonts/` | Police Fredoka embarquée dans la nouvelle version (licence SIL OFL, voir `OFL.txt`) |
 | `sources/mdtest.js` | Compare réserves, bon cycle de l'eau et mélanges sur trois ans (mission 9) |
 | `sources/bilan.js` | Vérifie que l'eau est conservée (bilan de masse) sur plusieurs missions |
@@ -280,5 +282,7 @@ Ce jeu a été conçu et développé avec l'aide d'une IA (Claude, d'Anthropic) 
 | `container/Containerfile` | Conteneur de build (JDK, SDK Android, Node, Capacitor, Bubblewrap) utilisé par le Makefile |
 
 Pour modifier le jeu : éditer `sim.js` (modèle, missions, seuils) ou `template.html` (interface), lancer `node test.js` pour vérifier que les missions restent gagnables (`node test.js m1` pour une seule), puis `python3 build.py` pour régénérer le fichier du jeu. Il faut Node.js et Python 3 ; aucune autre dépendance.
+
+La nouvelle version se joue en français ou en anglais : bouton 🇬🇧 / 🇫🇷 sur l'écran titre ; le choix est retenu, et sans choix, c'est la langue du navigateur qui décide. Le texte français de `sources/proto/template.html` reste la seule source : après l'avoir modifié, `python3 sources/proto/i18n.py todo` liste les textes nouveaux ou changés, à traduire dans `sources/proto/en.json` (champ `en`). Tant qu'un texte n'est pas traduit, la version anglaise l'affiche en français, et `build.py` le signale.
 
 Pour fabriquer les applis Android : `make apk` (APK à installer à la main), `make aab` (paquet pour le Play Store), `make twa` (version qui ouvre le site), `make all` pour tout ; les fichiers arrivent dans `dist/`. Il faut seulement Podman (ou Docker avec `make ENGINE=docker …`) : tout l'outillage est dans le conteneur, construit au premier lancement. La signature utilise une clé gardée hors du dépôt, décrite par `~/.android-keys/goutte-a-goutte.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) ; `make debug` produit un APK de test sans clé. À chaque mise à jour publiée : `make VERSION=1.1.0 BUILD=2 aab` (`BUILD` doit toujours augmenter).

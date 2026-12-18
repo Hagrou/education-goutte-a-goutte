@@ -2,6 +2,8 @@
 - version française : sources/sim.js + sources/template.html  -> ../index.html
 - version anglaise  : sources/en/sim.js + sources/en/template.html -> ../en/index.html
 - prototype ados    : sources/sim.js + sources/proto/template.html -> ../proto/index.html
+  et sa version anglaise -> ../proto/en/index.html : mêmes fichiers, textes remplacés par
+  sources/proto/en.json (voir sources/proto/i18n.py ; un texte pas encore traduit reste en français).
   C'est aussi une appli installable (PWA) : manifeste, service worker pour jouer hors ligne,
   police Fredoka embarquée (licence OFL, sources/fonts/OFL.txt). Les icônes viennent de sources/proto/icon.py.
 """
@@ -21,13 +23,13 @@ HEAD = """<!doctype html>
 """
 
 APP_HEAD = """<meta name="theme-color" content="#8fd6ff">
-<meta name="description" content="Une vallée, beaucoup trop de pluie, et toi au milieu : un jeu sur le chemin de l'eau.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="{desc}">
+<link rel="manifest" href="{root}manifest.webmanifest">
+<link rel="icon" href="{root}icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Goutte à goutte">
+<meta name="apple-mobile-web-app-title" content="{name}">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 """
 
@@ -53,14 +55,20 @@ MANIFEST = {
     ],
 }
 
-# Service worker : la page vient du réseau quand il y en a (pour recevoir les mises à jour),
-# sinon de la copie gardée. Le nom du cache change à chaque version du jeu.
+APP_TEXT = {
+    "fr": {"desc": "Une vallée, beaucoup trop de pluie, et toi au milieu : un jeu sur le chemin de l'eau.", "name": "Goutte à goutte"},
+    "en": {"desc": "A valley, way too much rain, and you in the middle: a game about the path of water.", "name": "Drop by Drop"},
+}
+
+# Service worker : chaque page (française, anglaise) vient du réseau quand il y en a (pour recevoir
+# les mises à jour), sinon de sa copie gardée. Le nom du cache change à chaque version du jeu.
 SW = """const CACHE="gag-{version}";
-const FILES=["./","index.html","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png","apple-touch-icon.png"];
+const FILES=["./","index.html","en/index.html","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png","apple-touch-icon.png"];
 self.addEventListener("install",e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))}});
 self.addEventListener("activate",e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))}});
 self.addEventListener("fetch",e=>{{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
-  if(r.mode==="navigate"){{e.respondWith(fetch(r).then(res=>{{const c=res.clone();caches.open(CACHE).then(k=>k.put("index.html",c));return res}}).catch(()=>caches.match("index.html")));return}}
+  if(r.mode==="navigate"){{const u=new URL(r.url),key=u.pathname.endsWith("/")?u.pathname+"index.html":u.pathname;
+    e.respondWith(fetch(r).then(res=>{{const c=res.clone();if(res.ok)caches.open(CACHE).then(k=>k.put(key,c));return res}}).catch(()=>caches.match(key).then(m=>m||caches.match("index.html"))));return}}
   e.respondWith(caches.match(r,{{ignoreSearch:true}}).then(m=>m||fetch(r)))}});
 """
 
@@ -77,23 +85,34 @@ def fonts_css():
                 f"src:url(data:font/woff2;base64,{data}) format('woff2');unicode-range:{rng}}}\n")
     return css
 
-def build(src_dir, out_path, lang, sim_dir=None, app=False):
+def build(src_dir, out_path, lang, sim_dir=None, app=False, root_rel=""):
     template = (src_dir / "template.html").read_text(encoding="utf-8")
     sim = ((sim_dir or src_dir) / "sim.js").read_text(encoding="utf-8")
     assert template.count("/*SIM*/") == 1, f"le repère /*SIM*/ doit apparaître une fois dans {src_dir / 'template.html'}"
     if "/*FONTS*/" in template:
         template = template.replace("/*FONTS*/", fonts_css())
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    html = HEAD.format(lang=lang, extra=APP_HEAD if app else "") + template.replace("/*SIM*/", sim) + "\n</body>\n</html>\n"
+    if app and lang != "fr":   # version traduite du prototype
+        import i18n
+        template, missing = i18n.translate(template)
+        assert template.count('const LANG="fr"') == 1, "le repère const LANG=\"fr\" doit apparaître une fois"
+        template = template.replace('const LANG="fr"', f'const LANG="{lang}"')
+        if missing:
+            print(f"  {len(missing)} texte(s) pas encore traduit(s), laissés en français (python3 sources/proto/i18n.py todo)")
+    extra = APP_HEAD.format(root=root_rel, **APP_TEXT[lang]) if app else ""
+    html = HEAD.format(lang=lang, extra=extra) + template.replace("/*SIM*/", sim) + "\n</body>\n</html>\n"
     out_path.write_text(html, encoding="utf-8")
     print("écrit :", out_path, len(html), "caractères")
-    if app:
+    if app and lang == "fr":
         d = out_path.parent
         (d / "manifest.webmanifest").write_text(json.dumps(MANIFEST, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        version = hashlib.sha256((html + json.dumps(MANIFEST)).encode()).hexdigest()[:12]
+        en = d / "en" / "index.html"
+        version = hashlib.sha256((html + (en.read_text(encoding="utf-8") if en.exists() else "") + json.dumps(MANIFEST)).encode()).hexdigest()[:12]
         (d / "sw.js").write_text(SW.format(version=version), encoding="utf-8")
         print("écrit :", d / "manifest.webmanifest", "et", d / "sw.js", "(cache gag-" + version + ")")
 
 build(here, root / "index.html", "fr")
 build(here / "en", root / "en" / "index.html", "en")
+import sys; sys.path.insert(0, str(here / "proto"))
+build(here / "proto", root / "proto" / "en" / "index.html", "en", sim_dir=here, app=True, root_rel="../")
 build(here / "proto", root / "proto" / "index.html", "fr", sim_dir=here, app=True)

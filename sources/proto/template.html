@@ -242,7 +242,8 @@ button.pill.mission{cursor:pointer}
   .olist li{font-size:15px;padding:6px 10px}
   .logo{font-size:52px}.tag{font-size:18px;margin:10px 16px 18px}
 }
-#bInstall{margin-top:12px;font-size:15px;padding:8px 16px}
+#bInstall,#bLang{margin-top:12px;font-size:15px;padding:8px 16px}
+.trow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 /* les boutons d'une fenêtre restent toujours visibles, même si son texte défile */
 .panel>.prow{position:sticky;bottom:-26px;margin:14px -28px -26px;padding:12px 28px 18px;background:linear-gradient(rgba(255,255,255,0),#fff 14px);z-index:1}
 /* petits écrans, ou texte agrandi dans les réglages du téléphone */
@@ -369,7 +370,7 @@ button.pill.mission{cursor:pointer}
     <div class="tag">Une vallée. Beaucoup trop de pluie. Et toi au milieu.</div>
     <button class="btn big" id="bPlay">▶ Jouer</button>
     <div class="small">🎧 Avec le son, c'est mieux</div>
-    <button class="btn" id="bInstall" hidden>📲 Installer l'appli</button>
+    <div class="trow"><button class="btn" id="bInstall" hidden>📲 Installer l'appli</button><button class="btn" id="bLang" title="Play in English">🇬🇧 English</button></div>
   </div>
 </div>
 
@@ -474,6 +475,19 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 function hsh(i,k){let x=(Math.imul(i+1,374761393)+Math.imul(k+7,668265263))|0;x=Math.imul(x^(x>>>13),1274126177);return((x^(x>>>16))>>>0)/4294967296}
 const HASH=location.hash.slice(1);
+/* ----- langue : build.py fait de ce fichier une version anglaise (en/index.html) en remplaçant LANG
+   et les textes (sources/proto/en.json). La langue choisie est retenue ; sans choix, celle du navigateur. ----- */
+const LANG="fr", DEC=LANG==="fr"?",":".", ROOT=LANG==="fr"?"":"../";
+const pageOf=l=>ROOT+(l==="fr"?"":"en/")+"index.html";
+// Le choix fait au bouton arrive dans l'adresse (?lang) et cette page le retient ; une page atteinte par
+// redirection (?auto) ne redirige plus. Sans ça, deux pages qui ne partagent pas leur mémoire (fichier ouvert
+// depuis le disque dans Firefox) se renverraient l'une à l'autre sans fin.
+(()=>{const q=location.search;
+  if(/[?&]lang\b/.test(q))LS.set("gag-lang",LANG);
+  else if(!/[?&]auto\b/.test(q)&&!HASH){
+    const want=LS.get("gag-lang",null)||((navigator.languages&&navigator.languages[0])||navigator.language||"fr").slice(0,2).toLowerCase();
+    if((want==="fr"?"fr":"en")!==LANG){location.replace(pageOf(LANG==="fr"?"en":"fr")+"?auto");return}}
+  if(q)try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}})();
 
 /* =====================================================================
    SON : tout est synthétisé avec la Web Audio API, aucun fichier audio
@@ -932,7 +946,7 @@ const PM=[
   tools:["hedge","erase"],newTools:["hedge"],
   goals:[{g:"peak",k:0.20},{g:"lag",h:1},{g:"town"},{g:"harvest",k:0.95}],
   badge:{em:"🐌",nm:"Pro du ralentissement",
-    facts:r=>[["🌊",pctS(-r.peakRed),"de vague"],["⏱️",(r.lagH>=0?"+":"−")+Math.abs(r.lagH).toFixed(1).replace(".",",")+" h","de retard"],["🌾",String(r.harvestPct).replace(".",",")+" %","de récolte"]],
+    facts:r=>[["🌊",pctS(-r.peakRed),"de vague"],["⏱️",(r.lagH>=0?"+":"−")+Math.abs(r.lagH).toFixed(1).replace(".",DEC)+" h","de retard"],["🌾",String(r.harvestPct).replace(".",DEC)+" %","de récolte"]],
     quote:"Pas une goutte chez moi 💙 Je te garde un pot de confiture de mûres, celles de tes haies 🫐"},
   win:r=>r.peak&&r.lag&&r.town&&r.harvest,
   stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Vague −35 %",ok:r=>r.win&&r.peakRed>=35},{l:"Récolte ≥ 99 %",ok:r=>r.win&&r.harvestPct>=99}],
@@ -1496,7 +1510,7 @@ function damClick(i){if(i<0)return;
   const ok=placeDam(i,damH);
   if(ok){Snd.thud();shake=5;burstAt(i,"#b8b8c4",10);painted++;stats.dams=(stats.dams||0)+1;bump();P_.prepTalk();coachPaint();ui()}
   else{const pv=damPreview();if(pv&&pv.why&&pv.why!=="remove"){Snd.buzz();sayOnce("damko","prof","Un barrage doit s'appuyer sur deux versants : clique bien dans le creux de la vallée, loin des maisons 🧱")}}}
-const BATH=q=>"🛁 "+(q*1000/150).toFixed(1).replace(".",",")+" baignoires/s";   // 1 m³/s = 1000 L/s, une baignoire ≈ 150 L
+const BATH=q=>"🛁 "+(q*1000/150).toFixed(1).replace(".",DEC)+" baignoires/s";   // 1 m³/s = 1000 L/s, une baignoire ≈ 150 L
 const cropsNow=()=>{let n=0;const lake=new Uint8Array(N);for(const d of dams)for(const j of d.up)lake[j]=1;for(let i=0;i<N;i++)if(!sea[i]&&cov[i]===2&&!lake[i])n++;return n};
 const harvestPct=()=>s.harvest()/base.harvest0*100;   // effet des haies (et des inondations en cours)
 
@@ -1553,18 +1567,18 @@ function rowsHTML(r){
     if(G.g==="build")return li(r.build,"🏗️ Nouvelles maisons",String(r.newTown),"objectif "+G.n);
     if(G.g==="infl")return li(r.infl,"🧽 Pluie bue par le sol",pctS(r.inflGain),"objectif +"+Math.round(G.k*100)+" %");
     if(G.g==="town")return li(r.town,"🏠 Maisons sous l'eau",String(r.flood),"sans toi : "+base.floodMax,G.bonus);
-    if(G.g==="lag")return li(r.lag,"⏱️ Vague retardée",(r.lagH>=0?"+":"−")+Math.abs(r.lagH).toFixed(1).replace(".",",")+" h","objectif +"+G.h+" h");
-    if(G.g==="harvest")return li(r.harvest,"🌾 Récolte",String(r.harvestPct).replace(".",",")+" %","objectif "+Math.round(G.k*100)+" %");
+    if(G.g==="lag")return li(r.lag,"⏱️ Vague retardée",(r.lagH>=0?"+":"−")+Math.abs(r.lagH).toFixed(1).replace(".",DEC)+" h","objectif +"+G.h+" h");
+    if(G.g==="harvest")return li(r.harvest,"🌾 Récolte",String(r.harvestPct).replace(".",DEC)+" %","objectif "+Math.round(G.k*100)+" %");
     if(G.g==="low")return G.k<1?li(r.low,"🏞️ Rivière en fin d'été",r.riverPct+" %","objectif ≥ "+Math.round(G.k*100)+" %"):li(r.low,"🏞️ Rivière en fin d'été",pctS(r.lowGain),"objectif +"+Math.round((G.k-1)*100)+" %");
     if(G.g==="each")return li(r.each,"🏞️ Rivière, été par été",r.summers.map(v=>v==null?"…":v+" %").join(" · "),"objectif ≥ "+Math.round(G.k*100)+" % chaque été");
-    if(G.g==="nappeEnd")return li(r.nappeEnd,"💧 Nappe à la fin",(r.nappeD>=0?"+":"−")+Math.abs(r.nappeD).toString().replace(".",",")+" pt","au moins comme sans toi");
+    if(G.g==="nappeEnd")return li(r.nappeEnd,"💧 Nappe à la fin",(r.nappeD>=0?"+":"−")+Math.abs(r.nappeD).toString().replace(".",DEC)+" pt","au moins comme sans toi");
     if(G.g==="et")return li(r.et,"💨 Eau renvoyée vers le ciel",pctS(r.etGain),"objectif +"+Math.round(G.k*100)+" %");
     if(G.g==="stress")return li(r.stress,"🌽 Soif des champs",pctS(-r.stressRed),"objectif −"+Math.round(G.k*100)+" %");
     if(G.g==="winter")return li(r.winter,"🌊 Crue d'hiver",pctS(-r.peakRed),"objectif −"+Math.round(G.k*100)+" %",G.bonus);
     if(G.g==="tap")return li(r.tap,"🚰 Pollution au robinet",pctS(-r.tapRed),"objectif −"+Math.round(G.k*100)+" %");
     if(G.g==="sea")return li(r.sea,"🟤 Pollution partie en mer",pctS(-r.seaRed),"objectif −"+Math.round(G.k*100)+" %");
     if(G.g==="crops")return li(r.crops,"🌽 Champs gardés",r.cropsPct+" %","objectif "+Math.round(G.k*100)+" %");
-    if(G.g==="boom")return li(r.boom,"🌊 Vague","× "+String(r.boomX).replace(".",","),"objectif × "+G.k);
+    if(G.g==="boom")return li(r.boom,"🌊 Vague","× "+String(r.boomX).replace(".",DEC),"objectif × "+G.k);
     if(G.g==="soak")return li(r.soak,"🏠 Maisons sous l'eau",String(r.flood),"objectif "+G.n);
   }).join("")+(P_.badges?badgesHTML(r):"")}
 // les « pires badges » de la mission chaos : gagnés (nouveaux en premier) et encore à décrocher
@@ -1602,7 +1616,7 @@ function finish(){
 // APP : le jeu tourne dans l'appli Android (Capacitor, app/) : la page y est servie par https://localhost,
 // le QR code et le message de partage doivent donc donner l'adresse publique du jeu
 const APP=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
-const GAME_URL=APP?"https://hagrou.github.io/education-goutte-a-goutte/proto/":/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,""):"https://hagrou.github.io/education-goutte-a-goutte/";
+const GAME_URL=APP?"https://hagrou.github.io/education-goutte-a-goutte/proto/"+(LANG==="fr"?"":"en/"):/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,""):"https://hagrou.github.io/education-goutte-a-goutte/";
 // niveaux : 0 bronze, 1 argent, 2 or (selon les étoiles), 3 chaos, 4 spécial, 5 pas encore gagné
 const TIERS=[
   {nm:"bronze",a:[244,186,130],b:[184,106,58],c:[122,63,30],rb:["#7b61ff","#5a43d0"],glow:"255,170,90"},
@@ -1639,7 +1653,7 @@ function saveProg(){if(HASH)return;   // les raccourcis de test n'enregistrent r
   try{localStorage.setItem("gag-proto",JSON.stringify(PROG))}catch(e){   // stockage plein : on oublie les images des vallées, les plus anciennes d'abord
     const ids=Object.keys(PROG.bdg).filter(k=>PROG.bdg[k].v).sort((a,b)=>(PROG.bdg[a].d||0)-(PROG.bdg[b].d||0));
     for(const k of ids){delete PROG.bdg[k].v;try{localStorage.setItem("gag-proto",JSON.stringify(PROG));return}catch(e2){}}}}
-const chaosFacts=r=>[["🌊","× "+String(r.boomX).replace(".",","),"de vague"],["🏠",String(r.flood),r.flood>1?"maisons sous l'eau":"maison sous l'eau"],["🪓",String(r.chaos.forest),"cases de forêt rasées"]];
+const chaosFacts=r=>[["🌊","× "+String(r.boomX).replace(".",DEC),"de vague"],["🏠",String(r.flood),r.flood>1?"maisons sous l'eau":"maison sous l'eau"],["🪓",String(r.chaos.forest),"cases de forêt rasées"]];
 // badges gagnés à la fin d'une partie (appelée par finish, PROG déjà à jour)
 function collectAwards(r,n,failed){
   const A=[],B=PROG.bdg,d=Date.now();let shot;const V=()=>shot===undefined?(shot=valleyShot()):shot;
@@ -2097,11 +2111,11 @@ function ui(force){
       if(force||ui["h"+j]!==key){ui["h"+j]=key;$("gh"+j).innerHTML=Array.from({length:Math.max(nb,cur)},(_,k)=>`<span class="${k<cur?"wet":""}">🏠</span>`).join("")}
       set(!running?(nb?"Sans toi : "+nb+" maison"+(nb>1?"s":"")+" sous l'eau":"Aujourd'hui, tout le monde est au sec. Ça doit rester comme ça !"):cur?cur+" maison"+(cur>1?"s":"")+" sous l'eau 😱":"Tout le monde au sec 👍",end?(cur?"ko":"ok"):"")}
     else if(G.g==="lag"){
-      if(end){const lag=(st.m.t50-base.t50)/6;set("Ta vague : "+(lag>=0?"+":"−")+Math.abs(lag).toFixed(1).replace(".",",")+" h par rapport à sans toi",lag>=G.h?"ok":"ko")}
+      if(end){const lag=(st.m.t50-base.t50)/6;set("Ta vague : "+(lag>=0?"+":"−")+Math.abs(lag).toFixed(1).replace(".",DEC)+" h par rapport à sans toi",lag>=G.h?"ok":"ko")}
       else set("Sans toi : moitié de la vague passée à "+hhmm(base.t50)+". Verdict à la fin ⏳")}
     else if(G.g==="harvest"){const v=(end?st.m.harvest/base.harvest*100:harvestPct()),b=$("gb"+j),lo=85,hi=105;
       $("gt"+j).style.left=((G.k*100-lo)/(hi-lo)*100)+"%";b.style.width=clamp((v-lo)/(hi-lo),0,1)*100+"%";b.style.background=v>=G.k*100?"#2fc46b":"#ff5d5d";
-      set((end?"Récolte : ":"Récolte prévue : ")+v.toFixed(1).replace(".",",")+" %"+(!end&&v>100.05?" 🌾 les haies abritent les champs":""),end?(v>=G.k*100?"ok":"ko"):"")}
+      set((end?"Récolte : ":"Récolte prévue : ")+v.toFixed(1).replace(".",DEC)+" %"+(!end&&v>100.05?" 🌾 les haies abritent les champs":""),end?(v>=G.k*100?"ok":"ko"):"")}
     else if(G.g==="each"){const lo=0.5,hi=1.5,X_=v=>clamp((v-lo)/(hi-lo),0,1)*100+"%",b=$("gb"+j),W_=M.script.low;$("gr"+j).style.left=X_(1);$("gt"+j).style.left=X_(G.k);
       if(!running){b.style.width="0";set("Sans toi, la rivière baisse d'année en année : "+base.lowW.map(v=>BATH(v).replace("🛁 ","").replace(" baignoires/s","")).join(" → ")+" baignoires/s au plus bas")}
       else{const vs=[];W_.forEach((w,k)=>{if(st.t<w[0]*144)return;let bm=1e9;const k1=Math.min(baseHist.length,st.t/3|0);for(let q=w[0]*48;q<Math.min(k1,w[1]*48);q++)bm=Math.min(bm,baseHist[q].q);
@@ -2147,7 +2161,7 @@ function ui(force){
     else if(G.g==="boom"){const SC=6,ref=base.peak,b=$("gb"+j);$("gr"+j).style.left=(100/SC)+"%";$("gt"+j).style.left=(G.k*100/SC)+"%";
       const v=running?peakSoFar/ref:1;b.style.width=Math.min(100,v/SC*100)+"%";b.style.background=v>=G.k?"#ff5d5d":"#ffb02e";
       if(!running)set("Vallée intacte : la vague s'arrête au trait rouge. À toi de la faire exploser 😈");
-      else set(st.t<STORMT?"L'orage arrive… 😈":"Vague : × "+v.toFixed(1).replace(".",",")+" par rapport à la vallée intacte",end?(v>=G.k?"ok":"ko"):v>=G.k?"ok":"")}
+      else set(st.t<STORMT?"L'orage arrive… 😈":"Vague : × "+v.toFixed(1).replace(".",DEC)+" par rapport à la vallée intacte",end?(v>=G.k?"ok":"ko"):v>=G.k?"ok":"")}
     else if(G.g==="soak"){const cur=running?st.m.floodMax:0,b=$("gb"+j);b.style.width=Math.min(100,cur/G.n*100)+"%";b.style.background=cur>=G.n?"#ff5d5d":"#2bb0ed";
       set(!running?"Aujourd'hui, tout le monde est au sec. Pour l'instant 😈":cur?cur+" maison"+(cur>1?"s":"")+" sous l'eau"+(cur>=G.n?" 😱":""):"Tout le monde est encore au sec…",cur>=G.n?"ok":end?"ko":"")}
     else if(G.g==="crops"){const n=cropsNow(),v=n/crops0,b=$("gb"+j);$("gt"+j).style.left=(G.k*100)+"%";b.style.width=(v*100)+"%";b.style.background=v>=G.k?"#f6c544":"#ff5d5d";
@@ -2379,7 +2393,7 @@ new ResizeObserver(()=>document.documentElement.style.setProperty("--dh",$("dock
   if(APP){window.goLandscape=()=>{};return}   // l'appli Android est déjà installée, en paysage et en plein écran (MainActivity)
   const alone=matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true;
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  if(web&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+  if(web&&"serviceWorker" in navigator)navigator.serviceWorker.register(ROOT+"sw.js").catch(()=>{});
   // téléphone : plein écran en paysage (Android ; iPhone ne sait pas, l'écran « Tourne ton téléphone » suffit)
   const phone=matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<600,de=document.documentElement;
   const canLand=phone&&!alone&&de.requestFullscreen&&screen.orientation&&screen.orientation.lock;
@@ -2400,6 +2414,7 @@ new ResizeObserver(()=>document.documentElement.style.setProperty("--dh",$("dock
     else $("iosHelp").hidden=false};
   $("bIosOk").onclick=()=>{Snd.click();$("iosHelp").hidden=true};
 })();
+$("bLang").onclick=()=>{Snd.click();const l=LANG==="fr"?"en":"fr";LS.set("gag-lang",l);location.href=pageOf(l)+"?lang"};
 $("bPlay").onclick=()=>{Snd.init();goLandscape();cam.rotT=Math.round((cam.rot-0.42)/(2*Math.PI))*2*Math.PI+0.42;
   if(!PROG.m1){startMission(0);return}$("title").hidden=true;openMissions()};
 window.addEventListener("keydown",e=>{if(phase!=="prep")return;const n=+e.key;if(n>=1&&n<=P_.tools.length){tool=P_.tools[n-1];setHand(false)}else if(e.key===" "){e.preventDefault();launch()}ui()});
