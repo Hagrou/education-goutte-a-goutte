@@ -36,7 +36,7 @@ Voici un "serious game" pour comprendre le cycle de l'eau et ses enjeux. Le joue
   - iPhone et iPad (Safari) : bouton Partager → « Sur l'écran d'accueil ».
   - L'icône 💧 apparaît avec les autres applis. Le jeu s'ouvre en plein écran et marche ensuite sans réseau.
   - Le jeu se joue en paysage : l'appli installée se met d'elle-même à l'horizontale ; dans le navigateur, « Jouer » passe en plein écran paysage sur Android, et un écran demande de tourner le téléphone s'il est tenu debout.
-  - Au doigt : un doigt peint, deux doigts pincent pour zoomer, glissent pour déplacer la vallée et tournent pour la faire pivoter. Les boutons ⟲ ⟳ ＋ － font la même chose.
+  - Au doigt : un doigt peint, deux doigts pincent pour zoomer, glissent pour déplacer la vallée et tournent pour la faire pivoter. Les boutons ⟲ ⟳ ＋ － font la même chose ; avec ✋ activé, un seul doigt déplace la carte au lieu de peindre (choisir un outil le désactive), et 🎯 recentre la vue.
 - Aucune donnée n'est collectée : les missions et badges restent sur l'appareil. Sur iPhone, l'appli installée a sa propre mémoire, distincte de celle de Safari.
 
 ## Comment on joue
