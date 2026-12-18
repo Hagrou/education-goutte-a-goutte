@@ -1586,7 +1586,7 @@ let skyH=[], baseSky=null, baseEt=null, SKYK=0, vapor=[], baseStr=null, baseDry=
 let tool="forest", brush=3, spent=0, hover=-1, painting=false, combo=0, lastPop=0, fast=false, acc=0, peakSoFar=0, painted=0;
 let stats={}, hintLvl=0;
 const PROG=LS.get("gag-proto",{});
-if(!PROG.m1&&LS.get("gag-proto-m1",0)>=2)PROG.m1={stars:LS.get("gag-proto-m1",0),won:true};
+try{localStorage.removeItem("gag-proto-m1")}catch(e){}   // ancienne clé de la mission 1, plus utilisée
 const unlocked=k=>k===0||!!(PROG[PM[k-1].key]&&PROG[PM[k-1].key].won);
 
 function loadMission(k){
