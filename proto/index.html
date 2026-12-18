@@ -138,6 +138,12 @@ button.pill.mission{cursor:pointer}
 .star{color:#e1e5f2;transform:scale(.6);transition:transform .35s cubic-bezier(.2,1.8,.4,1),color .2s}
 .star.lit{color:#ffc61a;transform:scale(1);text-shadow:0 4px 0 #d49b00}
 .end h2{text-align:center}
+.btn.badge{background:var(--purple);color:#fff;box-shadow:0 5px 0 #5a43d0}
+#share{z-index:41}
+.panel.share{text-align:center}
+#shareImg{display:block;height:min(68vh,640px);width:auto;max-width:100%;margin:0 auto;border-radius:18px;box-shadow:0 8px 24px rgba(29,35,64,.25)}
+.shint{font-size:15px!important;color:var(--muted);margin:12px 0 0!important}
+.panel.share .prow{justify-content:center}
 .rows{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:6px}
 .rows li{display:flex;justify-content:space-between;gap:10px;background:#f3f5ff;border-radius:14px;padding:8px 12px;font-size:16px}
 .rows li b{white-space:nowrap}
@@ -285,7 +291,20 @@ button.pill.mission{cursor:pointer}
     <div class="learn" id="learn"></div>
     <div class="prow">
       <button class="btn" id="bRetry">↺ Retenter</button>
+      <button class="btn badge" id="bBadge" hidden>📸 Mon badge</button>
       <button class="btn big" id="bNext">Mission suivante ▶</button>
+    </div>
+  </div>
+</div>
+
+<div id="share" class="overlay" hidden>
+  <div class="panel share">
+    <img id="shareImg" alt="Ton badge à partager">
+    <p class="shint" id="shareHint"></p>
+    <div class="prow">
+      <button class="btn" id="bShareClose">Fermer</button>
+      <button class="btn" id="bShareDl">⬇️ Télécharger</button>
+      <button class="btn big" id="bShareGo">📤 Partager</button>
     </div>
   </div>
 </div>
@@ -739,7 +758,8 @@ const Snd=(()=>{
 /* =====================================================================
    RENDU LOW-POLY
    ===================================================================== */
-const cv=$("cv"),g=cv.getContext("2d"),fx=$("fx"),gf=fx.getContext("2d");
+const cv=$("cv"),fx=$("fx"),gf=fx.getContext("2d");
+let g=cv.getContext("2d");   // let : la carte-badge redessine la vallée dans un autre canvas
 let VW=0,VH=0,DPR=1;
 const ZK=1/9, ZT=0.95, TILT=0.56;               // ZK : cases par mètre (relief exagéré)
 const cam={rot:0.42,rotT:0.42,zoom:1,zoomT:1,S:20,cx:0,cy:0};
@@ -1074,6 +1094,9 @@ const PM=[
   tools:["forest","prairie","erase"],
   goals:[{g:"peak",k:0.30},{g:"infl",k:0.40},{g:"town",bonus:true}],
   win:r=>r.peak&&r.infl,
+  badge:{em:"🌳",nm:"Dompteur·se d'orage",
+    facts:r=>[["🌊",pctS(-r.peakRed),"de vague"],["🧽",pctS(r.inflGain),"de pluie bue"],["🏠",String(r.flood),r.flood>1?"maisons inondées":"maison inondée"]],
+    quote:"Je t'ai fait une tarte aux pommes pour te remercier 🥧 Passe la prendre, elle est encore tiède."},
   stars:[{l:"Vague −30 %",ok:r=>r.peak},{l:"Sol +40 %",ok:r=>r.infl},{l:"Ville au sec",ok:r=>r.town}],
   learn:["Même orage, crue différente : <b>c'est le sol qui décide.</b>","Pente nue = toboggan 🛝. Pente plantée = éponge 🧽.",
          "Et c'est en bas des pentes, près de la rivière, que ça compte le plus : l'eau des sommets arrive de toute façon après la vague."],
@@ -1723,6 +1746,7 @@ function finish(){
   if(P_.badges){r.newB=[];pr.badges=pr.badges||[];for(const B of P_.badges)if(B.ok(r)&&!pr.badges.includes(B.id)){pr.badges.push(B.id);r.newB.push(B.id)}r.allB=pr.badges}PROG[P_.key]=pr;if(!HASH)LS.set("gag-proto",PROG);   // les raccourcis de test n'enregistrent rien
   $("endTitle").textContent=r.win?(n===3?P_.perfectTitle||"Parfait ! 🎉":P_.winTitle||"Mission réussie ! 💪"):(n||r.peak)?"Presque ! 😬":(P_.loseTitle||"La vague a gagné 🌊");
   $("endRows").innerHTML=rowsHTML(r);
+  lastEnd={r,n};$("bBadge").hidden=!(r.win&&P_.badge);
   $("starLbl").innerHTML=P_.stars.map((S,j)=>`<span class="${lit[j]?"on":""}">${S.l}</span>`).join("");
   $("learn").innerHTML="<b>💡 À retenir</b>"+(P_.learnFn?P_.learnFn(r):P_.learn).map(t=>"<p>"+t+"</p>").join("");
   const k=PM.indexOf(P_),nx=$("bNext");
@@ -1734,6 +1758,137 @@ function finish(){
     let c=0;lit.forEach((v,j)=>{if(v){const kk=c++;setTimeout(()=>{stEls[j].classList.add("lit");Snd.star(kk)},450+kk*380)}});
     setTimeout(()=>{if(r.win){Snd.win();confettiBurst()}else Snd.fail()},450+c*380+200)},HASH?0:900);
 }
+
+/* =====================================================================
+   CARTE-BADGE À PARTAGER (format story 1080 × 1920)
+   Dessinée dans un canvas puis partagée en image : rien ne part sur
+   un serveur. Le QR code mène au jeu.
+   ===================================================================== */
+let lastEnd=null,shareFile=null,shareURL=null;
+const GAME_URL=/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,""):"https://hagrou.github.io/education-goutte-a-goutte/";
+const TIERS=[{nm:"bronze",a:[244,186,130],b:[184,106,58],c:[122,63,30]},{nm:"argent",a:[246,248,252],b:[172,182,200],c:[104,116,142]},{nm:"or",a:[255,230,110],b:[240,180,0],c:[168,111,0]}];
+const css=c=>"rgb("+c.map(v=>v|0)+")";
+// QR code : mode octet, correction M, versions 1 à 6 (jusqu'à 106 octets). Renvoie une grille de booléens (true = noir).
+function qrMatrix(text){
+  const data=Array.from(new TextEncoder().encode(text));
+  const T=[null,[10,1,16],[16,1,28],[26,1,44],[18,2,32],[24,2,43],[16,4,27]];   // [codes correcteurs par bloc, blocs, données par bloc]
+  let v=1;while(v<=6&&T[v][1]*T[v][2]<data.length+2)v++;if(v>6)return null;
+  const [ecn,nb,dpb]=T[v],cap=nb*dpb,n=17+4*v;
+  const bits=[],put=(x,k)=>{for(let j=k-1;j>=0;j--)bits.push(x>>j&1)};
+  put(4,4);put(data.length,8);for(const b of data)put(b,8);
+  put(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
+  const cw=[];for(let k=0;k<bits.length;k+=8){let b=0;for(let j=0;j<8;j++)b=b<<1|bits[k+j];cw.push(b)}
+  for(let p=0;cw.length<cap;p++)cw.push(p&1?0x11:0xEC);
+  const EX=new Array(512),LG=new Array(256);for(let k=0,x=1;k<255;k++){EX[k]=x;LG[x]=k;x<<=1;if(x&256)x^=0x11d}for(let k=255;k<512;k++)EX[k]=EX[k-255];
+  const mul=(a,b)=>a&&b?EX[LG[a]+LG[b]]:0;
+  let gen=[1];for(let k=0;k<ecn;k++){const ng=new Array(gen.length+1).fill(0);for(let j=0;j<gen.length;j++){ng[j]^=gen[j];ng[j+1]^=mul(gen[j],EX[k])}gen=ng}
+  const blk=[],ecs=[];
+  for(let b=0;b<nb;b++){const d=cw.slice(b*dpb,(b+1)*dpb),r=d.concat(new Array(ecn).fill(0));
+    for(let k=0;k<d.length;k++){const f=r[k];if(f)for(let j=0;j<gen.length;j++)r[k+j]^=mul(gen[j],f)}blk.push(d);ecs.push(r.slice(d.length))}
+  const seq=[];for(let k=0;k<dpb;k++)for(const d of blk)seq.push(d[k]);for(let k=0;k<ecn;k++)for(const e of ecs)seq.push(e[k]);
+  const M=[...Array(n)].map(()=>new Array(n).fill(false)),F=[...Array(n)].map(()=>new Array(n).fill(false));
+  const fn=(x,y,on)=>{if(x<0||y<0||x>=n||y>=n)return;M[y][x]=on;F[y][x]=true};
+  for(const [fx,fy] of [[3,3],[n-4,3],[3,n-4]])for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy));fn(fx+dx,fy+dy,d!==2&&d!==4)}
+  for(let k=8;k<n-8;k++){fn(k,6,k%2===0);fn(6,k,k%2===0)}
+  if(v>=2){const p=4*v+10;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)fn(p+dx,p+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+  const fmt=mask=>{const d=mask;let r=d;for(let k=0;k<10;k++)r=(r<<1)^((r>>9)*0x537);const b=((d<<10|r)^0x5412),bit=k=>(b>>k&1)===1;   // correction M : 00
+    for(let k=0;k<=5;k++)fn(8,k,bit(k));fn(8,7,bit(6));fn(8,8,bit(7));fn(7,8,bit(8));for(let k=9;k<15;k++)fn(14-k,8,bit(k));
+    for(let k=0;k<8;k++)fn(n-1-k,8,bit(k));for(let k=8;k<15;k++)fn(8,n-15+k,bit(k));fn(8,n-8,true)};
+  fmt(0);
+  let bi=0;const tot=seq.length*8;
+  for(let right=n-1;right>=1;right-=2){if(right===6)right=5;
+    for(let vert=0;vert<n;vert++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?n-1-vert:vert;
+      if(!F[y][x]){M[y][x]=bi<tot?((seq[bi>>3]>>(7-(bi&7)))&1)===1:false;bi++}}}
+  const MASK=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>((y>>1)+((x/3)|0))%2===0,
+    (x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+  const apply=m=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!F[y][x]&&MASK[m](x,y))M[y][x]=!M[y][x]};
+  const score=()=>{let s=0,dark=0;const line=get=>{let run=1;for(let k=1;k<n;k++){if(get(k)===get(k-1)){run++;if(run===5)s+=3;else if(run>5)s++}else run=1}
+      for(let k=0;k+11<=n;k++){let a=true,b=true;const P=[1,0,1,1,1,0,1,0,0,0,0];for(let j=0;j<11;j++){if(get(k+j)!==!!P[j])a=false;if(get(k+j)!==!!P[10-j])b=false}if(a)s+=40;if(b)s+=40}};
+    for(let y=0;y<n;y++)line(k=>M[y][k]);for(let x=0;x<n;x++)line(k=>M[k][x]);
+    for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])s+=3}
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])dark++;s+=Math.floor(Math.abs(dark*20-n*n*10)/(n*n))*10;return s};
+  let best=0,bs=1e9;for(let m=0;m<8;m++){apply(m);fmt(m);const sc=score();if(sc<bs){bs=sc;best=m}apply(m)}
+  apply(best);fmt(best);return M}
+// la vallée du joueur, vue sous un angle fixe, dans un canvas à part (fond transparent)
+function renderValley(w,h,zoom){
+  const oc=document.createElement("canvas");oc.width=w;oc.height=h;
+  const sv={g,SS,OX,OY,cs,sn,order,orderRot,TR,TG,TB,LK,NIGHT,STORM,WIND};
+  g=oc.getContext("2d");TR=TG=TB=LK=1;NIGHT=STORM=WIND=0;cs=Math.cos(0.42);sn=Math.sin(0.42);
+  SS=1;OX=OY=0;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(let c=0;c<NC;c++)for(const z of [HC[c],-9]){P(c%CW,c/CW|0,z);x0=Math.min(x0,pt[0]);x1=Math.max(x1,pt[0]);y0=Math.min(y0,pt[1]);y1=Math.max(y1,pt[1])}
+  y0-=1.4;   // place pour les arbres du fond
+  SS=Math.min(w*0.96/(x1-x0),h*0.96/(y1-y0))*(zoom||1);OX=w/2-SS*(x0+x1)/2;OY=h/2-SS*(y0+y1)/2;
+  sortOrder();for(let c=0;c<NC;c++){P(c%CW,c/CW|0,HC[c]);CX[c]=pt[0];CY[c]=pt[1]}
+  resStats();for(let k=0;k<order.length;k++)drawTile(order[k]);skirts();
+  ({g,SS,OX,OY,cs,sn,order,orderRot,TR,TG,TB,LK,NIGHT,STORM,WIND}=sv);return oc}
+function textLines(c,t,maxW){const L=[];let line="";for(const w of t.split(" ")){const tt=line?line+" "+w:w;if(c.measureText(tt).width>maxW&&line){L.push(line);line=w}else line=tt}L.push(line);return L}
+function fitFont(c,t,weight,size,maxW){while(size>20){c.font=weight+" "+size+"px Fredoka,sans-serif";if(c.measureText(t).width<=maxW)break;size-=2}return size}
+function rrect(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
+function makeBadge(r,n){
+  const B=P_.badge,T=TIERS[clamp(n-1,0,2)],W_=1080,H_=1920,c=document.createElement("canvas");c.width=W_;c.height=H_;const x=c.getContext("2d");
+  // fond : ciel du jeu et facettes low-poly
+  const bg=x.createLinearGradient(0,0,0,H_);bg.addColorStop(0,"#5bbcff");bg.addColorStop(0.55,"#a9e2ff");bg.addColorStop(1,"#e4f6ff");x.fillStyle=bg;x.fillRect(0,0,W_,H_);
+  const cols=6,rows=11,cw_=W_/cols,ch_=H_/rows,V=(i,j)=>[i*cw_+(i%cols&&i<cols?(hsh(i*31+j,3)-0.5)*cw_*0.5:0),j*ch_+(j%rows&&j<rows?(hsh(i*17+j,5)-0.5)*ch_*0.5:0)];
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const a=V(i,j),b=V(i+1,j),cc=V(i+1,j+1),d=V(i,j+1);
+    for(const [p,q,s_,k] of [[a,b,cc,0],[a,cc,d,1]]){x.fillStyle=hsh(i*7+j*13,k)<0.5?"rgba(255,255,255,"+(0.04+0.1*hsh(i+j*9,k+2)).toFixed(3)+")":"rgba(20,80,160,"+(0.03+0.05*hsh(i+j*5,k+4)).toFixed(3)+")";
+      x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.lineTo(s_[0],s_[1]);x.closePath();x.fill()}}
+  x.textAlign="center";x.textBaseline="alphabetic";
+  // logo
+  x.font="700 58px Fredoka,sans-serif";const l1="Goutte ",l2="à",l3=" goutte",wl=x.measureText(l1+l2+l3).width;let lx=W_/2-wl/2;x.textAlign="left";
+  for(const [s_,col,sh] of [[l1,"#fff","#2b7fd0"],[l2,"#ffd23f","#c98a00"],[l3,"#fff","#2b7fd0"]]){x.fillStyle=sh;x.fillText(s_,lx,124);x.fillStyle=col;x.fillText(s_,lx,118);lx+=x.measureText(s_).width}
+  x.textAlign="center";
+  // médaille : rubans, facettes, anneau, emoji
+  const mx=W_/2,my=340,R=150;
+  for(const [sx,col] of [[-1,"#7b61ff"],[1,"#5a43d0"]]){x.fillStyle=col;x.beginPath();x.moveTo(mx+sx*20,my);x.lineTo(mx+sx*110,my+150);x.lineTo(mx+sx*80,my+210);x.lineTo(mx+sx*55,my+170);x.lineTo(mx+sx*20,my+215);x.lineTo(mx-sx*40,my+60);x.closePath();x.fill()}
+  const K=14,pt_=(k,rad)=>[mx+Math.cos(k/K*2*Math.PI-Math.PI/2)*rad,my+Math.sin(k/K*2*Math.PI-Math.PI/2)*rad];
+  x.fillStyle="rgba(29,35,64,.25)";x.beginPath();for(let k=0;k<K;k++){const p=pt_(k,R+8);x.lineTo(p[0],p[1]+12)}x.closePath();x.fill();
+  for(let k=0;k<K;k++){const p=pt_(k,R),q=pt_(k+1,R),m=pt_(k+0.5,R*0.72),f=0.35+0.65*((Math.cos(k/K*2*Math.PI+2.3)+1)/2);
+    x.fillStyle=css(mixc(T.b,T.a,f));x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.lineTo(m[0],m[1]);x.closePath();x.fill();
+    const p2=pt_(k-0.5,R*0.72);x.fillStyle=css(mixc(T.c,T.b,f));x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(m[0],m[1]);x.lineTo(p2[0],p2[1]);x.closePath();x.fill()}
+  x.fillStyle=css(mixc(T.a,[255,255,255],0.35));x.beginPath();for(let k=0;k<K;k++){const p=pt_(k+0.5,R*0.72);x.lineTo(p[0],p[1])}x.closePath();x.fill();
+  x.font="128px sans-serif";x.textBaseline="middle";x.fillText(B.em,mx,my+8);x.textBaseline="alphabetic";
+  // titre
+  x.fillStyle="#7b61ff";x.font="600 34px Fredoka,sans-serif";x.fillText(("Badge "+T.nm+" · Mission "+P_.num+" · "+P_.title).toUpperCase(),W_/2,598);
+  x.fillStyle="#1d2340";fitFont(x,B.nm,"700",84,980);x.fillText(B.nm,W_/2,688);
+  x.font="700 64px Fredoka,sans-serif";for(let k=0;k<3;k++){const sx=W_/2+(k-1)*78;if(k<n){x.fillStyle="#d49b00";x.fillText("★",sx,766);x.fillStyle="#ffc61a";x.fillText("★",sx,760)}else{x.fillStyle="rgba(255,255,255,.75)";x.fillText("★",sx,760)}}
+  // ma vallée
+  const vx=60,vy=790,vw=960,vh=430;
+  x.save();rrect(x,vx,vy,vw,vh,40);x.fillStyle="rgba(255,255,255,.45)";x.fill();x.clip();x.drawImage(renderValley(vw*2,vh*2,1.22),vx,vy,vw,vh);x.restore();
+  x.font="600 30px Fredoka,sans-serif";const lab="🗺️ Ma vallée",lw=x.measureText(lab).width+40;rrect(x,vx+24,vy+24,lw,52,26);x.fillStyle="#7b61ff";x.fill();x.fillStyle="#fff";x.fillText(lab,vx+24+lw/2,vy+61);
+  // chiffres
+  const F=B.facts(r),fw=300,gap=(W_-120-fw*3)/2;
+  F.forEach(([em,val,lb],k)=>{const fx_=60+k*(fw+gap),fy=1244;rrect(x,fx_,fy,fw,150,32);x.fillStyle="#fff";x.fill();
+    x.font="44px sans-serif";x.fillText(em,fx_+fw/2,fy+50);x.fillStyle="#1d2340";fitFont(x,val,"700",52,fw-30);x.fillText(val,fx_+fw/2,fy+104);
+    x.fillStyle="#5d6488";x.font="500 26px Fredoka,sans-serif";x.fillText(lb,fx_+fw/2,fy+136)});
+  // Mamie Josette
+  x.font="500 32px Fredoka,sans-serif";const Lq=textLines(x,"« "+B.quote+" »",760),qh=Math.max(150,70+Lq.length*42),qy=1420;
+  rrect(x,60,qy,960,qh,36);x.fillStyle="#fff";x.fill();
+  x.fillStyle="#eef1ff";x.beginPath();x.arc(140,qy+qh/2,56,0,7);x.fill();x.font="64px sans-serif";x.textBaseline="middle";x.fillStyle="#1d2340";x.fillText("👵",140,qy+qh/2+4);x.textBaseline="alphabetic";
+  x.textAlign="left";x.fillStyle="#7b61ff";x.font="700 28px Fredoka,sans-serif";x.fillText("Mamie Josette",224,qy+50);
+  x.fillStyle="#1d2340";x.font="500 32px Fredoka,sans-serif";Lq.forEach((t,k)=>x.fillText(t,224,qy+92+k*42));
+  // invitation + QR code
+  const zy=qy+qh+26,zh=200;rrect(x,60,zy,960,zh,36);x.fillStyle="#1d2340";x.fill();
+  const M=qrMatrix(GAME_URL);if(M){const qn=M.length,qs=176,cell=Math.floor(qs/(qn+6)),q0=(qs-cell*qn)/2;rrect(x,82,zy+12,qs,qs,18);x.fillStyle="#fff";x.fill();x.fillStyle="#000";   // marge blanche de 3 modules au moins
+    for(let y=0;y<qn;y++)for(let xx=0;xx<qn;xx++)if(M[y][xx])x.fillRect(82+q0+xx*cell,zy+12+q0+y*cell,cell,cell)}
+  x.fillStyle="#fff";x.font="700 44px Fredoka,sans-serif";x.fillText("Et toi, tu ferais mieux ? 😏",286,zy+76);
+  x.fillStyle="#ffd23f";x.font="600 30px Fredoka,sans-serif";x.fillText("Scanne et sauve ta vallée, c'est gratuit 📲",286,zy+124);
+  x.fillStyle="rgba(255,255,255,.7)";x.font="500 24px Fredoka,sans-serif";x.fillText(GAME_URL.replace(/^https?:\/\//,"").replace(/\/$/,""),286,zy+166);
+  x.textAlign="center";return c}
+async function openBadge(){
+  if(!lastEnd||!P_.badge)return;Snd.click();
+  try{await document.fonts.load("700 60px Fredoka")}catch(e){}
+  const c=makeBadge(lastEnd.r,lastEnd.n),blob=await new Promise(res=>c.toBlob(res,"image/png"));if(!blob)return;
+  if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(blob);
+  shareFile=new File([blob],"badge-goutte-a-goutte-"+P_.key+".png",{type:"image/png"});
+  const canShare=!!(navigator.canShare&&navigator.canShare({files:[shareFile]}));
+  $("shareImg").src=shareURL;$("bShareGo").hidden=!canShare;
+  $("shareHint").textContent=canShare?"Partage-le en story, à tes potes, à ta famille… Le QR code mène au jeu 📲":"Télécharge l'image, puis poste-la où tu veux. Le QR code mène au jeu 📲";
+  $("share").hidden=false}
+$("bBadge").onclick=openBadge;
+$("bShareClose").onclick=()=>{Snd.click();$("share").hidden=true};
+$("bShareDl").onclick=()=>{if(!shareURL)return;Snd.click();const a=document.createElement("a");a.href=shareURL;a.download=shareFile.name;document.body.append(a);a.click();a.remove()};
+$("bShareGo").onclick=async()=>{if(!shareFile)return;Snd.click();
+  try{await navigator.share({files:[shareFile],title:"Goutte à goutte",text:"J'ai décroché le badge « "+P_.badge.nm+" » "+P_.badge.em+" dans Goutte à goutte. Et toi, tu ferais mieux ? "+GAME_URL})}catch(e){}};
 
 /* ----- peinture ----- */
 function pick(mx,my){
@@ -2252,13 +2407,13 @@ window.addEventListener("keydown",e=>{if(phase!=="prep")return;const n=+e.key;if
 $("coach").addEventListener("click",e=>{if(e.target.tagName==="BUTTON")return;const c=P_.coach[coachStep];if(c&&c.btn&&!c.target)showCoach(coachStep+1)});
 
 /* ----- démarrage -----
-   Raccourcis de test dans l'adresse : #prep, #sol, #run, #end (mission 1)
+   Raccourcis de test dans l'adresse : #prep, #sol, #run, #end, #badge (mission 1)
    et #m2, #m2-sol, #m2-run, #m2-end pour la mission 2. */
-const HM=/^(?:m(\d+))?-?(prep|sol|run|end)?$/.exec(HASH)||[];
+const HM=/^(?:m(\d+))?-?(prep|sol|run|end|badge)?$/.exec(HASH)||[];
 const startK=HM[1]?clamp(+HM[1]-1,0,PM.length-1):0;
 resize();loadMission(startK);sortOrder();setPhase("title");
 if(HASH&&(HM[1]||HM[2])){$("title").hidden=true;setPhase("prep");const mode=HM[2]||"prep";
-  if(mode!=="prep"){applySolution();if(mode==="run"){launch();acc=60}if(mode==="end"){launch();while(st.t<DAYS*144)stepSim();peakSoFar=st.m.peak;finish()}}}
+  if(mode!=="prep"){applySolution();if(mode==="run"){launch();acc=60}if(mode==="end"||mode==="badge"){launch();while(st.t<DAYS*144)stepSim();peakSoFar=st.m.peak;finish();if(mode==="badge")openBadge()}}}
 requestAnimationFrame(frame);
 })();
 </script>
