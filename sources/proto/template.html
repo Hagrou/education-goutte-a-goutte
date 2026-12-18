@@ -258,7 +258,8 @@ button.pill.mission{cursor:pointer}
   #top{top:calc(6px + var(--st))}
   .brand{font-size:15px;padding:4px 10px}.pill{padding:4px 10px;font-size:13px}.ibtn{width:34px;height:34px;font-size:16px}
   #goals{top:calc(46px + var(--st));width:200px;padding:8px 10px 4px;max-height:calc(100dvh - 100px - var(--st) - var(--sb));overflow:auto;border-radius:16px}
-  #goals h3,.gv,#wave,.wlegend{display:none}
+  #goals h3,.gv{display:none}
+  #wave{display:block;height:44px;margin-top:2px}.wlegend{display:flex;gap:6px;font-size:9.5px}.wlegend i{width:9px;margin-right:2px}
   .goal{margin-bottom:5px}.gt{font-size:13px}.houses{font-size:12px}
   #dock{left:auto;transform:none;right:calc(6px + var(--sr));top:calc(46px + var(--st));bottom:auto;max-height:calc(100dvh - 52px - var(--st) - var(--sb));width:178px;
     flex-direction:column;align-items:stretch;padding:6px;border-radius:18px;overflow-y:auto;overscroll-behavior:contain}
@@ -279,6 +280,26 @@ button.pill.mission{cursor:pointer}
   .panel{padding:16px 18px}.panel>.prow{bottom:-16px;margin:10px -18px -16px;padding:10px 18px 12px}.panel h2{font-size:26px}.panel p{font-size:15px}
   .logo{font-size:56px}.tag{font-size:17px;margin:8px 0 14px}
 }
+/* écran bas (téléphone couché) : la cérémonie du badge tient en largeur, médaille à gauche */
+#award{overflow:auto}
+@media (max-height:560px){
+  .award{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;align-items:center;text-align:left;max-width:min(760px,94vw)}
+  .award #awMedal{grid-row:1/6;width:auto;height:min(300px,72dvh)}
+  .award .rays{left:18%;top:50%}
+  .award .awk{font-size:14px;margin:0}.award h2{font-size:28px}.award .aws{font-size:15px}
+  .award .awq{margin-top:8px;padding:8px 12px;font-size:14px}.award .awq>span{font-size:26px}
+  .award .prow{justify-content:flex-start;margin-top:10px}
+  /* fin de mission : résultats à gauche, courbe de débit et leçon à droite */
+  .panel.end{max-width:min(880px,96vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-content:start}
+  .panel.end>*{grid-column:1;align-self:start}.panel.end .starlbl{align-items:center}
+  .panel.end #endChart{grid-column:2;grid-row:1/5;align-self:stretch;height:100%;min-height:120px;margin:0}
+  .panel.end .learn{grid-column:2;grid-row:5/6;margin-top:4px;padding:8px 12px}
+  .panel.end .learn b{font-size:15px}.panel.end .learn p{font-size:13.5px!important}
+  .panel.end>.prow{grid-column:1/-1}
+  .stars{font-size:34px;margin:0 0 4px}.end h2{font-size:22px;margin:0 0 4px}
+  .rows{margin:4px 0;gap:4px}.rows li{font-size:13.5px;padding:5px 10px}
+}
+.award .btn.big{color:var(--ink)}
 /* téléphone tenu debout : on demande de le tourner */
 #rotate{display:none;position:fixed;inset:0;z-index:200;background:linear-gradient(180deg,#8fd6ff,#2bb0ed);color:#fff;place-items:center;text-align:center;padding:24px}
 #rotate .ph{font-size:72px;display:inline-block;animation:turn 2.2s ease-in-out infinite}
