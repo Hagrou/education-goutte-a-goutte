@@ -255,14 +255,16 @@ button.pill.mission{cursor:pointer}
 }
 /* téléphone couché : objectifs à gauche, outils en bas sur une ligne, boutons de vue à droite */
 @media (max-height:500px) and (orientation:landscape){
-  #top{top:calc(6px + var(--st))}
+  /* près du bord gauche, sans réserver la zone de la caméra (choix de l'utilisateur : elle laissait une bande vide) */
+  #top{top:calc(6px + var(--st));left:6px}
   .brand{font-size:15px;padding:4px 10px}.pill{padding:4px 10px;font-size:13px}.ibtn{width:34px;height:34px;font-size:16px}
-  #goals{top:calc(46px + var(--st));width:200px;padding:8px 10px 4px;max-height:calc(100dvh - 62px - var(--dh,64px) - var(--st) - var(--sb));overflow:auto;border-radius:16px}
+  #goals{top:calc(46px + var(--st));left:6px;width:160px;padding:6px 8px 3px;max-height:calc(100dvh - 62px - var(--dh,64px) - var(--st) - var(--sb));overflow:auto;border-radius:16px}
   #goals h3,.gv{display:none}
-  #wave{display:block;height:44px;margin-top:2px}.wlegend{display:flex;gap:6px;font-size:9.5px}.wlegend i{width:9px;margin-right:2px}
-  .goal{margin-bottom:5px}.gt{font-size:13px}.houses{font-size:12px}
+  #wave{display:block;height:35px;margin-top:2px}.wlegend{display:flex;gap:4px;font-size:7.5px}.wlegend i{width:7px;height:3px;margin-right:2px}
+  .goal{margin-bottom:4px}.gt{font-size:10.5px}.houses{font-size:9.5px;gap:2px}
+  .bar{height:11px;margin:4px 0 2px}.mk{top:-3px;bottom:-3px}
   /* boîte à outils en bas à gauche, sur une seule ligne */
-  #dock{left:calc(6px + var(--sl));transform:none;bottom:calc(6px + var(--sb));max-width:calc(100vw - 60px - var(--sl) - var(--sr));
+  #dock{left:6px;transform:none;bottom:calc(6px + var(--sb));max-width:calc(100vw - 60px - var(--sr));
     padding:5px;gap:5px;border-radius:16px;align-items:stretch;overflow-x:auto;overscroll-behavior:contain}
   #prepTools,#toolbox{gap:4px!important;align-items:stretch!important}
   .sep{margin:2px 1px}
@@ -570,7 +572,7 @@ function P(x,y,z){const dx=x-GW/2,dy=y-GH/2,rx=dx*cs-dy*sn,ry=dx*sn+dy*cs;pt[0]=
 function resize(){DPR=Math.min(2,window.devicePixelRatio||1);VW=innerWidth;VH=innerHeight;
   for(const c of [cv,fx]){c.width=VW*DPR|0;c.height=VH*DPR|0}
   // place libre pour la vallée ; téléphone couché : objectifs à gauche, outils en bas, boutons de vue à droite (voir le CSS)
-  const land=VH<=500&&VW>VH,L=land?220:0,Rt=land?48:0;
+  const land=VH<=500&&VW>VH,L=land?172:0,Rt=land?48:0;
   const D=Math.hypot(GW,GH)*0.94,top=land?44:VW<640?175:64,bot=land?74:VW<640?200:120,aw=(VW-L-Rt)*0.98,ah=VH-top-bot,zmax=62*ZK*ZT;
   cam.S=Math.min(aw/D,ah/(D*TILT+zmax));cam.cx=L+(VW-L-Rt)/2;cam.cy=top+ah/2+zmax*cam.S*0.42}
 window.addEventListener("resize",resize);
