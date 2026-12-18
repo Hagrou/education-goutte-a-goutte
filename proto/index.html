@@ -1988,7 +1988,9 @@ function drawSeason(c,hist,bh,big){
   const r=c.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,window.devicePixelRatio||1);
   if(c.width!==(r.width*d|0)){c.width=r.width*d|0;c.height=r.height*d|0}
   const x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r.height);
-  const n=bh.length,mx=Math.sqrt(Math.max(base.peak,...hist.map(p=>p.q))*1.1),X=k=>k/(n-1)*r.width,Y=q=>r.height-4-Math.sqrt(Math.max(0,q))/mx*(r.height-(big?18:8));
+  // avec un orage (mission 10), échelle logarithmique : en racine carrée, le pic écraserait l'été en un trait au ras du sol
+  const q0=base.minQ*0.3,F=P_.storm?q=>Math.log(1+Math.max(0,q)/q0):q=>Math.sqrt(Math.max(0,q));
+  const n=bh.length,mx=F(Math.max(base.peak,...hist.map(p=>p.q))*1.1),X=k=>k/(n-1)*r.width,Y=q=>r.height-4-F(q)/mx*(r.height-(big?18:8));
   const WN=M.script.low||[[M.script.lowFrom,DAYS]],x0=X(WN[0][0]*48);x.fillStyle="rgba(255,176,46,.16)";for(const w of WN)x.fillRect(X(w[0]*48),0,X(w[1]*48)-X(w[0]*48),r.height);
   const line=(H,fill,stroke,dash)=>{if(!H.length)return;x.beginPath();x.moveTo(0,Y(H[0].q));H.forEach((p,k)=>x.lineTo(X(k),Y(p.q)));
     if(fill){x.lineTo(X(H.length-1),r.height);x.lineTo(0,r.height);x.closePath();x.fillStyle=fill;x.fill();x.beginPath();x.moveTo(0,Y(H[0].q));H.forEach((p,k)=>x.lineTo(X(k),Y(p.q)))}
@@ -2040,7 +2042,7 @@ function tracerLayer(dt){
 /* =====================================================================
    BOUCLE
    ===================================================================== */
-function stepsPerSec(){const t=st.t,S=STORMT;if(P_.loop)return st.rain.left>0?16:150;if(P_.years)return st.rain.left>0?90:400;if(P_.storm&&t>=S-12&&t<S+60)return st.rain.left>0&&st.rain.int>=20?3:t<S?5:9;if(P_.season)return st.rain.left>0?60:st.etpDay<6?90:150;if(st.rain.left>0&&st.rain.int>=20)return 2.4;if(t<S-12)return st.rain.left>0?14:11;if(t<S)return 3;if(t<S+74)return 7;return 55}
+function stepsPerSec(){const t=st.t,S=STORMT;if(P_.loop)return st.rain.left>0?16:150;if(P_.years)return st.rain.left>0?90:400;if(P_.storm&&t>=S-12&&t<S+60)return st.rain.left>0&&st.rain.int>=20?2.4:t<S?5:9;if(P_.season)return st.rain.left>0?60:st.etpDay<6?90:150;if(st.rain.left>0&&st.rain.int>=20)return 2.4;if(t<S-12)return st.rain.left>0?14:11;if(t<S)return 3;if(t<S+74)return 7;return 55}
 let last=performance.now(),birdT=0,fishT=0,thunderT=2;
 function update(dt){
   now+=dt;
