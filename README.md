@@ -28,6 +28,16 @@ Voici un "serious game" pour comprendre le cycle de l'eau et ses enjeux. Le joue
 - Les missions réussies sont mémorisées dans le navigateur de l'appareil, pas ailleurs.
 - Il s'adapte au téléphone, mais une souris et un grand écran sont plus confortables pour peindre la carte.
 
+**Nouvelle version (ados), sur PC ou en appli smartphone** : [https://hagrou.github.io/education-goutte-a-goutte/proto/](https://hagrou.github.io/education-goutte-a-goutte/proto/).
+
+- **Sur PC** : la page se joue telle quelle dans le navigateur, à la souris (clic gauche pour peindre, clic droit ou Maj+clic pour tourner, molette pour zoomer).
+- **Sur smartphone ou tablette** : c'est une appli à installer depuis le navigateur, sans passer par un magasin d'applis.
+  - Android (Chrome, Edge, Samsung Internet) : bouton « 📲 Installer l'appli » sur l'écran d'accueil du jeu, ou menu ⋮ → « Installer l'application ».
+  - iPhone et iPad (Safari) : bouton Partager → « Sur l'écran d'accueil ».
+  - L'icône 💧 apparaît avec les autres applis. Le jeu s'ouvre en plein écran et marche ensuite sans réseau.
+  - Au doigt : un doigt peint, deux doigts pincent pour zoomer et tournent la vallée.
+- Aucune donnée n'est collectée : les missions et badges restent sur l'appareil. Sur iPhone, l'appli installée a sa propre mémoire, distincte de celle de Safari.
+
 ## Comment on joue
 
 Le bouton **☰**, en haut à gauche, ouvre le menu : la liste des missions avec la progression, le bac à sable, la légende des terrains, « Ce que montrent les vues », le tutoriel et la page « Jeu ou réalité ? ». La page **« Jeu ou réalité ? »** explique que l'objectif est pédagogique, ce qui est solide dans le modèle, et les différences notables avec une simulation réelle : données, calage, temps, espace, nappe, sols et plantes, qualité de l'eau, ouvrages, pluie recyclée, société et économie, incertitude. Quand toutes les missions sont réussies, une fenêtre de félicitations récapitule ce que le joueur a vu, une seule fois.
@@ -257,6 +267,10 @@ Ce jeu a été conçu et développé avec l'aide d'une IA (Claude, d'Anthropic) 
 | `sources/build.py` | Assemble `sim.js` et `template.html` en un seul fichier |
 | `sources/test.js` | Banc de test hors écran : référence et stratégies par mission |
 | `sources/soltest.js` | Vérifie que la solution de chaque mission réussit dans le budget |
+| `proto/index.html` | La nouvelle version (ados), qui est aussi une appli installable (PWA) |
+| `proto/manifest.webmanifest`, `proto/sw.js`, `proto/icon*` | Fiche de l'appli, service worker (jeu hors ligne) et icônes ; produits par `build.py` et `sources/proto/icon.py` |
+| `sources/proto/template.html` | Interface de la nouvelle version |
+| `sources/fonts/` | Police Fredoka embarquée dans la nouvelle version (licence SIL OFL, voir `OFL.txt`) |
 | `sources/mdtest.js` | Compare réserves, bon cycle de l'eau et mélanges sur trois ans (mission 9) |
 | `sources/bilan.js` | Vérifie que l'eau est conservée (bilan de masse) sur plusieurs missions |
 
