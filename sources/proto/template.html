@@ -253,30 +253,30 @@ button.pill.mission{cursor:pointer}
   .olist{margin:8px 0;gap:5px}.olist li{font-size:14px;padding:5px 9px;gap:8px}.olist li .e{font-size:19px}.olist li small{display:none}
   .btn.big{font-size:19px;padding:11px 22px}
 }
-/* téléphone couché : la vallée au centre sur toute la hauteur, objectifs à gauche, outils en colonne à droite */
+/* téléphone couché : objectifs à gauche, outils en bas sur une ligne, boutons de vue à droite */
 @media (max-height:500px) and (orientation:landscape){
   #top{top:calc(6px + var(--st))}
   .brand{font-size:15px;padding:4px 10px}.pill{padding:4px 10px;font-size:13px}.ibtn{width:34px;height:34px;font-size:16px}
-  #goals{top:calc(46px + var(--st));width:200px;padding:8px 10px 4px;max-height:calc(100dvh - 100px - var(--st) - var(--sb));overflow:auto;border-radius:16px}
+  #goals{top:calc(46px + var(--st));width:200px;padding:8px 10px 4px;max-height:calc(100dvh - 62px - var(--dh,64px) - var(--st) - var(--sb));overflow:auto;border-radius:16px}
   #goals h3,.gv{display:none}
   #wave{display:block;height:44px;margin-top:2px}.wlegend{display:flex;gap:6px;font-size:9.5px}.wlegend i{width:9px;margin-right:2px}
   .goal{margin-bottom:5px}.gt{font-size:13px}.houses{font-size:12px}
-  #dock{left:auto;transform:none;right:calc(6px + var(--sr));top:calc(46px + var(--st));bottom:auto;max-height:calc(100dvh - 52px - var(--st) - var(--sb));width:178px;
-    flex-direction:column;align-items:stretch;padding:6px;border-radius:18px;overflow-y:auto;overscroll-behavior:contain}
-  #prepTools{flex-direction:column;align-items:stretch!important;gap:6px!important;flex:1}
-  #toolbox{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:5px!important}
-  .sep{display:none}
-  .tool{width:auto;padding:3px 1px;border-radius:12px}.tool.on{transform:none}.tool .em{font-size:19px}.tool .nm{font-size:10.5px;text-align:center;line-height:1.05}.tool .pr{font-size:9.5px;text-align:center;line-height:1.1}
-  .tool .new{top:-6px;right:-4px;font-size:8px;padding:1px 4px}
-  .mini{flex-direction:row;gap:5px}.mini .btn{flex:1;font-size:12px;padding:6px 4px;text-align:center}
-  .btn.go{font-size:15px;padding:9px 8px}
-  #runTools{flex-direction:column;align-items:stretch!important;gap:6px!important}
-  #runTools .btn{font-size:14px;padding:8px 6px}
-  /* notifications sous la boîte à outils, la plus récente en haut */
-  #feed{top:calc(46px + var(--st) + var(--dh,0px) + 8px);right:calc(6px + var(--sr));bottom:calc(6px + var(--sb));width:178px;gap:6px;overflow:hidden}
+  /* boîte à outils en bas à gauche, sur une seule ligne */
+  #dock{left:calc(6px + var(--sl));transform:none;bottom:calc(6px + var(--sb));max-width:calc(100vw - 60px - var(--sl) - var(--sr));
+    padding:5px;gap:5px;border-radius:16px;align-items:stretch;overflow-x:auto;overscroll-behavior:contain}
+  #prepTools,#toolbox{gap:4px!important;align-items:stretch!important}
+  .sep{margin:2px 1px}
+  .tool{width:52px;padding:3px 1px;border-radius:12px;flex:none;justify-content:center}.tool.on{transform:none}
+  .tool .em{font-size:18px}.tool .nm{font-size:10px;text-align:center;line-height:1.05}.tool .pr{font-size:9px;text-align:center;line-height:1.1}
+  .tool .new{top:-5px;right:-3px;font-size:7.5px;padding:1px 3px}
+  .mini{gap:4px;justify-content:center}.mini .btn{font-size:11px;padding:4px 7px;border-radius:10px}
+  .btn.go{font-size:13px;padding:6px 10px;border-radius:14px;max-width:96px;line-height:1.15;box-shadow:0 4px 0 #2a45b3}
+  #runTools{gap:6px!important}#runTools .btn{font-size:13px;padding:8px 12px}
+  /* boutons de vue en colonne à droite, notifications à leur gauche, au-dessus de la boîte à outils */
+  #view{right:calc(6px + var(--sr));bottom:calc(6px + var(--sb));gap:4px}
+  #feed{top:calc(46px + var(--st));right:calc(48px + var(--sr));bottom:calc(var(--dh,64px) + 14px + var(--sb));width:210px;gap:6px;overflow:hidden}
   .notif{padding:6px 8px;gap:6px;border-radius:14px;flex:none}.notif .av{width:26px;height:26px;font-size:15px}
   .notif .nm{font-size:11.5px}.notif .nm small{display:none}.notif .tx{font-size:12px;line-height:1.25}.notif .act{font-size:12px;padding:4px 8px}
-  #view{right:auto;left:calc(8px + var(--sl));bottom:calc(6px + var(--sb));flex-direction:row;gap:5px}
   .panel{padding:16px 18px}.panel>.prow{bottom:-16px;margin:10px -18px -16px;padding:10px 18px 12px}.panel h2{font-size:26px}.panel p{font-size:15px}
   .logo{font-size:56px}.tag{font-size:17px;margin:8px 0 14px}
 }
@@ -569,9 +569,9 @@ const pt=[0,0];
 function P(x,y,z){const dx=x-GW/2,dy=y-GH/2,rx=dx*cs-dy*sn,ry=dx*sn+dy*cs;pt[0]=OX+rx*SS;pt[1]=OY+ry*SS*TILT-z*ZK*ZT*SS;return ry}
 function resize(){DPR=Math.min(2,window.devicePixelRatio||1);VW=innerWidth;VH=innerHeight;
   for(const c of [cv,fx]){c.width=VW*DPR|0;c.height=VH*DPR|0}
-  // place libre pour la vallée ; téléphone couché : objectifs à gauche, outils en colonne à droite (voir le CSS)
-  const land=VH<=500&&VW>VH,L=land?220:0,Rt=land?190:0;
-  const D=Math.hypot(GW,GH)*0.94,top=land?44:VW<640?175:64,bot=land?6:VW<640?200:120,aw=(VW-L-Rt)*0.98,ah=VH-top-bot,zmax=62*ZK*ZT;
+  // place libre pour la vallée ; téléphone couché : objectifs à gauche, outils en bas, boutons de vue à droite (voir le CSS)
+  const land=VH<=500&&VW>VH,L=land?220:0,Rt=land?48:0;
+  const D=Math.hypot(GW,GH)*0.94,top=land?44:VW<640?175:64,bot=land?74:VW<640?200:120,aw=(VW-L-Rt)*0.98,ah=VH-top-bot,zmax=62*ZK*ZT;
   cam.S=Math.min(aw/D,ah/(D*TILT+zmax));cam.cx=L+(VW-L-Rt)/2;cam.cy=top+ah/2+zmax*cam.S*0.42}
 window.addEventListener("resize",resize);
 
@@ -2371,8 +2371,13 @@ new ResizeObserver(()=>document.documentElement.style.setProperty("--dh",$("dock
   // téléphone : plein écran en paysage (Android ; iPhone ne sait pas, l'écran « Tourne ton téléphone » suffit)
   const phone=matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<600,de=document.documentElement;
   const canLand=phone&&!alone&&de.requestFullscreen&&screen.orientation&&screen.orientation.lock;
+  // une fois passé en plein écran, on y revient au toucher suivant si on l'a perdu
+  // (télécharger ou partager un badge ouvre une autre appli, et Android sort alors du plein écran ;
+  //  une page ne peut le redemander que pendant un geste de l'utilisateur)
+  let wantFull=false;
   window.goLandscape=()=>{if(!canLand||document.fullscreenElement)return;
-    de.requestFullscreen({navigationUI:"hide"}).then(()=>screen.orientation.lock("landscape")).catch(()=>{})};
+    de.requestFullscreen({navigationUI:"hide"}).then(()=>{wantFull=true;return screen.orientation.lock("landscape")}).catch(()=>{})};
+  if(canLand)addEventListener("pointerup",()=>{if(wantFull&&!document.fullscreenElement)goLandscape()},true);
   if(canLand){$("bLand").hidden=false;$("bLand").onclick=()=>{Snd.init();goLandscape()}}
   if(alone||!web)return;
   addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;b.hidden=false});
