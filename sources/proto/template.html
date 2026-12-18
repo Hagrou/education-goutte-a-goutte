@@ -241,23 +241,6 @@ button.pill.mission{cursor:pointer}
   .olist li{font-size:15px;padding:6px 10px}
   .logo{font-size:52px}.tag{font-size:18px;margin:10px 16px 18px}
 }
-/* téléphone couché : peu de hauteur, on serre tout */
-@media (max-height:500px) and (orientation:landscape){
-  #top{top:calc(6px + var(--st))}
-  .brand{font-size:15px;padding:4px 10px}.pill{padding:4px 10px;font-size:13px}.ibtn{width:34px;height:34px;font-size:16px}
-  #goals{top:calc(46px + var(--st));width:200px;padding:8px 10px 4px;max-height:calc(100dvh - 140px);overflow:auto;border-radius:16px}
-  #goals h3,.gv,#wave,.wlegend{display:none}
-  .goal{margin-bottom:5px}.gt{font-size:13px}.houses{font-size:12px}
-  #feed{top:calc(46px + var(--st));width:230px}
-  #dock{bottom:calc(6px + var(--sb));padding:6px;gap:6px;border-radius:18px}
-  #prepTools,#toolbox{gap:6px!important}
-  .tool{width:58px;padding:4px 2px;border-radius:14px}.tool .em{font-size:20px}.tool .nm{font-size:11px}.tool .pr{font-size:10px}
-  .mini{gap:4px}.mini .btn{font-size:12px;padding:5px 8px}
-  .btn.go{font-size:15px;padding:8px 12px}
-  #view{bottom:calc(8px + var(--sb));gap:5px}
-  .panel{padding:16px 18px}.panel>.prow{bottom:-16px;margin:10px -18px -16px;padding:10px 18px 12px}.panel h2{font-size:26px}.panel p{font-size:15px}
-  .logo{font-size:56px}.tag{font-size:17px;margin:8px 0 14px}
-}
 #bInstall{margin-top:12px;font-size:15px;padding:8px 16px}
 /* les boutons d'une fenêtre restent toujours visibles, même si son texte défile */
 .panel>.prow{position:sticky;bottom:-26px;margin:14px -28px -26px;padding:12px 28px 18px;background:linear-gradient(rgba(255,255,255,0),#fff 14px);z-index:1}
@@ -269,6 +252,36 @@ button.pill.mission{cursor:pointer}
   .olist{margin:8px 0;gap:5px}.olist li{font-size:14px;padding:5px 9px;gap:8px}.olist li .e{font-size:19px}.olist li small{display:none}
   .btn.big{font-size:19px;padding:11px 22px}
 }
+/* téléphone couché : la vallée au centre sur toute la hauteur, objectifs à gauche, outils en colonne à droite */
+@media (max-height:500px) and (orientation:landscape){
+  #top{top:calc(6px + var(--st))}
+  .brand{font-size:15px;padding:4px 10px}.pill{padding:4px 10px;font-size:13px}.ibtn{width:34px;height:34px;font-size:16px}
+  #goals{top:calc(46px + var(--st));width:200px;padding:8px 10px 4px;max-height:calc(100dvh - 100px - var(--st) - var(--sb));overflow:auto;border-radius:16px}
+  #goals h3,.gv,#wave,.wlegend{display:none}
+  .goal{margin-bottom:5px}.gt{font-size:13px}.houses{font-size:12px}
+  #dock{left:auto;transform:none;right:calc(6px + var(--sr));top:calc(46px + var(--st));bottom:auto;max-height:calc(100dvh - 52px - var(--st) - var(--sb));width:178px;
+    flex-direction:column;align-items:stretch;padding:6px;border-radius:18px;overflow-y:auto;overscroll-behavior:contain}
+  #prepTools{flex-direction:column;align-items:stretch!important;gap:6px!important;flex:1}
+  #toolbox{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:5px!important}
+  .sep{display:none}
+  .tool{width:auto;padding:3px 1px;border-radius:12px}.tool.on{transform:none}.tool .em{font-size:19px}.tool .nm{font-size:10.5px;text-align:center;line-height:1.05}.tool .pr{font-size:9.5px;text-align:center;line-height:1.1}
+  .tool .new{top:-6px;right:-4px;font-size:8px;padding:1px 4px}
+  .mini{flex-direction:row;gap:5px}.mini .btn{flex:1;font-size:12px;padding:6px 4px;text-align:center}
+  .btn.go{font-size:15px;padding:9px 8px}
+  #runTools{flex-direction:column;align-items:stretch!important;gap:6px!important}
+  #runTools .btn{font-size:14px;padding:8px 6px}
+  #feed{top:calc(46px + var(--st));right:calc(192px + var(--sr));width:230px}
+  #view{right:auto;left:calc(8px + var(--sl));bottom:calc(6px + var(--sb));flex-direction:row;gap:5px}
+  .panel{padding:16px 18px}.panel>.prow{bottom:-16px;margin:10px -18px -16px;padding:10px 18px 12px}.panel h2{font-size:26px}.panel p{font-size:15px}
+  .logo{font-size:56px}.tag{font-size:17px;margin:8px 0 14px}
+}
+/* téléphone tenu debout : on demande de le tourner */
+#rotate{display:none;position:fixed;inset:0;z-index:200;background:linear-gradient(180deg,#8fd6ff,#2bb0ed);color:#fff;place-items:center;text-align:center;padding:24px}
+#rotate .ph{font-size:72px;display:inline-block;animation:turn 2.2s ease-in-out infinite}
+#rotate h2{font-size:28px;margin:14px 0 6px;text-shadow:0 3px 0 #2b7fd0}
+#rotate p{font-size:17px;margin:0 0 18px;font-weight:500}
+@keyframes turn{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (orientation:portrait) and (max-width:600px) and (pointer:coarse){#rotate{display:grid}}
 </style>
 
 <canvas id="cv"></canvas>
@@ -328,6 +341,15 @@ button.pill.mission{cursor:pointer}
     <button class="btn big" id="bPlay">▶ Jouer</button>
     <div class="small">🎧 Avec le son, c'est mieux</div>
     <button class="btn" id="bInstall" hidden>📲 Installer l'appli</button>
+  </div>
+</div>
+
+<div id="rotate">
+  <div>
+    <div class="ph">📱</div>
+    <h2>Tourne ton téléphone</h2>
+    <p>La vallée se joue en paysage.</p>
+    <button class="btn big" id="bLand" hidden>↻ Passer en paysage</button>
   </div>
 </div>
 
@@ -520,8 +542,10 @@ const pt=[0,0];
 function P(x,y,z){const dx=x-GW/2,dy=y-GH/2,rx=dx*cs-dy*sn,ry=dx*sn+dy*cs;pt[0]=OX+rx*SS;pt[1]=OY+ry*SS*TILT-z*ZK*ZT*SS;return ry}
 function resize(){DPR=Math.min(2,window.devicePixelRatio||1);VW=innerWidth;VH=innerHeight;
   for(const c of [cv,fx]){c.width=VW*DPR|0;c.height=VH*DPR|0}
-  const D=Math.hypot(GW,GH)*0.94,top=VW<640?175:64,bot=VW<640?200:120,aw=VW*0.98,ah=VH-top-bot,zmax=62*ZK*ZT;
-  cam.S=Math.min(aw/D,ah/(D*TILT+zmax));cam.cx=VW/2;cam.cy=top+ah/2+zmax*cam.S*0.42}
+  // place libre pour la vallée ; téléphone couché : objectifs à gauche, outils en colonne à droite (voir le CSS)
+  const land=VH<=500&&VW>VH,L=land?220:0,Rt=land?190:0;
+  const D=Math.hypot(GW,GH)*0.94,top=land?44:VW<640?175:64,bot=land?6:VW<640?200:120,aw=(VW-L-Rt)*0.98,ah=VH-top-bot,zmax=62*ZK*ZT;
+  cam.S=Math.min(aw/D,ah/(D*TILT+zmax));cam.cx=L+(VW-L-Rt)/2;cam.cy=top+ah/2+zmax*cam.S*0.42}
 window.addEventListener("resize",resize);
 
 const CW=GW+1,CH=GH+1,NC=CW*CH;
@@ -2310,6 +2334,12 @@ new ResizeObserver(()=>document.documentElement.style.setProperty("--dh",$("dock
   const alone=matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true;
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   if(web&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+  // téléphone : plein écran en paysage (Android ; iPhone ne sait pas, l'écran « Tourne ton téléphone » suffit)
+  const phone=matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<600,de=document.documentElement;
+  const canLand=phone&&!alone&&de.requestFullscreen&&screen.orientation&&screen.orientation.lock;
+  window.goLandscape=()=>{if(!canLand||document.fullscreenElement)return;
+    de.requestFullscreen({navigationUI:"hide"}).then(()=>screen.orientation.lock("landscape")).catch(()=>{})};
+  if(canLand){$("bLand").hidden=false;$("bLand").onclick=()=>{Snd.init();goLandscape()}}
   if(alone||!web)return;
   addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;b.hidden=false});
   addEventListener("appinstalled",()=>{b.hidden=true;ev=null});
@@ -2319,7 +2349,7 @@ new ResizeObserver(()=>document.documentElement.style.setProperty("--dh",$("dock
     else $("iosHelp").hidden=false};
   $("bIosOk").onclick=()=>{Snd.click();$("iosHelp").hidden=true};
 })();
-$("bPlay").onclick=()=>{Snd.init();cam.rotT=Math.round((cam.rot-0.42)/(2*Math.PI))*2*Math.PI+0.42;
+$("bPlay").onclick=()=>{Snd.init();goLandscape();cam.rotT=Math.round((cam.rot-0.42)/(2*Math.PI))*2*Math.PI+0.42;
   if(!PROG.m1){startMission(0);return}$("title").hidden=true;openMissions()};
 window.addEventListener("keydown",e=>{if(phase!=="prep")return;const n=+e.key;if(n>=1&&n<=P_.tools.length)tool=P_.tools[n-1];else if(e.key===" "){e.preventDefault();launch()}ui()});
 $("coach").addEventListener("click",e=>{if(e.target.tagName==="BUTTON")return;const c=P_.coach[coachStep];if(c&&c.btn&&!c.target)showCoach(coachStep+1)});

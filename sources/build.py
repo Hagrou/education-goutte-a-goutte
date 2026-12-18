@@ -41,7 +41,7 @@ MANIFEST = {
     "id": "./",
     "display": "standalone",
     "display_override": ["fullscreen", "standalone"],
-    "orientation": "any",
+    "orientation": "landscape",
     "background_color": "#8fd6ff",
     "theme_color": "#8fd6ff",
     "categories": ["education", "games"],
