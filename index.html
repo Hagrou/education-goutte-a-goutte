@@ -493,7 +493,7 @@ function gAvg(){let g=0;for(let i=0;i<N;i++)if(!sea[i])g+=G[i];return g/st.nLand
 const QORI=30*600/(DX*DX/1000);   // pertuis d'un barrage écrêteur : 30 m³/s quand la retenue est pleine
 const st={t:0,rain:{left:0,int:0},etpDay:3,meteo:"temp",script:null,nLand:1,axis:[],noise:null,
   A:20,loop:false,cumSea:0,cap:0,cumP:0,cumE:0,cumQ:0,qAcc:0,qNow:0,lastPeak:0,prevPeak:0,hist:[],m:null};
-function resetMetrics(){st.m={lowW:[],fillSteps:0,fillOk:0,gEnd:0,algae:0,qWin:0,nWin:0,resIn:0,resEvap:0,resOut:0,resRain:0,resCmax:CN,rechW:0,Gfill:null,infl:0,polOut:0,cMax:0,cHours:0,cNow:0,rains:0,rain:0,peakT:0,peak:0,minQ:1e9,floodMax:0,floodH:0,stress:0,evapOpen:0,pumpG:0,pumpW:0,floodNow:0,dryNow:0}}
+function resetMetrics(){st.m={lowW:[],fillSteps:0,fillOk:0,gEnd:0,algae:0,qWin:0,nWin:0,resIn:0,resEvap:0,resOut:0,resRain:0,resCmax:CN,rechW:0,Gfill:null,infl:0,relOut:0,polOut:0,cMax:0,cHours:0,cNow:0,rains:0,rain:0,peakT:0,peak:0,minQ:1e9,floodMax:0,floodH:0,stress:0,evapOpen:0,pumpG:0,pumpW:0,floodNow:0,dryNow:0}}
 resetMetrics();
 function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let r=Math.imul(s^s>>>15,1|s);r=(r+Math.imul(r^r>>>7,61|r))^r;return((r^r>>>14)>>>0)/4294967296}}
 function each(fn){for(let y=0;y<GH-2;y++)for(let x=0;x<GW;x++)fn(y*GW+x,x,y,dist[y*GW+x])}
@@ -629,8 +629,12 @@ function step(){
   }
   for(let i=0;i<N;i++)if(!sea[i]){const w=W[i]+dW[i];W[i]=w<0?0:w;const l=L[i]+dL[i];L[i]=l<0?0:l} }
   // pertuis : l'eau passe sous le barrage écrêteur, d'autant plus vite que la retenue est haute
-  for(const o of oris){const u=o.u,d=o.d,w=W[u];if(w<=0)continue;const head=h[u]+w/1000-o.bed;if(head<=0)continue;
-    const q=Math.min(w*0.8,QORI*Math.sqrt(Math.min(1,head/o.H))),lr=L[u]/w;W[u]-=q;L[u]-=q*lr;
+  // vanne d'été (o.rel) : fermée jusqu'au jour rel.from, puis elle partage le stock de la retenue sur les jours qui restent jusqu'à rel.until
+  for(const o of oris){const u=o.u,d=o.d,w=W[u];if(w<=0)continue;let q;
+    if(o.rel){let end=-1;if(o.rel.wins){for(const x of o.rel.wins)if(st.t>=x[0]*144&&st.t<x[1]*144)end=x[1]}else if(st.t>=o.rel.from*144)end=o.rel.until;
+      if(end<0)continue;let v=0;for(const k of o.rel.up)v+=W[k];q=Math.min(w*0.8,v/Math.max(6,end*144-st.t));m.relOut+=q}
+    else{const head=h[u]+w/1000-o.bed;if(head<=0)continue;q=Math.min(w*0.8,QORI*Math.sqrt(Math.min(1,head/o.H)))}
+    const lr=L[u]/w;W[u]-=q;L[u]-=q*lr;
     if(sea[d]){qs+=q;po+=q*lr}else{W[d]+=q;L[d]+=q*lr}}
   m.polOut+=po;
   let fl=0,dr=0; const dryT=C[2].cap*0.25;
@@ -673,14 +677,16 @@ function damPlan(i,H){ if(i<0||sea[i]||cov[i]===4)return null; const x=i%GW,y=i/
   const ok=ends===2&&up.length<700; if(!ok&&!why)why="bord";
   return{line,crest,up,along,ok,why,dn:[-ux,-uy]}}
 function orificeFor(p,i){return{u:i-p.dn[0]-p.dn[1]*GW,d:i+p.dn[0]+p.dn[1]*GW,bed:h[i],H:p.crest-h[i]}}
+// from : jour d'ouverture (et until : jour de fin), ou bien from = liste de fenêtres [[début, fin], …] en jours
+function releaseFor(p,i,from,until){const o=orificeFor(p,i);o.rel=Array.isArray(from)?{wins:from,up:p.up.concat([o.u])}:{from,until,up:p.up.concat([o.u])};return o}
 function setOrifices(l){oris=l}
 // construit un barrage sur le seul moteur (banc de test, solutions) ; l'interface a sa propre version qui garde la trace des barrages
-function buildDam(i,H,ecr){const p=damPlan(i,H);if(!p||!p.ok)return null;const o=ecr?orificeFor(p,i):null;
+function buildDam(i,H,ecr,rel){const p=damPlan(i,H);if(!p||!p.ok)return null;const o=rel?releaseFor(p,i,rel.from,rel.until):ecr?orificeFor(p,i):null;
   for(const j of p.line)h[j]=Math.max(h[j],p.crest);if(o)oris.push(o);return p}
 // rabattement de la nappe (en m) entre une référence et un essai, hors réserves : moyenne sur le territoire et maximum local
 function cone(gb,ga){if(!gb||!ga)return null;let s=0,n=0,mx=0;for(let i=0;i<N;i++){if(sea[i]||res[i])continue;const d=(gb[i]-ga[i])/GMAX*DAQ;s+=d;n++;if(d>mx)mx=d}return{avg:s/n,max:mx}}
 function runAll(){while(st.t<st.script.days*144)step();st.m.gEnd=gAvg();st.m.t50=half();st.m.harvest=harvest()}
-const api={cone,soilv,setSoil,capOf,gAvg,inWin,fillWins,COST_RES,res,setRes,RES_D,RES_R,RES_SEUIL,CN,QORI,orificeFor,setOrifices,buildDam,damPlan,hedgeNb,harvest,cropFl,cropDry,L,SRC,TRAP,SEUIL,ATH,SEAK,REC,half,fr,nOf,COST_SLOW,COST_UNFAST,NRIV,dist,side,GW,GH,N,DT,GMAX,DAQ,DX,FLOOD,C,COST_UP,COST_DOWN,COST_PUMP,h,W,S,G,V,cov,sea,pump,st,each,inTown,generate,resetRun,startRain,setPump,snapshot,restore,step,runAll};
+const api={cone,soilv,setSoil,capOf,gAvg,inWin,fillWins,COST_RES,res,setRes,RES_D,RES_R,RES_SEUIL,CN,QORI,orificeFor,releaseFor,setOrifices,buildDam,damPlan,hedgeNb,harvest,cropFl,cropDry,L,SRC,TRAP,SEUIL,ATH,SEAK,REC,half,fr,nOf,COST_SLOW,COST_UNFAST,NRIV,dist,side,GW,GH,N,DT,GMAX,DAQ,DX,FLOOD,C,COST_UP,COST_DOWN,COST_PUMP,h,W,S,G,V,cov,sea,pump,st,each,inTown,generate,resetRun,startRain,setPump,snapshot,restore,step,runAll};
 return api;
 })();
 
