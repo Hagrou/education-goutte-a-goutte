@@ -656,9 +656,10 @@ function resTile(i,x,y,a,b,c,d){   // bassin bâché : liner sombre, eau qui mon
 let resN=0,resFirst=-1;function resStats(){resN=0;resFirst=-1;let best=-1;for(let i=0;i<N;i++)if(s.res[i]){resN++;const k=(i%GW)*0+(i/GW|0);if(resFirst<0||k<best){best=k;resFirst=i}}}
 function details(i,x,y){
   const cv_=cov[i];if(SS<7)return;
-  if(s.fr[i]===2&&dist[i]!==0){   // fossé de drainage, dans le sens de la pente
-    const wet=Wd[i]>3;g.lineCap="round";
-    g.strokeStyle=rgb([92,84,96],LK);g.lineWidth=Math.max(2,SS*0.13);g.beginPath();P(x+0.5,y+0.04,zAt(x+0.5,y+0.04));g.moveTo(pt[0],pt[1]);P(x+0.5,y+0.96,zAt(x+0.5,y+0.96));g.lineTo(pt[0],pt[1]);g.stroke();
+  if(s.fr[i]===2&&dist[i]!==0&&(y%3===0||s.fr[Math.min(GH-3,Math.round(y/3)*3)*GW+x]!==2)){   // fossé de drainage : une ligne sur trois, droit vers la rivière
+    const wet=Wd[i]>3,yy=y+0.5;g.lineCap="round";g.beginPath();
+    for(let k=0;k<=2;k++){const xx=x+k*0.5;P(xx,yy,zAt(xx,yy));k?g.lineTo(pt[0],pt[1]):g.moveTo(pt[0],pt[1])}
+    g.strokeStyle=rgb([92,84,96],LK);g.lineWidth=Math.max(2,SS*0.13);g.stroke();
     g.strokeStyle=rgb(wet?[150,225,250]:[80,150,200],LK);g.lineWidth=Math.max(1,SS*0.06);g.stroke();g.lineCap="butt"}
   if(cv_===2&&s.soilv[i]){g.strokeStyle=rgb([92,140,58],LK);g.lineWidth=Math.max(1.5,SS*0.09);g.beginPath();   // sol vivant : couvert vert entre les rangs
     for(const f of [0.32,0.57,0.82]){P(x+0.1,y+f,zAt(x+0.1,y+f));g.moveTo(pt[0],pt[1]);P(x+0.9,y+f,zAt(x+0.9,y+f));g.lineTo(pt[0],pt[1])}g.stroke()}
