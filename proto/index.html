@@ -27,6 +27,7 @@
 html,body{height:100%;overflow:hidden;margin:0}
 body{font-family:Fredoka,"Baloo 2",system-ui,sans-serif;color:var(--ink);background:#8fd6ff;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 canvas{display:block}
+#gl{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
@@ -331,6 +332,7 @@ button.pill.mission{cursor:pointer}
 @media (orientation:portrait) and (max-width:600px) and (pointer:coarse){#rotate{display:grid}}
 </style>
 
+<canvas id="gl"></canvas>
 <canvas id="cv"></canvas>
 <canvas id="fx"></canvas>
 
@@ -851,7 +853,7 @@ const $=id=>document.getElementById(id);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 function hsh(i,k){let x=(Math.imul(i+1,374761393)+Math.imul(k+7,668265263))|0;x=Math.imul(x^(x>>>13),1274126177);return((x^(x>>>16))>>>0)/4294967296}
-const HASH=location.hash.slice(1);
+const HASH=location.hash.slice(1), QS=location.search;   // QS : lu avant que l'adresse ne soit nettoyée plus bas
 /* ----- langue : build.py fait de ce fichier une version anglaise (en/index.html) en remplaçant LANG
    et les textes (sources/proto/en.json). La langue choisie est retenue ; sans choix, celle du navigateur. ----- */
 const LANG="fr", DEC=LANG==="fr"?",":".", ROOT=LANG==="fr"?"":"../";
@@ -953,6 +955,111 @@ const Snd=(()=>{
    ===================================================================== */
 const cv=$("cv"),fx=$("fx"),gf=fx.getContext("2d");
 let g=cv.getContext("2d");   // let : la carte-badge redessine la vallée dans un autre canvas
+/* ----- rendu WebGL -----
+   Les fonctions de dessin de la vallée ne changent pas : REC imite la partie du canvas 2D qu'elles utilisent
+   (chemins, rectangles, ellipses, dégradé du ciel, transformations) et range chaque forme en triangles colorés
+   dans un seul tampon, que la carte graphique dessine d'un coup, dans l'ordre du peintre.
+   Les textes et les étiquettes arrondies vont sur le canvas 2D #cv, posé par-dessus.
+   Le contour de même couleur qui suit un remplissage (il bouche les fentes en 2D) est sauté : l'anticrénelage
+   de la carte graphique n'en laisse pas. Adresse en ?gl=0 : ancien rendu 2D ; ?fps : compteur d'images. */
+const glc=$("gl"),ov=g;
+const pk=(r,g_,b,a)=>((a>255?255:a<0?0:a|0)<<24|(b>255?255:b<0?0:b|0)<<16|(g_>255?255:g_<0?0:g_|0)<<8|(r>255?255:r<0?0:r|0));
+const REC=(()=>{
+  let gl=null;
+  try{if(!/[?&]gl=0/.test(QS))gl=glc.getContext("webgl",{antialias:true,alpha:false,depth:false,stencil:false,premultipliedAlpha:false})}catch(e){}
+  if(!gl){glc.style.display="none";return null}
+  let uR=null,buf=null,lost=false;
+  function setup(){
+    const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o},pr=gl.createProgram();
+    gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;attribute vec4 c;uniform vec2 R;varying vec4 v;void main(){gl_Position=vec4(p.x*R.x-1.,1.-p.y*R.y,0.,1.);v=c;}"));
+    gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,"precision mediump float;varying vec4 v;void main(){gl_FragColor=v;}"));
+    gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;
+    gl.useProgram(pr);buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    const aP=gl.getAttribLocation(pr,"p"),aC=gl.getAttribLocation(pr,"c");uR=gl.getUniformLocation(pr,"R");
+    gl.enableVertexAttribArray(aP);gl.enableVertexAttribArray(aC);
+    gl.vertexAttribPointer(aP,2,gl.FLOAT,false,12,0);gl.vertexAttribPointer(aC,4,gl.UNSIGNED_BYTE,true,12,8);
+    gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+    return true}
+  if(!setup()){glc.style.display="none";return null}
+  // sommets : x, y (pixels de l'écran) et couleur RGBA sur 4 octets
+  let cap=1<<16,F=new Float32Array(cap*3),U=new Uint32Array(F.buffer),n=0;
+  function more(){cap*=2;const f=new Float32Array(cap*3);f.set(F);F=f;U=new Uint32Array(F.buffer)}
+  function V(x,y,c){if(n>=cap)more();const o=n*3;F[o]=x;F[o+1]=y;U[o+2]=c;n++}
+  function T(x0,y0,x1,y1,x2,y2,c){V(x0,y0,c);V(x1,y1,c);V(x2,y2,c)}
+  // couleurs CSS → entier, gardées en mémoire (les textes « rgba(…) » reviennent souvent)
+  const CC=new Map();
+  function parse(s){let c=CC.get(s);if(c!==undefined)return c;let r=0,g_=0,b=0,a=1;
+    if(s[0]==="#"){const h=s.length<6?s.slice(1).replace(/./g,"$&$&"):s.slice(1);r=parseInt(h.slice(0,2),16);g_=parseInt(h.slice(2,4),16);b=parseInt(h.slice(4,6),16)}
+    else{const m=s.match(/[\d.]+/g);if(m){r=+m[0];g_=+m[1];b=+m[2];if(m.length>3)a=+m[3]}}
+    c=pk(r,g_,b,a*255+0.5);if(CC.size>4000)CC.clear();CC.set(s,c);return c}
+  const colOf=s=>typeof s==="number"?s:typeof s==="string"?parse(s):0;
+  const mulA=(c,k)=>k>=1?c:((c&0xffffff)|((((c>>>24)*k)|0)<<24));
+  const css=s=>typeof s==="number"?"rgba("+(s&255)+","+(s>>8&255)+","+(s>>16&255)+","+((s>>>24)/255).toFixed(3)+")":s;
+  // transformation courante (comme le canvas : appliquée aux points au moment où on les ajoute)
+  let M=[1,0,0,1,0,0];const ST=[];
+  const sc=()=>Math.sqrt(Math.abs(M[0]*M[3]-M[1]*M[2]));
+  // chemin : points déjà transformés, découpés en sous-chemins
+  let PX=new Float32Array(4096),np=0,ns=0,seq=0,lastF=-1,lastC=0,ovr=null;const SB=[],CL=[];
+  function add(x,y){if(np*2+2>PX.length){const p=new Float32Array(PX.length*2);p.set(PX);PX=p}PX[np*2]=M[0]*x+M[2]*y+M[4];PX[np*2+1]=M[1]*x+M[3]*y+M[5];np++}
+  function sub(){SB[ns]=np;CL[ns]=0;ns++}
+  let ovDirty=false,ovFont="";
+  function ovSet(R){ov.setTransform(M[0],M[1],M[2],M[3],M[4],M[5]);if(R.font!==ovFont){ov.font=R.font;ovFont=R.font}
+    ov.textAlign=R.textAlign;ov.textBaseline=R.textBaseline;ov.fillStyle=css(R.fillStyle);ov.globalAlpha=R.globalAlpha;ovDirty=true}
+  function seg(x0,y0,x1,y1,hw,ext,c){const dx=x1-x0,dy=y1-y0,l=Math.hypot(dx,dy)||1e-6,ux=dx/l,uy=dy/l,nx=-uy*hw,ny=ux*hw;
+    x0-=ux*ext;y0-=uy*ext;x1+=ux*ext;y1+=uy*ext;T(x0+nx,y0+ny,x1+nx,y1+ny,x1-nx,y1-ny,c);T(x0+nx,y0+ny,x1-nx,y1-ny,x0-nx,y0-ny,c)}
+  function lines(w,c,cap){const hw=w/2,ext=cap?hw:0;
+    for(let k=0;k<ns;k++){const s=SB[k],e=k+1<ns?SB[k+1]:np,m=e-s;if(m<2)continue;
+      for(let i=s;i<e-1;i++){seg(PX[i*2],PX[i*2+1],PX[i*2+2],PX[i*2+3],hw,ext,c);
+        if(hw>1.2&&i>s){const x=PX[i*2],y=PX[i*2+1];T(x-hw,y,x,y-hw,x+hw,y,c);T(x-hw,y,x+hw,y,x,y+hw,c)}}   // jointure
+      if(CL[k]&&m>2)seg(PX[(e-1)*2],PX[(e-1)*2+1],PX[s*2],PX[s*2+1],hw,ext,c)}}
+  const R={fillStyle:"#000",strokeStyle:"#000",lineWidth:1,lineCap:"butt",globalAlpha:1,shadowBlur:0,shadowColor:"#fff",font:"10px sans-serif",textAlign:"start",textBaseline:"alphabetic",canvas:glc,
+    get lost(){return lost},
+    begin(){n=0;M=[1,0,0,1,0,0];ST.length=0;this.globalAlpha=1;this.shadowBlur=0;
+      if(ovDirty){ov.setTransform(1,0,0,1,0,0);ov.globalAlpha=1;ov.clearRect(0,0,cv.width,cv.height);ovDirty=false}},
+    flush(){if(lost)return;gl.viewport(0,0,glc.width,glc.height);gl.uniform2f(uR,2/glc.width,2/glc.height);
+      gl.bufferData(gl.ARRAY_BUFFER,F.subarray(0,n*3),gl.STREAM_DRAW);gl.drawArrays(gl.TRIANGLES,0,n);return n},
+    setTransform(a,b,c,d,e,f){M=[a,b,c,d,e,f]},
+    save(){ST.push([M.slice(),this.fillStyle,this.strokeStyle,this.lineWidth,this.lineCap,this.globalAlpha,this.font,this.textAlign,this.textBaseline,this.shadowBlur])},
+    restore(){const s=ST.pop();if(s)[M,this.fillStyle,this.strokeStyle,this.lineWidth,this.lineCap,this.globalAlpha,this.font,this.textAlign,this.textBaseline,this.shadowBlur]=s},
+    translate(x,y){M[4]+=M[0]*x+M[2]*y;M[5]+=M[1]*x+M[3]*y},
+    rotate(t){const c=Math.cos(t),s=Math.sin(t),a=M[0],b=M[1],c_=M[2],d=M[3];M[0]=a*c+c_*s;M[1]=b*c+d*s;M[2]=c_*c-a*s;M[3]=d*c-b*s},
+    beginPath(){np=0;ns=0;seq++;ovr=null},
+    moveTo(x,y){sub();add(x,y);seq++},
+    lineTo(x,y){if(!ns)sub();add(x,y);seq++},
+    closePath(){if(ns)CL[ns-1]=1;seq++},
+    rect(x,y,w,h){this.moveTo(x,y);this.lineTo(x+w,y);this.lineTo(x+w,y+h);this.lineTo(x,y+h);this.closePath()},
+    roundRect(x,y,w,h,r){this.rect(x,y,w,h);ovr=[x,y,w,h,r]},
+    ellipse(x,y,rx,ry,rot,a0,a1){if(!ns)sub();const span=a1-a0,m=Math.max(3,Math.ceil(Math.min(40,Math.max(8,Math.max(rx,ry)*sc()*0.8))*Math.abs(span)/6.283)),
+      cr=Math.cos(rot),sr=Math.sin(rot);
+      for(let i=0;i<=m;i++){const t=a0+span*i/m,ex=Math.cos(t)*rx,ey=Math.sin(t)*ry;add(x+ex*cr-ey*sr,y+ex*sr+ey*cr)}seq++},
+    arc(x,y,r,a0,a1){this.ellipse(x,y,r,r,0,a0,a1)},
+    fill(){const fs=this.fillStyle;
+      if(ovr){ovSet(this);ov.beginPath();ov.roundRect?ov.roundRect(...ovr):ov.rect(ovr[0],ovr[1],ovr[2],ovr[3]);ov.fill();return}
+      const c0=colOf(fs),c=mulA(c0,this.globalAlpha);lastF=seq;lastC=c0;if(!(c>>>24))return;
+      for(let k=0;k<ns;k++){const s=SB[k],e=k+1<ns?SB[k+1]:np,m=e-s;if(m<3)continue;
+        if(m<=4){for(let i=s+1;i<e-1;i++)T(PX[s*2],PX[s*2+1],PX[i*2],PX[i*2+1],PX[i*2+2],PX[i*2+3],c)}
+        else{let cx=0,cy=0;for(let i=s;i<e;i++){cx+=PX[i*2];cy+=PX[i*2+1]}cx/=m;cy/=m;   // éventail depuis le centre (nuages, ellipses)
+          for(let i=s;i<e;i++){const j=i+1<e?i+1:s;T(cx,cy,PX[i*2],PX[i*2+1],PX[j*2],PX[j*2+1],c)}}}},
+    stroke(){const c0=colOf(this.strokeStyle);if(lastF===seq&&c0===lastC)return;
+      let w=this.lineWidth*sc(),c=mulA(c0,this.globalAlpha);if(w<1){c=mulA(c,w);w=1}if(!(c>>>24))return;
+      if(this.shadowBlur>0)lines(w+this.shadowBlur*sc()*0.7,mulA(colOf(this.shadowColor),0.3*(c>>>24)/255),true);   // halo des éclairs
+      lines(w,c,this.lineCap!=="butt")},
+    fillRect(x,y,w,h){const fs=this.fillStyle;
+      const q=(ya,yb,ca,cb)=>{const a0=M[0]*x+M[2]*ya+M[4],a1=M[1]*x+M[3]*ya+M[5],b0=M[0]*(x+w)+M[2]*ya+M[4],b1=M[1]*(x+w)+M[3]*ya+M[5],
+        c0=M[0]*(x+w)+M[2]*yb+M[4],c1=M[1]*(x+w)+M[3]*yb+M[5],d0=M[0]*x+M[2]*yb+M[4],d1=M[1]*x+M[3]*yb+M[5];
+        V(a0,a1,ca);V(b0,b1,ca);V(c0,c1,cb);V(a0,a1,ca);V(c0,c1,cb);V(d0,d1,cb)};
+      if(fs&&fs.st){const S=fs.st.slice().sort((a,b)=>a[0]-b[0]),ga=this.globalAlpha;   // dégradé vertical (le ciel)
+        const Y=t=>fs.y0+(fs.y1-fs.y0)*t;let py=y,pc=mulA(parse(S[0][1]),ga);if(Y(S[0][0])>y){q(y,Y(S[0][0]),pc,pc);py=Y(S[0][0])}
+        for(let i=1;i<S.length;i++){const c=mulA(parse(S[i][1]),ga),yy=Y(S[i][0]);q(py,yy,pc,c);py=yy;pc=c}if(py<y+h)q(py,y+h,pc,pc);return}
+      const c=mulA(colOf(fs),this.globalAlpha);if(c>>>24)q(y,y+h,c,c)},
+    createLinearGradient(x0,y0,x1,y1){return{y0,y1,st:[],addColorStop(t,c){this.st.push([t,c])}}},
+    fillText(t,x,y){ovSet(this);ov.fillText(t,x,y)},
+    measureText(t){if(this.font!==ovFont){ov.font=this.font;ovFont=this.font}return ov.measureText(t)},
+    setLineDash(){}};
+  glc.addEventListener("webglcontextlost",e=>{e.preventDefault();lost=true;if(g===R)g=ov});
+  glc.addEventListener("webglcontextrestored",()=>{if(setup()){lost=false;ovDirty=true;g=R}});
+  return R})();
+if(REC)g=REC;
 let VW=0,VH=0,DPR=1;
 const ZK=1/9, ZT=0.95, TILT=0.56;               // ZK : cases par mètre (relief exagéré)
 const cam={rot:0.42,rotT:0.42,zoom:1,zoomT:1,S:20,cx:0,cy:0,px:0,py:0,pxT:0,pyT:0};
@@ -961,7 +1068,7 @@ let cs=1,sn=0,SS=20,OX=0,OY=0;
 const pt=[0,0];
 function P(x,y,z){const dx=x-GW/2,dy=y-GH/2,rx=dx*cs-dy*sn,ry=dx*sn+dy*cs;pt[0]=OX+rx*SS;pt[1]=OY+ry*SS*TILT-z*ZK*ZT*SS;return ry}
 function resize(){DPR=Math.min(2,window.devicePixelRatio||1);VW=innerWidth;VH=innerHeight;
-  for(const c of [cv,fx]){c.width=VW*DPR|0;c.height=VH*DPR|0}
+  for(const c of [glc,cv,fx]){c.width=VW*DPR|0;c.height=VH*DPR|0}
   // place libre pour la vallée ; téléphone couché : objectifs à gauche, outils en bas, boutons de vue à droite (voir le CSS)
   const land=VH<=500&&VW>VH,L=land?172:0,Rt=land?48:0;
   const D=Math.hypot(GW,GH)*0.94,top=land?44:VW<640?175:64,bot=land?74:VW<640?200:120,aw=(VW-L-Rt)*0.98,ah=VH-top-bot,zmax=62*ZK*ZT;
@@ -995,8 +1102,8 @@ const MUD=[156,104,46],DRY=[226,190,112],CORN=[128,196,78],CORND=[204,150,90];
 const SEA=[46,168,222],SHAL=[125,226,240],DEEP=[28,138,212],TRUNK=[112,78,52];
 const PINE=[[104,206,110],[52,150,84]],OAK=[[168,224,102],[92,178,82]],ROOFS=[[255,107,107],[255,159,67],[77,171,247],[240,101,149],[32,201,151],[255,212,59]];
 let TR=1,TG=1,TB=1,LK=1,NIGHT=0,STORM=0,RAINK=0,WIND=0;
-const rgb=(c,k)=>"rgb("+(c[0]*k*TR|0)+","+(c[1]*k*TG|0)+","+(c[2]*k*TB|0)+")";
-const rgba=(c,k,a)=>"rgba("+(c[0]*k*TR|0)+","+(c[1]*k*TG|0)+","+(c[2]*k*TB|0)+","+a.toFixed(3)+")";
+const rgb=(c,k)=>g===REC?pk(c[0]*k*TR,c[1]*k*TG,c[2]*k*TB,255):"rgb("+(c[0]*k*TR|0)+","+(c[1]*k*TG|0)+","+(c[2]*k*TB|0)+")";
+const rgba=(c,k,a)=>g===REC?pk(c[0]*k*TR,c[1]*k*TG,c[2]*k*TB,a*255):"rgba("+(c[0]*k*TR|0)+","+(c[1]*k*TG|0)+","+(c[2]*k*TB|0)+","+a.toFixed(3)+")";
 const easeBack=t=>{if(t>=1)return 1;if(t<=0)return 0;const c=1.9;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
 
 function tri(a,b,c,col){g.fillStyle=col;g.strokeStyle=col;g.beginPath();g.moveTo(CX[a],CY[a]);g.lineTo(CX[b],CY[b]);g.lineTo(CX[c],CY[c]);g.closePath();g.fill();g.stroke()}
@@ -2676,6 +2783,7 @@ function update(dt){
 let gcount=0,gcountAt=-1;
 function countGreen(){if(gcountAt<now-0.5){gcount=0;for(let i=0;i<N;i++)if(cov[i]===0||fr[i]===1)gcount++;gcountAt=now}return gcount}
 function draw(dt){
+  if(g===REC)REC.begin();
   g.setTransform(DPR,0,0,DPR,0,0);sky();clouds();
   g.save();if(shake>0.2)g.translate((Math.random()-0.5)*shake,(Math.random()-0.5)*shake);
   for(let c=0;c<NC;c++){P(c%CW,c/CW|0,HC[c]);CX[c]=pt[0];CY[c]=pt[1]}
@@ -2707,9 +2815,13 @@ function draw(dt){
       g.strokeStyle=afford?"rgba(255,255,255,.95)":"rgba(255,80,80,.95)";g.fillStyle=afford?"rgba(255,255,255,.22)":"rgba(255,80,80,.25)";
       g.beginPath();g.moveTo(CX[a],CY[a]);g.lineTo(CX[b],CY[b]);g.lineTo(CX[c],CY[c]);g.lineTo(CX[d],CY[d]);g.closePath();g.fill();g.stroke()}}
   g.restore();
-  rain(dt);boltsLayer(dt);fxCanvas(dt);
+  rain(dt);boltsLayer(dt);if(g===REC)NV=REC.flush();fxCanvas(dt);
 }
-function frame(t){const dt=Math.min(0.05,(t-last)/1000);last=t;update(dt);draw(dt);requestAnimationFrame(frame)}
+// ?fps dans l'adresse : images par seconde, temps de calcul d'une image (ms) et nombre de sommets envoyés à la carte graphique
+let NV=0;const FPS=/[?&]fps/.test(QS)?document.body.appendChild(Object.assign(document.createElement("div"),{style:"position:fixed;left:4px;top:4px;z-index:99;font:12px monospace;background:#000a;color:#fff;padding:2px 6px;border-radius:4px;pointer-events:none"})):null,fpsS={n:0,t:0,w:0};
+function frame(t){const dt=Math.min(0.05,(t-last)/1000);last=t;const t0=performance.now();update(dt);draw(dt);
+  if(FPS){fpsS.n++;fpsS.w+=performance.now()-t0;if(t-fpsS.t>500){FPS.textContent=(g===REC?"GL ":"2D ")+Math.round(fpsS.n*1000/(t-fpsS.t))+" i/s · "+(fpsS.w/fpsS.n).toFixed(1)+" ms"+(g===REC?" · "+NV+" sommets":"");fpsS.n=fpsS.w=0;fpsS.t=t}}
+  requestAnimationFrame(frame)}
 
 /* ----- entrées ----- */
 /* souris : clic gauche peint, clic droit ou Maj+clic tourne, clic molette déplace, molette zoome.
