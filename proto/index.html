@@ -116,6 +116,8 @@ button.pill.mission{cursor:pointer}
 .mini{display:flex;flex-direction:column;gap:6px}
 .mini .btn{font-size:14px;padding:7px 12px;border-radius:12px;white-space:nowrap}
 .hide{display:none!important}
+.pill.alarm{background:#ff5d5d;color:#fff;animation:alarm .45s ease-in-out infinite alternate}
+@keyframes alarm{to{transform:scale(1.08)}}
 
 /* vue */
 #view{position:fixed;right:calc(12px + var(--sr));bottom:calc(14px + var(--sb));display:flex;flex-direction:column;gap:8px;z-index:9}
@@ -1229,9 +1231,10 @@ function objects(i,x,y){
     for(let k=0;k<trees.length;k++){const tx=x+trees[k][0],ty=y+trees[k][1];tree(tx,ty,zAt(tx,ty),sc*(0.8+0.35*hsh(i,30+k)),hsh(i,40+k)<0.55?0:1)}
   } else if(c===1&&hsh(i,5)<0.045){const tx=x+0.5,ty=y+0.5;cow(tx,ty,zAt(tx,ty),sc,i)}
   else if(c===4){
-    const tx=x+0.5+(hsh(i,12)-0.5)*0.15,ty=y+0.5+(hsh(i,13)-0.5)*0.15,z=zAt(tx,ty),flood=Wd[i]>s.FLOOD;
+    const tx=x+0.5+(hsh(i,12)-0.5)*0.15,ty=y+0.5+(hsh(i,13)-0.5)*0.15,z=zAt(tx,ty),flood=Wd[i]>s.FLOOD&&!(BAGS[i]&&Wd[i]<s.FLOOD+BAGH);
     if(hsh(i,6)<0.22)box(tx,ty,z,0.23,0.23,SS*0.8*sc,[236,232,245],[170,166,190],0);
     else box(tx,ty,z,0.24,0.18,SS*0.3*sc,[252,242,226],ROOFS[(hsh(i,14)*ROOFS.length)|0],SS*0.24*sc);
+    if(BAGS[i])for(const [ox,oy] of [[-0.34,0],[0.34,0],[0,-0.34],[0,0.34]])box(tx+ox,ty+oy,z,ox?0.05:0.3,oy?0.05:0.3,SS*0.13*sc,[222,198,146],[196,170,116],0);
     if(flood){P(tx,ty,z);const bx=pt[0],by=pt[1]-SS*(1.25+0.12*Math.sin(now*6+i)),r=Math.max(7,SS*0.28);
       g.fillStyle="#ff4d4d";g.beginPath();g.arc(bx,by,r,0,6.3);g.fill();g.fillStyle="#fff";g.font="700 "+(r*1.4|0)+"px Fredoka,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText("!",bx,by+1)}
   }
@@ -1385,6 +1388,15 @@ const TOOLS={
   ditch:{em:"⛏️",nm:"Pelleteuse",pr:"gratuit",kind:"fr",v:2,col:"#6b8fb3",tag:"Autoroute à eau",
     txt:"Creuse des fossés dans les champs. Sur la rivière, elle la redresse en ligne droite.",
     plus:"L'eau file, file, file 🏎️",minus:"Toute l'eau de la vallée arrive en bas EN MÊME TEMPS."},
+  floodfield:{em:"🌾",nm:"Champ inondable",pr:"3 🪙",kind:"cov",v:5,col:"#5cc0a0",onlyCov:2,maxDist:4,tag:"Le sacrifice",
+    txt:"On ouvre la berge d'un champ au bord de la rivière : la crue s'y étale au lieu de foncer vers la ville. Jeannot est d'accord, contre un dédommagement.",
+    plus:"Un champ noyé, c'est beaucoup d'eau en moins chez les gens 🏠",minus:"Adieu la récolte de ce champ. Et loin de la rivière, l'eau n'y arrive pas."},
+  sandbag:{em:"🛡️",nm:"Sacs de sable",pr:"4 🪙",kind:"bag",col:"#d9c08a",tag:"Le bouclier de porte",
+    txt:"Clique sur une maison : on empile des sacs de sable devant les portes. Ils arrêtent l'eau tant qu'elle ne dépasse pas 20 cm.",
+    plus:"Ça protège tout de suite, même en pleine crue ⚡",minus:"Au-delà de 20 cm, l'eau passe par-dessus. Et ça ne baisse pas la crue d'un millimètre."},
+  fascine:{em:"🪵",nm:"Fascines",pr:"2 🪙",kind:"fr",v:1,col:"#b08850",noRiver:true,tag:"Le frein express",
+    txt:"Des fagots de branches plantés en travers de la pente, posés en une heure. Ils freinent l'eau qui dévale et retiennent la boue.",
+    plus:"Rapide à poser, partout sur les pentes 💪",minus:"Ça freine l'eau, ça ne la boit pas. Face à un gros orage, c'est un petit coup de pouce."},
   erase:{em:"🧽",nm:"Gomme",pr:"rembourse",kind:"erase",col:"#c99b6b",tag:"Le droit à l'erreur",
     txt:"Remet les cases comme au départ et te rend tes pièces.",
     plus:"Zéro risque : teste tout ce que tu veux !",minus:""}};
@@ -1929,6 +1941,55 @@ PM.push({key:"chaos",mi:1,num:"😈",bonus:true,free:true,title:"Le grand saccag
                     ["kayak","Grosse vague ! Mais pas encore LA vague du siècle 🏄 Un petit effort de destruction ?"]],
          chaosMeh:[["prof","C'est tout ? La vallée résiste encore 😏 Les forêts et les zones humides font bien leur travail…"],
                    ["fish","On a à peine senti la vague. Tu es sûr·e d'être méchant·e ? 🐟😇"]]}});
+// « Alerte orage » : pas de préparation, on agit pendant que l'eau coule (vallée rasée de la mission 1, deux orages)
+MISSIONS.push(Object.assign({},MISSIONS[0],{budget:140,meteo:"2 jours · un orage de 60 mm, puis un orage de 90 mm",
+  script:{days:2,rain:[[8,30,2],[22,45,2]],etp:[[0,3]],lowFrom:0}}));
+function rushStats(){let ff=0,fa=0,bg=0;for(let i=0;i<N;i++){if(sea[i])continue;if(cov0[i]===2&&cov[i]===5)ff++;if(fr[i]===1&&fr0[i]!==1)fa++;if(BAGS[i])bg++}return{ff,fa,bg}}
+PM.push({key:"rush",mi:MISSIONS.length-1,num:"🚨",bonus:true,live:true,after:"m1",title:"Alerte orage",emoji:"⏱️",only:["meteo","retry"],
+  alert:"Deux orages arrivent : 60 mm dans 15 secondes, puis 90 mm juste derrière. Pas le temps de planter une forêt !",
+  story:["Pas de préparation cette fois : la météo vient de lancer l'alerte. Premier orage dans <b>15 secondes</b>, et un deuxième, plus gros, juste derrière ⛈️⛈️",
+         "Une forêt met 30 ans à pousser : trop tard. Il te reste les gestes d'urgence : <b>ouvrir des champs à la crue</b> 🌾, <b>empiler des sacs de sable</b> 🛡️ devant les maisons, <b>poser des fascines</b> 🪵 sur les pentes.",
+         "Tu peux agir pendant toute la partie, mais chaque minute où une maison a les pieds dans l'eau compte. Plus tu es rapide, moins il y a de dégâts ⏱️"],
+  tools:["floodfield","sandbag","fascine","erase"],newTools:["floodfield","sandbag","fascine"],
+  goals:[{g:"dmg",k:0.5}],
+  win:r=>r.dmg,
+  stars:[{l:"Dégâts ≤ 50 %",ok:r=>r.dmg},{l:"Dégâts ≤ 30 %",ok:r=>r.dmg&&r.dmgPct<=30},{l:"Dégâts ≤ 15 %",ok:r=>r.dmg&&r.dmgPct<=15}],
+  winTitle:"Vallée sauvée ! 🚨",perfectTitle:"Héros de l'urgence ! 🦸",loseTitle:"L'eau a été plus rapide 🌊",
+  learnFn(r){const c=rushStats(),L=[];
+    if(c.ff>=8)L.push("🌾 Tes <b>"+c.ff+" champs inondables</b> ont gardé de l'eau en amont : l'eau qui s'étale dans un champ n'arrive pas en ville. Ça existe pour de vrai, ça s'appelle une <b>zone d'expansion des crues</b>.");
+    else L.push("🌾 Le geste le plus efficace, c'est de <b>laisser l'eau s'étaler en amont</b>, dans des champs au bord de la rivière. Chaque mètre cube qui y reste n'arrive pas en ville.");
+    if(c.bg)L.push("🛡️ Les sacs de sable protègent une maison tant que l'eau reste basse. Mais ils ne baissent pas la crue : ils marchent bien mieux quand on a déjà calmé l'eau en amont.");
+    if(c.fa>=10)L.push("🪵 Les fascines freinent l'eau et retiennent la boue, mais elles ne la boivent pas : face à 90 mm de pluie, c'est un petit coup de pouce.");
+    L.push("⏱️ En urgence, on ne peut que <b>limiter les dégâts</b>. Pour éviter la crue, il faut agir des années avant : planter, garder les haies et les zones humides (missions 1 à 4) 🌲");return L},
+  hints:["Pas le temps de planter : il faut de la place pour l'eau. Les champs jaunes au bord de la rivière, au-dessus de la ville, peuvent l'accueillir 🌾",
+         "Les sacs de sable 🛡️ ne tiennent que si l'eau reste basse. Calme d'abord la crue en amont, puis protège les maisons les plus basses, au bord de la rivière."],
+  sol(){const top=Math.min(...townTiles.map(i=>i/GW|0));let n=0;
+    for(let i=0;i<N&&n<38;i++)if(cov0[i]===2&&dist[i]>=1&&dist[i]<=3&&(i/GW|0)<top){cov[i]=5;n++}
+    townTiles.slice().sort((a,b)=>dist[a]-dist[b]||h[a]-h[b]).slice(0,6).forEach(i=>BAGS[i]=1)},
+  solMsg:"Voilà : des champs ouverts à la crue au-dessus de la ville, et des sacs de sable devant les maisons au bord de la rivière. Le chrono tourne ⏱️",
+  welcome:["mamie","Kevin a sorti les bottes et la pelle. On compte sur toi, mon grand 👢"],
+  coach:[],
+  prepTalk(){const c=rushStats();
+    if(c.ff>=6)sayOnce("jeanR","jean","Mon champ va boire la tasse… Bon, si ça sauve la boulangerie, j'accepte. Mais je veux mon chèque 🧑‍🌾💸");
+    if(c.bg>=1)sayOnce("mamieR","mamie","Kevin empile les sacs devant ma porte. Il dit que c'est mieux que la muscu 💪👵");
+    if(c.fa>=15)sayOnce("profR","prof","Les fascines freinent l'eau, c'est bien. Mais elles ne la gardent pas… Où l'eau pourrait-elle s'étaler sans gêner personne ? 🤔");
+  },
+  runTalk(){const R2=M.script.rain[1][0]*6,end=(M.script.rain[1][0]+M.script.rain[1][2]+8)*6;
+    if(st.t>=R2-30&&st.t<R2)sayRun("second","meteo","⚠️ Deuxième orage dans 10 secondes, encore plus gros : 90 mm ! Et le sol est déjà mouillé…");
+    if(st.t>=end&&!runOnce.has("verdict")){runOnce.add("verdict");sayPool(result().win?"rushWin":"rushLose")}
+  },
+  lines:{meteo:[["meteo","🚨 ALERTE : {mm} mm en {h} h, et un deuxième orage juste derrière. Le chrono tourne ⏱️"],
+                ["meteo","🚨 ALERTE ORANGE : {mm} mm en {h} h. Tout le monde à son poste !"]],
+         retry:[["mairie","On repart de zéro : la vallée est remise comme avant. Chrono prêt ? ⏱️"],
+                ["mamie","Je remets mes bottes. Allez, on y retourne 👢"]],
+         housewet:[["boul","L'EAU ENTRE DANS LE FOURNIL ! Vite, vite 😱🥖"],["mamie","Ça rentre sous la porte ! Pompon est sur le frigo 🐈"],
+                   ["voisin","Ma console est par terre. Elle est PAR TERRE !!! 🎮😭"],["mairie","Une maison de plus les pieds dans l'eau 🏠💦"],
+                   ["jean","Ça déborde rue des Lilas ! 🌊"]],
+         bagfail:[["mairie","L'eau passe par-dessus les sacs ! Elle est trop haute pour eux 😬"],["voisin","Les sacs ont tenu… 5 minutes. L'eau passe au-dessus 😩"]],
+         rushWin:[["mamie","On a eu chaud, mais le salon est au sec 💙 Kevin veut faire pompier maintenant 🚒"],
+                  ["boul","Le fournil a tenu ! Croissants pour toute l'équipe de crise 🥐"]],
+         rushLose:[["boul","On a perdu la course contre l'eau. Mais maintenant, on sait où il faut agir 😤"],
+                   ["mamie","Pompon et moi, sur l'armoire. Encore. Réessaie, tu vas l'avoir 🐈"]]}});
 const TEASE=[];
 
 /* =====================================================================
@@ -1939,21 +2000,32 @@ let dams=[], DAM=new Int16Array(N), damH=4, damPrev=null, h0=null, STORMT=36;
 let skyH=[], baseSky=null, baseEt=null, SKYK=0, vapor=[], baseStr=null, baseDry=null, QUAL=false, INTAKE=-1, crops0=0, ZONE=null, cov0=null, fr0=null, snap=null, base=null, baseHist=null, baseInfl=null, landTiles=[], DN=new Int32Array(N);
 let tool="forest", brush=3, spent=0, hover=-1, painting=false, combo=0, lastPop=0, fast=false, acc=0, peakSoFar=0, painted=0;
 let stats={}, hintLvl=0;
+// mode « en direct » (P_.live) : on modifie la vallée pendant que l'eau coule ; dégâts = maisons inondées, pas après pas
+const BAGS=new Uint8Array(N),BAGH=200,BAGC=4;   // sacs de sable devant les portes : arrêtent l'eau jusqu'à 20 cm au-dessus du seuil d'inondation
+let dmg=0,townTiles=[],wetSay=0;const wetNow=new Uint8Array(N);
+const canEdit=()=>phase==="prep"||(phase==="run"&&!!P_.live);
+const houseWet=i=>W[i]>s.FLOOD&&!(BAGS[i]&&W[i]<s.FLOOD+BAGH);
+function countWet(){let n=0;for(const i of townTiles)if(houseWet(i))n++;return n}
+function liveStep(){dmg+=countWet();
+  for(const i of townTiles){const w=houseWet(i)?1:0;
+    if(w&&!wetNow[i]){burstAt(i,"#4d96f7",8);if(now-wetSay>2.2){wetSay=now;Snd.buzz();const l=pickLine(BAGS[i]?"bagfail":"housewet");if(l)notify(l[0],l[1])}}
+    else if(!w&&BAGS[i]&&W[i]>s.FLOOD)sayRun("bagok","mairie","Les sacs de sable tiennent 💪 L'eau reste devant la porte.");
+    wetNow[i]=w}}
 const PROG=LS.get("gag-proto",{});
 try{localStorage.removeItem("gag-proto-m1")}catch(e){}   // ancienne clé de la mission 1, plus utilisée
-const unlocked=k=>k===0||!!(PROG[PM[k-1].key]&&PROG[PM[k-1].key].won);
+const unlocked=k=>{const req=PM[k].after||(k?PM[k-1].key:null);return !req||!!(PROG[req]&&PROG[req].won)};   // after : mission à réussir avant (sinon la précédente)
 
 function loadMission(k){
   P_=PM[k];M=MISSIONS[P_.mi];BUDGET=M.budget;DAYS=M.script.days;
   st.script=M.script;st.meteo="none";s.generate(SEED,P_.setup||M.setup);
   s.setPump(0,0);s.res.fill(0);s.setRes(0,0);s.soilv.fill(0);s.setOrifices([]);   // generate() vide les pompes ; on remet aussi à zéro réserves, sols vivants et vannes
-  cov0=cov.slice();fr0=fr.slice();h0=h.slice();snap=s.snapshot();dams=[];DAM.fill(0);damPrev=null;damH=4;
+  cov0=cov.slice();fr0=fr.slice();h0=h.slice();snap=s.snapshot();BAGS.fill(0);townTiles=[];for(let i=0;i<N;i++)if(cov0[i]===4)townTiles.push(i);dams=[];DAM.fill(0);damPrev=null;damH=4;
   {const ev=M.script.rain.find(r=>r[1]>=20);STORMT=ev?ev[0]*6:P_.season?-9999:36}
   ZONE=null;if(P_.zone){ZONE=new Uint8Array(N);const R=P_.zone;   // zone constructible : à moins de R cases de la ville existante
     for(let i=0;i<N;i++)if(cov0[i]===4){const x=i%GW,y=i/GW|0;for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<GW&&yy<GH-2)ZONE[yy*GW+xx]=1}}}
   s.resetRun();st.etpDay=M.script.etp[0][1];baseInfl=new Float32Array(DAYS*144+1);baseStr=new Float32Array(DAYS*144+1);baseSky=[];baseEt=new Float32Array(DAYS*144+1);baseDry=new Uint16Array(DAYS*144+1);
-  while(st.t<DAYS*144){s.step();baseInfl[st.t]=st.m.infl;baseStr[st.t]=st.m.stress;baseDry[st.t]=st.m.dryNow;baseEt[st.t]=st.m.et||0;if(st.t%3===0)baseSky.push(st.A)}
-  base=Object.assign({},st.m);base.gEnd=s.gAvg();base.t50=s.half();base.harvest=s.harvest();baseHist=st.hist.slice();
+  let bd=0;while(st.t<DAYS*144){s.step();if(P_.live)bd+=countWet();baseInfl[st.t]=st.m.infl;baseStr[st.t]=st.m.stress;baseDry[st.t]=st.m.dryNow;baseEt[st.t]=st.m.et||0;if(st.t%3===0)baseSky.push(st.A)}
+  base=Object.assign({},st.m);base.dmg=Math.max(1,bd);base.gEnd=s.gAvg();base.t50=s.half();base.harvest=s.harvest();baseHist=st.hist.slice();
   s.restore(snap);s.resetRun();st.etpDay=M.script.etp[0][1];base.harvest0=s.harvest();   // récolte potentielle, sans inondation
   landTiles=[];for(let i=0;i<N;i++)if(!sea[i])landTiles.push(i);
   QUAL=!!M.quality;INTAKE=-1;crops0=0;for(let i=0;i<N;i++)if(!sea[i]&&cov0[i]===2)crops0++;
@@ -1963,14 +2035,14 @@ function loadMission(k){
   spent=0;painted=0;hintLvl=0;stats={forest:0,prairie:0,highForest:0,hedge:0,meanderTown:0,wetland:0,townRiver:0};said.clear();runOnce.clear();
   tool=P_.tools[0];peakSoFar=0;tracers.length=0;
   buildTools();buildGoals();buildBrief();
-  $("mtitle").textContent=(P_.bonus?"Bonus 😈":"Mission "+P_.num)+" · "+P_.title;
+  $("mtitle").textContent=(P_.bonus?"Bonus "+P_.num:"Mission "+P_.num)+" · "+P_.title;
   $("bGo").textContent=P_.season?"☀️ Lancer la saison":"⛈️ Lancer l'orage";
 }
 function computeDN(){for(let i=0;i<N;i++){const x=i%GW,y=i/GW|0;let best=i,bh=h[i];   // direction d'écoulement : voisin le plus bas
     for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=GW||yy>=GH)continue;const j=yy*GW+xx,hj=sea[j]?-5:h[j];if(hj<bh){bh=hj;best=j}}DN[i]=best}}
 const costCov=(c,j)=>c===cov0[j]?0:C[c].cost;
 const costFr=(v,j)=>v===fr0[j]?0:v===1?s.COST_SLOW:v===0?s.COST_UNFAST:0;
-function tally(){if(P_.free)return 0;let c=nPumps()*s.COST_PUMP;for(let i=0;i<N;i++){if(s.res[i])c+=s.COST_RES;if(s.soilv[i])c+=1}for(const d of dams)c+=d.vc||0;for(let i=0;i<N;i++)if(!sea[i]){c+=costCov(cov[i],i)+costFr(fr[i],i);if(!P_.damVol){const d=(h[i]-h0[i])/2;c+=d>0?d*s.COST_UP:-d*s.COST_DOWN}}return Math.round(c)}
+function tally(){if(P_.free)return 0;let c=nPumps()*s.COST_PUMP;for(const i of townTiles)if(BAGS[i])c+=BAGC;for(let i=0;i<N;i++){if(s.res[i])c+=s.COST_RES;if(s.soilv[i])c+=1}for(const d of dams)c+=d.vc||0;for(let i=0;i<N;i++)if(!sea[i]){c+=costCov(cov[i],i)+costFr(fr[i],i);if(!P_.damVol){const d=(h[i]-h0[i])/2;c+=d>0?d*s.COST_UP:-d*s.COST_DOWN}}return Math.round(c)}
 function soilFill(){let a=0,n=0;for(let i=0;i<N;i++)if(!sea[i]&&cov[i]!==4&&dist[i]!==0){a+=s.S[i]/s.capOf(i);n++}return n?a/n:0}
 /* ----- barrages ----- */
 const damVol=p=>{let v=0;for(const j of p.up)v+=Math.max(0,p.crest-h[j])*s.DX*s.DX;return v};   // m³ stockés
@@ -2001,7 +2073,7 @@ const harvestPct=()=>s.harvest()/base.harvest0*100;   // effet des haies (et des
 
 function setPhase(p){phase=p;hideTip();
   $("goals").classList.toggle("hide",p==="title");$("dock").classList.toggle("hide",p==="title"||p==="brief"||p==="end");
-  $("prepTools").classList.toggle("hide",p!=="prep");$("runTools").classList.toggle("hide",p!=="run");
+  const live=!!P_.live;$("prepTools").classList.toggle("hide",p!=="prep"&&!(live&&p==="run"));$("runTools").classList.toggle("hide",p!=="run"||live);$("bGo").classList.toggle("hide",live);
   $("view").classList.toggle("hide",p==="title");
   Snd.mood(p==="end"?"off":"calm");
   ui(true)}
@@ -2010,13 +2082,14 @@ function startMission(k){
   loadMission(k);setPhase("brief");$("brief").hidden=false;Snd.whoosh();
 }
 function launch(){
-  if(phase!=="prep")return;hideCoach(99);skyH=[];vapor.length=0;
+  if(phase!=="prep")return;hideCoach(99);skyH=[];vapor.length=0;dmg=0;wetNow.fill(0);wetSay=0;if(P_.live)fast=false;
   s.restore(snap);s.resetRun();st.etpDay=M.script.etp[0][1];acc=0;peakSoFar=0;runOnce.clear();tracers.length=0;
   setPhase("run");Snd.whoosh();
   const r=M.script.rain.find(e=>e[1]>=20)||M.script.rain[0];sayPool("meteo",r?{mm:r[1]*r[2],h:r[2]}:{});
 }
 function stepSim(){s.step();if(st.t%3===0)skyH.push(st.A)}   // un pas du moteur, avec l'historique du ciel
-function backToPrep(){s.restore(snap);s.resetRun();st.etpDay=M.script.etp[0][1];tracers.length=0;setPhase("prep")}
+function backToPrep(){s.restore(snap);s.resetRun();st.etpDay=M.script.etp[0][1];tracers.length=0;setPhase("prep");
+  if(P_.live){resetMap();ui();setTimeout(launch,700)}}   // en direct, on repart de la vallée de départ : sinon tout serait posé avant le chrono
 
 /* ----- résultat ----- */
 function result(){
@@ -2042,7 +2115,8 @@ function result(){
     if(G.g==="sea")r.sea=m.polOut<=b.polOut*(1-G.k);
     if(G.g==="crops")r.crops=cropsNow()>=crops0*G.k;
     if(G.g==="boom")r.boom=m.peak>=b.peak*G.k;
-    if(G.g==="soak")r.soak=m.floodMax>=G.n}
+    if(G.g==="soak")r.soak=m.floodMax>=G.n;
+    if(G.g==="dmg"){r.dmgPct=Math.round(dmg/base.dmg*100);r.dmg=dmg<=base.dmg*(1-G.k)}}
   r.boomX=Math.round(m.peak/b.peak*10)/10;
   r.win=P_.win(r);return r}
 function rowsHTML(r){
@@ -2065,6 +2139,7 @@ function rowsHTML(r){
     if(G.g==="crops")return li(r.crops,"🌽 Champs gardés",r.cropsPct+" %","objectif "+Math.round(G.k*100)+" %");
     if(G.g==="boom")return li(r.boom,"🌊 Vague","× "+String(r.boomX).replace(".",DEC),"objectif × "+G.k);
     if(G.g==="soak")return li(r.soak,"🏠 Maisons sous l'eau",String(r.flood),"objectif "+G.n);
+    if(G.g==="dmg")return li(r.dmg,"💦 Dégâts",r.dmgPct+" % de sans toi","objectif ≤ "+Math.round((1-G.k)*100)+" %");
   }).join("")+(P_.badges?badgesHTML(r):"")}
 // les « pires badges » de la mission chaos : gagnés (nouveaux en premier) et encore à décrocher
 function badgesHTML(r){const own=r.allB||[],nw=r.newB||[];
@@ -2082,8 +2157,8 @@ function finish(){
   $("starLbl").innerHTML=P_.stars.map((S,j)=>`<span class="${lit[j]?"on":""}">${S.l}</span>`).join("");
   $("learn").innerHTML="<b>💡 À retenir</b>"+(P_.learnFn?P_.learnFn(r):P_.learn).map(t=>"<p>"+t+"</p>").join("");
   const k=PM.indexOf(P_),nx=$("bNext");
-  if(k+1<PM.length&&unlocked(k+1)){nx.disabled=false;nx.textContent=PM[k+1].bonus?"Bonus 😈 ▶":"Mission "+(k+2)+" ▶";nx.onclick=()=>{Snd.click();startMission(k+1)}}
-  else if(k+1<PM.length){nx.disabled=true;nx.textContent=(PM[k+1].bonus?"Bonus 😈":"Mission "+(k+2))+" 🔒";nx.onclick=null}
+  if(k+1<PM.length&&unlocked(k+1)){nx.disabled=false;nx.textContent=PM[k+1].bonus?"Bonus "+PM[k+1].num+" ▶":"Mission "+(k+2)+" ▶";nx.onclick=()=>{Snd.click();startMission(k+1)}}
+  else if(k+1<PM.length){nx.disabled=true;nx.textContent=(PM[k+1].bonus?"Bonus "+PM[k+1].num:"Mission "+(k+2))+" 🔒";nx.onclick=null}
   else{nx.disabled=false;nx.textContent="🗺️ Missions";nx.onclick=()=>{Snd.click();$("end").hidden=true;openMissions()}}
   const stEls=document.querySelectorAll(".star");stEls.forEach(e=>e.classList.remove("lit"));
   setTimeout(()=>{$("end").hidden=false;if(HASH)stEls.forEach((e,j)=>lit[j]&&e.classList.add("lit"));drawWave($("endChart"),st.hist,baseHist,true);
@@ -2339,7 +2414,8 @@ function pick(mx,my){
     if(inside)return i}return -1}
 function footprint(i){if(i<0)return[];const x=i%GW,y=i/GW|0,r=brush===3?1:0,o=[];
   for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=GW||yy>=GH)continue;o.push(yy*GW+xx)}return o}
-function paintable(j){if(sea[j]||cov0[j]===4||(QUAL&&j===INTAKE))return false;const T=TOOLS[tool];if(T.zone&&!(ZONE&&ZONE[j]))return false;return T.kind!=="cov"||dist[j]!==0||T.zone}
+function paintable(j){if(sea[j]||cov0[j]===4||(QUAL&&j===INTAKE))return false;const T=TOOLS[tool];if(T.zone&&!(ZONE&&ZONE[j]))return false;
+  if(T.noRiver&&dist[j]===0)return false;if(T.onlyCov!=null&&(cov0[j]!==T.onlyCov||dist[j]>T.maxDist))return false;return T.kind!=="cov"||dist[j]!==0||T.zone}
 function newTown(){let n=0;for(let i=0;i<N;i++)if(cov[i]===4&&cov0[i]!==4)n++;return n}
 function townRiver(j){const y=j/GW|0;return dist[j]===0&&y>=15&&y<=23}
 // coût de la case j si on y applique l'outil courant (null : rien à changer)
@@ -2349,7 +2425,8 @@ function applyCost(j){const T=TOOLS[tool];let c2=cov[j],f2=fr[j];
   else{c2=cov0[j];f2=fr0[j]}
   if(c2===cov[j]&&f2===fr[j])return null;return{c2,f2,dc:P_.free?0:costCov(c2,j)+costFr(f2,j)-costCov(cov[j],j)-costFr(fr[j],j)}}
 function paintAt(i,first){
-  if(phase!=="prep"||i<0)return;let changed=0,refused=false;const T=TOOLS[tool];
+  if(!canEdit()||i<0)return;let changed=0,refused=false;const T=TOOLS[tool];
+  if(T.kind==="bag"){if(first)bagClick(i);return}
   if(T.kind==="dam"){if(first)damClick(i);return}
   if(T.kind==="pump"){if(first)pumpClick(i);return}
   for(const j of footprint(i)){if(!paintable(j))continue;if(T.kind==="erase"&&DAM[j]){removeDam(DAM[j]-1);changed++;continue}
@@ -2368,6 +2445,11 @@ function paintAt(i,first){
     if(BUDGET-spent<BUDGET*0.08)sayOnce("lowcash","mairie","Euh… il reste presque plus de pièces 💸");P_.prepTalk();coachPaint();ui()}
   else if(refused&&now-lastPop>0.3){Snd.buzz();lastPop=now;sayOnce("broke","mairie","Budget à sec 💸 Passe la gomme 🧽 sur des cases pour récupérer des pièces.")}
 }
+function bagClick(i){if(i<0)return;let j=-1;for(const k of footprint(i))if(cov0[k]===4&&(j<0||k===i))j=k;
+  if(j<0){Snd.buzz();sayOnce("bagko","mairie","Les sacs de sable, c'est devant les maisons 🏠 Clique sur une maison de la ville.");return}
+  if(BAGS[j]){BAGS[j]=0;spent=tally();Snd.erase();burstAt(j,"#d9c08a",6);ui();return}
+  if(spent+BAGC>BUDGET){Snd.buzz();sayOnce("broke","mairie","Budget à sec 💸 Clique sur des sacs de sable pour les reprendre.");return}
+  BAGS[j]=1;born[j]=now;spent=tally();painted++;Snd.thud();burstAt(j,"#d9c08a",10);bump();P_.prepTalk();ui()}
 const nPumps=()=>{let n=0;for(let i=0;i<N;i++)if(s.pump[i])n++;return n};
 function pumpClick(i){if(i<0)return;
   if(s.pump[i]){s.setPump(i,0);spent=tally();Snd.erase();burstAt(i,"#4d96f7",6);ui();return}
@@ -2375,8 +2457,8 @@ function pumpClick(i){if(i<0)return;
   if(spent+s.COST_PUMP>BUDGET){Snd.buzz();sayOnce("broke","mairie","Budget à sec 💸 Clique sur une pompe pour la retirer.");return}
   s.setPump(i,1);spent=tally();born[i]=now;painted++;stats.pumps=(stats.pumps||0)+1;Snd.thud();burstAt(i,"#4d96f7",10);bump();P_.prepTalk();coachPaint();ui()}
 function bump(){const e=$("coins");e.classList.add("bump");clearTimeout(bump.t);bump.t=setTimeout(()=>e.classList.remove("bump"),120)}
-function resetMap(){cov.set(cov0);fr.set(fr0);s.pump.fill(0);s.setPump(0,0);s.res.fill(0);s.setRes(0,0);s.soilv.fill(0);s.setOrifices([]);if(dams.length){h.set(h0);dams=[];DAM.fill(0);geometry();computeDN()}damPrev=null;spent=0}
-function applySolution(){if(phase!=="prep")return;resetMap();
+function resetMap(){BAGS.fill(0);cov.set(cov0);fr.set(fr0);s.pump.fill(0);s.setPump(0,0);s.res.fill(0);s.setRes(0,0);s.soilv.fill(0);s.setOrifices([]);if(dams.length){h.set(h0);dams=[];DAM.fill(0);geometry();computeDN()}damPrev=null;spent=0}
+function applySolution(){if(!canEdit())return;resetMap();
   if(P_.sol)P_.sol();else M.sol.apply(solOps((i,H)=>placeDam(i,H,true)));
   const ch=[];for(let i=0;i<N;i++)if(cov[i]!==cov0[i]||fr[i]!==fr0[i])ch.push(i);ch.sort((a,b)=>h[a]-h[b]);
   ch.forEach((i,k)=>born[i]=HASH?-9:now+k*0.006);dams.forEach(d=>d.line.forEach(j=>born[j]=HASH?-9:now));spent=tally();Snd.whoosh();ui();
@@ -2493,7 +2575,7 @@ function buildTools(){const box=$("toolbox");box.innerHTML="";
     b.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse"&&$("tip").hidden)clearTimeout(tipT)});
     box.appendChild(b)}}
 let tipT=0,tipH=0;
-function showTip(k,b){const T=TOOLS[k],el=$("tip");if(phase!=="prep"||!$("coach").hidden)return;
+function showTip(k,b){const T=TOOLS[k],el=$("tip");if(!canEdit()||!$("coach").hidden)return;
   el.innerHTML=`<div class="th"><span class="em">${T.em}</span><span><b>${T.nm}</b><small>${T.tag}</small></span><span class="pr">${T.pr}</span></div><p>${T.txt}</p>`+
     (T.plus?`<p class="pl">👍 ${T.plus}</p>`:"")+(T.minus?`<p class="mi">⚠️ ${T.minus}</p>`:"");
   el.hidden=false;const r=b.getBoundingClientRect(),w=Math.min(300,VW-24),left=clamp(r.left+r.width/2-w/2,12,VW-w-12);
@@ -2519,12 +2601,14 @@ function goalTitle(G){
   if(G.g==="sea")return["🟤 Pollution vers la mer","−"+Math.round(G.k*100)+" %"];
   if(G.g==="crops")return["🌽 Garder les champs","≥ "+Math.round(G.k*100)+" %"];
   if(G.g==="boom")return["🌊 Faire grossir la vague","× "+G.k];
-  if(G.g==="soak")return["🏠 Inonder des maisons","≥ "+G.n]}
+  if(G.g==="soak")return["🏠 Inonder des maisons","≥ "+G.n];
+  if(G.g==="dmg")return["💦 Limiter les dégâts","≤ "+Math.round((1-G.k)*100)+" %"]}
 function buildGoals(){
   $("wlegend").innerHTML=P_.loop?'<span><i style="background:#ff8a8a"></i>ciel sans toi</span><span><i style="background:#2bb0ed"></i>avec toi</span><span><i style="background:#5b6b8c"></i>il pleut</span>':QUAL?'<span><i style="background:#ff8a8a"></i>sans toi</span><span><i style="background:#2bb0ed"></i>avec toi</span><span><i style="background:#d13a3a"></i>pas potable</span>'
     :'<span><i style="background:#ff8a8a"></i>sans toi</span><span><i style="background:#2bb0ed"></i>avec toi</span><span><i style="background:#1fa35a"></i>objectif</span>';
+  if(P_.live)$("wlegend").lastChild.remove();   // pas de trait d'objectif sur la courbe (mission en direct)
   $("glist").innerHTML=P_.goals.map((G,j)=>{const [t,v]=goalTitle(G);
-    const bar=G.g==="town"?`<div class="houses" id="gh${j}"></div>`:G.g==="lag"?"":G.g==="build"||G.g==="soil"||G.g==="nappe"||G.g==="sky"||G.g==="soak"?`<div class="bar"><i id="gb${j}"></i></div>`:`<div class="bar"><i id="gb${j}"></i>${G.g==="peak"||G.g==="boom"||G.g==="tap"||G.g==="sea"||G.g==="low"||G.g==="winter"||G.g==="each"||G.g==="nappeEnd"?`<span class="mk ref" id="gr${j}"></span>`:""}<span class="mk tgt" id="gt${j}"></span></div>`;
+    const bar=G.g==="town"?`<div class="houses" id="gh${j}"></div>`:G.g==="lag"?"":G.g==="build"||G.g==="soil"||G.g==="nappe"||G.g==="sky"||G.g==="soak"?`<div class="bar"><i id="gb${j}"></i></div>`:`<div class="bar"><i id="gb${j}"></i>${G.g==="peak"||G.g==="dmg"||G.g==="boom"||G.g==="tap"||G.g==="sea"||G.g==="low"||G.g==="winter"||G.g==="each"||G.g==="nappeEnd"?`<span class="mk ref" id="gr${j}"></span>`:""}<span class="mk tgt" id="gt${j}"></span></div>`;
     return `<div class="goal"><div class="gt"><span>${t}</span><b>${v}</b></div>${bar}<div class="gv" id="gv${j}"></div></div>`}).join("")}
 function goalLine(G){const [t,v]=goalTitle(G);
   if(G.g==="peak")return G.k<0?["🌊","La vague ne doit pas grossir de plus de <b>"+Math.round(-G.k*100)+" %</b><br><small>la vague, c'est la crue de la rivière</small>"]:["🌊","Faire baisser la vague d'au moins <b>"+Math.round(G.k*100)+" %</b><br><small>la vague, c'est la crue de la rivière</small>"];
@@ -2547,15 +2631,16 @@ function goalLine(G){const [t,v]=goalTitle(G);
   if(G.g==="sea")return["🟤","Envoyer <b>"+Math.round(G.k*100)+" %</b> de pollution en moins à la mer<br><small>terre, engrais et pesticides emportés par la pluie</small>"];
   if(G.g==="crops")return["🌽","Garder au moins <b>"+Math.round(G.k*100)+" %</b> des champs<br><small>il faut bien manger 🥖</small>"];
   if(G.g==="boom")return["🌊","Faire grossir la vague : au moins <b>× "+G.k+"</b><br><small>la vague, c'est la crue de la rivière</small>"];
-  if(G.g==="soak")return["🏠","Mettre au moins <b>"+G.n+" maisons</b> les pieds dans l'eau 😈"]}
+  if(G.g==="soak")return["🏠","Mettre au moins <b>"+G.n+" maisons</b> les pieds dans l'eau 😈"];
+  if(G.g==="dmg")return["💦","Garder les dégâts sous <b>"+Math.round((1-G.k)*100)+" %</b> de ce qu'ils seraient sans toi<br><small>chaque minute où une maison a les pieds dans l'eau compte</small>"]}
 function buildBrief(){
   const lis=P_.goals.map(goalLine).filter(Boolean).concat([P_.free?["🪙","Budget : <b>illimité</b>. Détruire, c'est gratuit 😈"]:["🪙","Budget : <b>"+BUDGET+" pièces</b>"]]);
   for(const k of P_.newTools||[]){const T=TOOLS[k];lis.push([T.em,"Nouvel outil : <b>"+T.nm+"</b> ("+T.pr+")"])}
-  $("briefPanel").innerHTML=`<div class="kicker">${P_.bonus?"Mission bonus 😈":"Mission "+P_.num}</div><h2>${P_.title} ${P_.emoji}</h2><p class="alert">⚠️ ${P_.alert}</p>`+
+  $("briefPanel").innerHTML=`<div class="kicker">${P_.bonus?"Mission bonus "+P_.num:"Mission "+P_.num}</div><h2>${P_.title} ${P_.emoji}</h2><p class="alert">⚠️ ${P_.alert}</p>`+
     P_.story.map(t=>"<p>"+t+"</p>").join("")+`<ul class="olist">${lis.map(l=>`<li><span class="e">${l[0]}</span><span>${l[1]}</span></li>`).join("")}</ul>`+
     `<div class="prow"><button class="btn" id="bBriefMap">🗺️ Missions</button><button class="btn big" id="bBriefGo">C'est parti !</button></div>`;
   $("bBriefGo").onclick=briefGo;$("bBriefMap").onclick=()=>{Snd.click();$("brief").hidden=true;openMissions()}}
-function briefGo(){Snd.click();$("brief").hidden=true;if(phase!=="brief")return;setPhase("prep");
+function briefGo(){Snd.click();$("brief").hidden=true;if(phase!=="brief")return;setPhase("prep");if(P_.live)setTimeout(launch,300);
   setTimeout(()=>notify(P_.welcome[0],P_.welcome[1]),400);
   if(!LS.get("gag-coach-"+P_.key,0))setTimeout(()=>showCoach(0),900)}
 function openMissions(){
@@ -2570,10 +2655,15 @@ const WEATHER=()=>P_.season?(st.rain.left>0?"🌧️":st.etpDay>=6?"🥵":"☀�
 function ui(force){
   const left=BUDGET-spent,co=$("coins");co.textContent=P_.free?"🪙 gratuit":"🪙 "+left;co.classList.toggle("low",left<BUDGET*0.08);
   for(const b of document.querySelectorAll(".tool"))b.classList.toggle("on",b.dataset.t===tool);
-  $("bBrush").classList.toggle("hide",TOOLS[tool].kind==="pump");$("bBrush").textContent=TOOLS[tool].kind==="dam"?"📏 "+damH+" m":brush===3?"🖌️ Gros":"✏️ Fin";
+  $("bBrush").classList.toggle("hide",TOOLS[tool].kind==="pump"||TOOLS[tool].kind==="bag");$("bBrush").textContent=TOOLS[tool].kind==="dam"?"📏 "+damH+" m":brush===3?"🖌️ Gros":"✏️ Fin";
   $("bSound").classList.toggle("off",!Snd.on);$("bSound").textContent=Snd.on?"🔊":"🔇";$("bMusic").classList.toggle("off",!Snd.musOn);
   $("bFast").textContent=fast?"▶️ Normal":"⏩ Accélérer";
-  if((phase==="run"||phase==="end")&&P_.years){const d=Math.min(st.t/144,DAYS-0.01);$("clock").textContent=WEATHER()+" Année "+(1+Math.floor(d/40))+" · "+(st.etpDay<3?"hiver":"été")}
+  const clk=$("clock");clk.classList.remove("alarm");
+  if(phase==="run"&&P_.live){const nx=M.script.rain.find(e=>e[0]*6>st.t);
+    if(st.rain.left>0){clk.textContent="⛈️ Orage en cours !";clk.classList.add("alarm")}
+    else if(nx){const sec=Math.ceil((nx[0]*6-st.t)/3);clk.textContent="⏱️ Orage dans "+sec+" s";clk.classList.toggle("alarm",sec<=5)}
+    else clk.textContent="🌊 La crue passe… tiens bon"}
+  else if((phase==="run"||phase==="end")&&P_.years){const d=Math.min(st.t/144,DAYS-0.01);$("clock").textContent=WEATHER()+" Année "+(1+Math.floor(d/40))+" · "+(st.etpDay<3?"hiver":"été")}
   else if((phase==="run"||phase==="end")&&P_.season){const d=Math.min((st.t/144|0)+1,DAYS);$("clock").textContent=WEATHER()+" Jour "+d+" · "+(st.etpDay<3?"hiver":"été")}
   else if(phase==="run"||phase==="end"){const hr=(st.t/6)%24|0,d=(st.t/144|0)+1;$("clock").textContent=WEATHER()+" Jour "+Math.min(d,DAYS)+" · "+String(hr).padStart(2,"0")+" h"}
   else $("clock").textContent="🛠️ Préparation";
@@ -2584,6 +2674,10 @@ function ui(force){
       const v=running?peakSoFar/ref:0,b=$("gb"+j);b.style.width=Math.min(100,v/SC*100)+"%";b.style.background=v<=tg?"#2fc46b":v<=tg+0.15?"#ffb02e":"#ff5d5d";
       if(!running)set("Sans toi : la vague va jusqu'au trait rouge 😱");
       else{const r=Math.round((1-v)*100);set(st.t<STORMT?"L'orage arrive…":"Vague max : "+pctS(-r)+" par rapport à sans toi",end?(v<=tg?"ok":"ko"):"")}}
+    else if(G.g==="dmg"){const SC=1.25,tg=1-G.k,b=$("gb"+j),v=running?dmg/base.dmg:0,nw=running?countWet():0;$("gr"+j).style.left=(100/SC)+"%";$("gt"+j).style.left=(tg*100/SC)+"%";
+      b.style.width=Math.min(100,v/SC*100)+"%";b.style.background=v<=tg*0.8?"#2fc46b":v<=tg?"#ffb02e":"#ff5d5d";
+      if(!running)set("Sans toi, les dégâts vont jusqu'au trait rouge 😱");
+      else set("Dégâts : "+Math.round(v*100)+" % de sans toi"+(nw?" · "+nw+" 🏠 dans l'eau":""),end?(v<=tg?"ok":"ko"):nw?"ko":"")}
     else if(G.g==="infl"){const b=$("gb"+j);$("gt"+j).style.left=(G.k*100)+"%";
       if(!running||st.t<rainStart+2){b.style.width="0";set(running?"On attend la pluie… ☁️":"Se mesure pendant l'orage")}
       else{const gn=st.m.infl/Math.max(1e-6,baseInfl[Math.min(st.t,DAYS*144)])-1;b.style.width=clamp(gn,0,1)*100+"%";b.style.background=gn>=G.k?"#2fc46b":"#2bb0ed";
@@ -2658,7 +2752,7 @@ function drawWave(c,hist,bh,big){
   if(QUAL)return drawTap(c,hist,bh,big);
   if(P_.loop)return drawSky(c,big);
   if(P_.season)return drawSeason(c,hist,bh,big);
-  const pk=P_.goals.find(G=>G.g==="peak"||G.g==="boom"),tg=pk.g==="boom"?pk.k:1-pk.k;
+  const pk=P_.goals.find(G=>G.g==="peak"||G.g==="boom"),bm=!!pk&&pk.g==="boom",tg=pk?(bm?pk.k:1-pk.k):0;   // sans objectif de vague (mission en direct) : pas de trait d'objectif
   const r=c.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,window.devicePixelRatio||1);
   if(c.width!==(r.width*d|0)){c.width=r.width*d|0;c.height=r.height*d|0}
   const x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r.height);
@@ -2667,10 +2761,10 @@ function drawWave(c,hist,bh,big){
     if(fill){x.lineTo(X(H.length-1),r.height);x.lineTo(0,r.height);x.closePath();x.fillStyle=fill;x.fill();x.beginPath();x.moveTo(0,Y(H[0].q));H.forEach((p,k)=>x.lineTo(X(k),Y(p.q)))}
     x.setLineDash(dash||[]);x.strokeStyle=stroke;x.lineWidth=big?2.5:2;x.stroke();x.setLineDash([])};
   area(bh,"rgba(255,93,93,.12)","#ff8a8a",[5,4]);
-  x.setLineDash([2,4]);x.strokeStyle="#1fa35a";x.lineWidth=1.5;x.beginPath();x.moveTo(0,Y(base.peak*tg));x.lineTo(r.width,Y(base.peak*tg));x.stroke();x.setLineDash([]);
+  if(pk){x.setLineDash([2,4]);x.strokeStyle="#1fa35a";x.lineWidth=1.5;x.beginPath();x.moveTo(0,Y(base.peak*tg));x.lineTo(r.width,Y(base.peak*tg));x.stroke();x.setLineDash([]);}
   area(hist,"rgba(43,176,237,.22)","#2bb0ed");
-  if(big){x.font="600 12px Fredoka,sans-serif";x.fillStyle="#d13a3a";const k=bh.reduce((a,p,j)=>p.q>bh[a].q?j:a,0);x.fillText(pk.g==="boom"?"😇 vallée intacte":"😱 sans toi",Math.min(X(k)+6,r.width-(pk.g==="boom"?110:70)),Y(base.peak)+(pk.g==="boom"?-6:4));
-    x.fillStyle="#1fa35a";x.fillText("🎯 objectif",r.width-72,Y(base.peak*tg)-5)}
+  if(big){x.font="600 12px Fredoka,sans-serif";x.fillStyle="#d13a3a";const k=bh.reduce((a,p,j)=>p.q>bh[a].q?j:a,0);x.fillText(bm?"😇 vallée intacte":"😱 sans toi",Math.min(X(k)+6,r.width-(bm?110:70)),Y(base.peak)+(bm?-6:4));
+    if(pk){x.fillStyle="#1fa35a";x.fillText("🎯 objectif",r.width-72,Y(base.peak*tg)-5)}}
 }
 function drawSky(c,big){
   const r=c.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,window.devicePixelRatio||1);
@@ -2743,7 +2837,8 @@ function tracerLayer(dt){
 /* =====================================================================
    BOUCLE
    ===================================================================== */
-function stepsPerSec(){const t=st.t,S=STORMT;if(P_.loop)return st.rain.left>0?16:150;if(P_.years)return st.rain.left>0?90:400;if(P_.storm&&t>=S-12&&t<S+60)return st.rain.left>0&&st.rain.int>=20?2.4:t<S?5:9;if(P_.season)return st.rain.left>0?60:st.etpDay<6?90:150;if(st.rain.left>0&&st.rain.int>=20)return 2.4;if(t<S-12)return st.rain.left>0?14:11;if(t<S)return 3;if(t<S+74)return 7;return 55}
+function stepsPerSec(){const t=st.t,S=STORMT;
+  if(P_.live){const L=M.script.rain[M.script.rain.length-1];return t<S?3:st.rain.left>0?2.2:t<(L[0]+L[2]+8)*6?3:24}if(P_.loop)return st.rain.left>0?16:150;if(P_.years)return st.rain.left>0?90:400;if(P_.storm&&t>=S-12&&t<S+60)return st.rain.left>0&&st.rain.int>=20?2.4:t<S?5:9;if(P_.season)return st.rain.left>0?60:st.etpDay<6?90:150;if(st.rain.left>0&&st.rain.int>=20)return 2.4;if(t<S-12)return st.rain.left>0?14:11;if(t<S)return 3;if(t<S+74)return 7;return 55}
 let last=performance.now(),birdT=0,fishT=0,thunderT=2;
 function update(dt){
   now+=dt;
@@ -2753,7 +2848,7 @@ function update(dt){
   cs=Math.cos(cam.rot);sn=Math.sin(cam.rot);SS=cam.S*cam.zoom;OX=cam.cx+cam.px;OY=cam.cy+cam.py;
   if(Math.abs(cam.rot-orderRot)>0.004)sortOrder();
   if(phase==="run"){acc+=dt*stepsPerSec()*(fast?4:1);let n=0;
-    while(acc>=1&&n<40){stepSim();acc-=1;n++;if(st.qNow>peakSoFar)peakSoFar=st.qNow;
+    while(acc>=1&&n<40){stepSim();if(P_.live)liveStep();acc-=1;n++;if(st.qNow>peakSoFar)peakSoFar=st.qNow;
       if(st.t>=DAYS*144){finish();break}}
     if(n&&phase==="run")runTalk()}
   const k=Math.min(1,dt*(phase==="run"?5:3));for(let i=0;i<N;i++)Wd[i]+=(W[i]-Wd[i])*k;
@@ -2810,7 +2905,7 @@ function draw(dt){
     const x=x0+0.5,y=y0+0.5;P(x,y,zAt(x,y));const lab=del?"🗑️ Retirer la pompe":dist[hover]===0?"🚿 Pompe dans la rivière · 10 🪙":"🚿 Pompe dans la nappe · 10 🪙 · à "+dist[hover]+" case"+(dist[hover]>1?"s":"")+" de la rivière";
     g.font="600 14px Fredoka,sans-serif";const w=g.measureText(lab).width+20,bx=pt[0]-w/2,by=pt[1]-SS*1.6-30;
     g.fillStyle="rgba(29,35,64,.92)";g.beginPath();g.roundRect?g.roundRect(bx,by,w,28,14):g.rect(bx,by,w,28);g.fill();g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";g.fillText(lab,pt[0],by+14)}
-  if(phase==="prep"&&hover>=0&&TOOLS[tool].kind!=="dam"&&TOOLS[tool].kind!=="pump"){const fp=footprint(hover);g.lineWidth=2;
+  if(canEdit()&&hover>=0&&TOOLS[tool].kind!=="dam"&&TOOLS[tool].kind!=="pump"){const fp=footprint(hover);g.lineWidth=2;
     for(const j of fp){if(!paintable(j))continue;const x=j%GW,y=j/GW|0,a=y*CW+x,b=a+1,c=a+CW+1,d=a+CW,ac=applyCost(j),afford=!ac||spent+ac.dc<=BUDGET;
       g.strokeStyle=afford?"rgba(255,255,255,.95)":"rgba(255,80,80,.95)";g.fillStyle=afford?"rgba(255,255,255,.22)":"rgba(255,80,80,.25)";
       g.beginPath();g.moveTo(CX[a],CY[a]);g.lineTo(CX[b],CY[b]);g.lineTo(CX[c],CY[c]);g.lineTo(CX[d],CY[d]);g.closePath();g.fill();g.stroke()}}
@@ -2842,7 +2937,7 @@ cv.addEventListener("pointerdown",e=>{Snd.init();cv.setPointerCapture(e.pointerI
   if(pts.size>=2){if(pts.size>2)return;pend&&clearTimeout(pend.t);pend=null;painting=false;drag=null;hover=-1;
     pinch={...two(),z:cam.zoom,r:cam.rotT,ox:cam.cx+cam.px,oy:cam.cy+cam.py};return}
   if(e.button===1||(hand&&e.button===0))drag={pan:true,x:e.clientX,y:e.clientY,px:cam.pxT,py:cam.pyT};
-  else if(phase==="prep"&&e.button===0&&!e.shiftKey){
+  else if(canEdit()&&e.button===0&&!e.shiftKey){
     if(e.pointerType==="touch")pend={x:e.clientX,y:e.clientY,t:setTimeout(()=>pend&&startPaint(pend.x,pend.y),140)};
     else startPaint(e.clientX,e.clientY)}
   else drag={x:e.clientX,r:cam.rotT}});
@@ -2907,7 +3002,7 @@ new ResizeObserver(()=>document.documentElement.style.setProperty("--dh",$("dock
 $("bLang").onclick=()=>{Snd.click();const l=LANG==="fr"?"en":"fr";LS.set("gag-lang",l);location.href=pageOf(l)+"?lang"};
 $("bPlay").onclick=()=>{Snd.init();goLandscape();cam.rotT=Math.round((cam.rot-0.42)/(2*Math.PI))*2*Math.PI+0.42;
   if(!PROG.m1){startMission(0);return}$("title").hidden=true;openMissions()};
-window.addEventListener("keydown",e=>{if(phase!=="prep")return;const n=+e.key;if(n>=1&&n<=P_.tools.length){tool=P_.tools[n-1];setHand(false)}else if(e.key===" "){e.preventDefault();launch()}ui()});
+window.addEventListener("keydown",e=>{if(!canEdit())return;const n=+e.key;if(n>=1&&n<=P_.tools.length){tool=P_.tools[n-1];setHand(false)}else if(e.key===" "){e.preventDefault();launch()}ui()});
 $("coach").addEventListener("click",e=>{if(e.target.tagName==="BUTTON")return;const c=P_.coach[coachStep];if(c&&c.btn&&!c.target)showCoach(coachStep+1)});
 
 /* ----- démarrage -----
@@ -2917,7 +3012,7 @@ const HM=/^(?:m(\d+))?-?(prep|sol|run|end|badge|award)?$/.exec(HASH)||[];
 const startK=HM[1]?clamp(+HM[1]-1,0,PM.length-1):0;
 resize();loadMission(startK);sortOrder();setPhase("title");
 if(HASH&&(HM[1]||HM[2])){$("title").hidden=true;setPhase("prep");const mode=HM[2]||"prep";
-  if(mode!=="prep"){applySolution();if(mode==="run"){launch();acc=60}if(mode==="end"||mode==="badge"||mode==="award"){launch();while(st.t<DAYS*144)stepSim();peakSoFar=st.m.peak;finish();if(mode==="badge")openShare(PM[startK].badge?PM[startK].key:BORDER.find(id=>PROG.bdg[id]))}}}
+  if(mode!=="prep"){applySolution();if(mode==="run"){launch();acc=60}if(mode==="end"||mode==="badge"||mode==="award"){launch();while(st.t<DAYS*144){stepSim();if(P_.live)liveStep()}peakSoFar=st.m.peak;finish();if(mode==="badge")openShare(PM[startK].badge?PM[startK].key:BORDER.find(id=>PROG.bdg[id]))}}}
 requestAnimationFrame(frame);
 })();
 </script>
