@@ -1,0 +1,47 @@
+Categories:
+  - Educational Game
+  - Science & Education
+License: MIT
+AuthorName: Hagrou
+WebSite: https://hagrou.github.io/education-goutte-a-goutte/
+SourceCode: https://github.com/Hagrou/education-goutte-a-goutte
+IssueTracker: https://github.com/Hagrou/education-goutte-a-goutte/issues
+Changelog: https://github.com/Hagrou/education-goutte-a-goutte/blob/HEAD/CHANGELOG.md
+
+AutoName: Goutte à goutte
+
+RepoType: git
+Repo: https://github.com/Hagrou/education-goutte-a-goutte.git
+
+Builds:
+  - versionName: 2.0.0
+    versionCode: 1
+    commit: v2.0.0
+    subdir: app/android/app
+    sudo:
+      - apt-get update
+      - apt-get install -y openjdk-21-jdk-headless python3
+      - update-java-alternatives -a
+      - curl -Lo /tmp/node.tar.xz https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz
+      - echo "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17  /tmp/node.tar.xz"
+        | sha256sum -c -
+      - tar -xJf /tmp/node.tar.xz --strip-components=1 -C /usr/local
+    init: cd ../.. && npm ci --ignore-scripts
+    gradle:
+      - yes
+    build:
+      - cd ../../..
+      - python3 sources/build.py
+      - mkdir -p app/www/en
+      - cp docs/index.html app/www/index.html
+      - cp docs/en/index.html app/www/en/index.html
+      - cd app
+      - npx cap sync android
+      - printf 'gagVersionCode=%s\ngagVersionName=%s\n' $$VERCODE$$ $$VERSION$$ >>
+        android/gradle.properties
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9.]+$
+UpdateCheckData: Makefile|BUILD\s*\?=\s*(\d+)|.|VERSION\s*\?=\s*([\d.]+)
+CurrentVersion: 2.0.0
+CurrentVersionCode: 1

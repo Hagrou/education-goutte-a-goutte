@@ -127,7 +127,7 @@ Les bancs de test du moteur (`sources/test.js`, `soltest.js`, `mdtest.js`, `bila
 
 **Applis Android** : `make apk` (APK à installer à la main), `make aab` (paquet pour le Play Store), `make twa` (appli qui ouvre le site), `make all` pour tout ; les fichiers arrivent dans `dist/`. Il faut seulement Podman (ou Docker, avec `make ENGINE=docker …`) : tout l'outillage est dans un conteneur, construit au premier lancement. La signature utilise une clé gardée hors du dépôt, décrite par `~/.android-keys/goutte-a-goutte.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) ; `make debug` produit un APK de test sans clé. À chaque mise à jour publiée : `make VERSION=2.0.1 BUILD=2 aab` (`BUILD` doit toujours augmenter).
 
-**Magasins d'applis** : la politique de confidentialité, demandée par le Play Store, est publiée à [`…/confidentialite.html`](https://hagrou.github.io/education-goutte-a-goutte/confidentialite.html) (anglais : [`…/en/confidentialite.html`](https://hagrou.github.io/education-goutte-a-goutte/en/confidentialite.html)) ; elle vient de `sources/confidentialite/`. Les textes et captures des fiches F-Droid et IzzyOnDroid sont dans `fastlane/metadata/android/` : à chaque version, ajouter `changelogs/<BUILD>.txt` en français et en anglais, puis poser un tag Git (`v2.0.1`).
+**Magasins d'applis** : la politique de confidentialité, demandée par le Play Store, est publiée à [`…/confidentialite.html`](https://hagrou.github.io/education-goutte-a-goutte/confidentialite.html) (anglais : [`…/en/confidentialite.html`](https://hagrou.github.io/education-goutte-a-goutte/en/confidentialite.html)) ; elle vient de `sources/confidentialite/`. Les textes et captures des fiches F-Droid et IzzyOnDroid sont dans `fastlane/metadata/android/` : à chaque version, ajouter `changelogs/<BUILD>.txt` en français et en anglais, puis poser un tag Git (`v2.0.1`). F-Droid lit la version dans les valeurs par défaut du `Makefile` (`VERSION ?=`, `BUILD ?=`) au moment du tag : les changer et les commiter avant de poser le tag. La recette de compilation pour F-Droid, à proposer au dépôt [fdroiddata](https://gitlab.com/fdroid/fdroiddata) sous `metadata/`, est dans `fdroid/`.
 
 ## Fichiers
 
@@ -145,6 +145,7 @@ Les bancs de test du moteur (`sources/test.js`, `soltest.js`, `mdtest.js`, `bila
 | `sources/test.js`, `soltest.js`, `mdtest.js`, `bilan.js` | Bancs de test hors écran : stratégies par mission, solutions, mission 9, bilan de masse |
 | `fiches/` | Fiches enseignants en Markdown, en français (`fr/`) et en anglais (`en/`) |
 | `fastlane/metadata/android/` | Fiche de l'appli pour F-Droid et IzzyOnDroid : titre, descriptions, nouveautés par version, icône, captures |
+| `fdroid/` | Recette de compilation pour F-Droid (copie de référence du fichier proposé à fdroiddata) et marche à suivre pour publier (`LISEZMOI.md`) |
 | `captures/` | Captures d'écran pour ce document |
 | `app/` | Appli Android autonome (Capacitor) : le jeu y est embarqué |
 | `twa/` | Appli Android « web » (TWA, Bubblewrap) : elle ouvre le site |

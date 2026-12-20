@@ -127,7 +127,7 @@ The engine test benches (`sources/test.js`, `soltest.js`, `mdtest.js`, `bilan.js
 
 **Android apps**: `make apk` (APK to install by hand), `make aab` (Play Store bundle), `make twa` (app that opens the website), `make all` for everything; files land in `dist/`. Only Podman is needed (or Docker, with `make ENGINE=docker …`): all the tooling lives in a container, built on first run. Signing uses a key kept outside the repository, described by `~/.android-keys/goutte-a-goutte.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`); `make debug` builds an unsigned test APK. For each published update: `make VERSION=2.0.1 BUILD=2 aab` (`BUILD` must always increase).
 
-**App stores**: the privacy policy, required by the Play Store, is published at [`…/en/confidentialite.html`](https://hagrou.github.io/education-goutte-a-goutte/en/confidentialite.html) (French: [`…/confidentialite.html`](https://hagrou.github.io/education-goutte-a-goutte/confidentialite.html)); it comes from `sources/confidentialite/`. The texts and screenshots for the F-Droid and IzzyOnDroid listings are in `fastlane/metadata/android/`: for each release, add `changelogs/<BUILD>.txt` in English and French, then push a Git tag (`v2.0.1`).
+**App stores**: the privacy policy, required by the Play Store, is published at [`…/en/confidentialite.html`](https://hagrou.github.io/education-goutte-a-goutte/en/confidentialite.html) (French: [`…/confidentialite.html`](https://hagrou.github.io/education-goutte-a-goutte/confidentialite.html)); it comes from `sources/confidentialite/`. The texts and screenshots for the F-Droid and IzzyOnDroid listings are in `fastlane/metadata/android/`: for each release, add `changelogs/<BUILD>.txt` in English and French, then push a Git tag (`v2.0.1`). F-Droid reads the version from the `Makefile` defaults (`VERSION ?=`, `BUILD ?=`) at the tagged commit: change and commit them before tagging. The F-Droid build recipe, to submit to the [fdroiddata](https://gitlab.com/fdroid/fdroiddata) repository under `metadata/`, is in `fdroid/`.
 
 ## Files
 
@@ -145,6 +145,7 @@ The engine test benches (`sources/test.js`, `soltest.js`, `mdtest.js`, `bilan.js
 | `sources/test.js`, `soltest.js`, `mdtest.js`, `bilan.js` | Off-screen test benches: strategies per mission, solutions, mission 9, mass balance |
 | `fiches/` | Teacher's notes in Markdown, in French (`fr/`) and English (`en/`) |
 | `fastlane/metadata/android/` | App listing for F-Droid and IzzyOnDroid: title, descriptions, per-version changes, icon, screenshots |
+| `fdroid/` | F-Droid build recipe (reference copy of the file submitted to fdroiddata) and publishing steps (`LISEZMOI.md`, in French) |
 | `captures/` | Screenshots for this document |
 | `app/` | Standalone Android app (Capacitor): the game is embedded in it |
 | `twa/` | “Web” Android app (TWA, Bubblewrap): it opens the website |
