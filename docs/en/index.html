@@ -84,6 +84,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .notif .nm{font-weight:700;font-size:14px;display:flex;gap:6px;align-items:baseline}
 .notif .nm small{font-weight:400;color:var(--muted);font-size:11px}
 .notif .tx{font-size:14.5px;line-height:1.3}
+.notif{position:relative}.notif .x{position:absolute;top:4px;right:4px;width:26px;height:26px;padding:0;border-radius:50%;background:#eef1ff;color:var(--muted);font-size:14px;line-height:26px;box-shadow:none}
+.notif.keep .nm{padding-right:28px}
 .notif .act{margin-top:6px;font-size:14px;padding:6px 12px;border-radius:12px;background:var(--yellow);box-shadow:0 3px 0 #d49b00}
 @keyframes nin{from{transform:translateX(120%) scale(.9);opacity:0}}
 @keyframes nout{to{transform:translateX(120%);opacity:0}}
@@ -306,6 +308,7 @@ button.pill.mission{cursor:pointer}
   #view{right:calc(6px + var(--sr));bottom:calc(6px + var(--sb));gap:4px}
   #feed{top:calc(46px + var(--st));right:calc(48px + var(--sr));bottom:calc(var(--dh,64px) + 14px + var(--sb));width:210px;gap:6px;overflow:hidden}
   .notif{padding:6px 8px;gap:6px;border-radius:14px;flex:none}.notif .av{width:26px;height:26px;font-size:15px}
+  .notif .x{width:22px;height:22px;line-height:22px;font-size:12px;top:3px;right:3px}
   .notif .nm{font-size:11.5px}.notif .nm small{display:none}.notif .tx{font-size:12px;line-height:1.25}.notif .act{font-size:12px;padding:4px 8px}
   .panel{padding:16px 18px}.panel>.prow{bottom:-16px;margin:10px -18px -16px;padding:10px 18px 12px}.panel h2{font-size:26px}.panel p{font-size:15px}
   .logo{font-size:56px}.tag{font-size:17px;margin:8px 0 14px}
@@ -2182,6 +2185,7 @@ function loadMission(k){
   for(let i=0;i<N;i++)Cd[i]=0;
   computeDN();geometry();for(let i=0;i<N;i++){Wd[i]=W[i];born[i]=-9}
   if(P_.kaiju){BUDGET=1e9;kaijuReset()}   // tout est gratuit : la carte bleue de la mairie
+  $("feed").querySelectorAll(".keep").forEach(e=>e.remove());
   spent=0;painted=0;hintLvl=0;stats={forest:0,prairie:0,highForest:0,hedge:0,meanderTown:0,wetland:0,townRiver:0};said.clear();runOnce.clear();
   tool=P_.tools[0];peakSoFar=0;tracers.length=0;
   buildTools();buildGoals();buildBrief();
@@ -2613,7 +2617,7 @@ function applySolution(){if(!canEdit())return;resetMap();
   if(P_.sol)P_.sol();else M.sol.apply(solOps((i,H)=>placeDam(i,H,true)));
   const ch=[];for(let i=0;i<N;i++)if(cov[i]!==cov0[i]||fr[i]!==fr0[i])ch.push(i);ch.sort((a,b)=>h[a]-h[b]);
   ch.forEach((i,k)=>born[i]=HASH?-9:now+k*0.006);dams.forEach(d=>d.line.forEach(j=>born[j]=HASH?-9:now));spent=tally();Snd.whoosh();ui();
-  setTimeout(()=>notify("prof",P_.solMsg),600)}
+  setTimeout(()=>notify("prof",P_.solMsg,{keep:true}),600)}
 
 /* =====================================================================
    NOTIFICATIONS DES HABITANTS
@@ -2625,9 +2629,13 @@ function notify(who,text,opt={}){
   el.innerHTML=`<div class="av">${av}</div><div><div class="nm">${nm}<small>just now</small></div><div class="tx"></div></div>`;
   el.querySelector(".tx").textContent=text;
   if(opt.action){const b=document.createElement("button");b.className="act";b.textContent=opt.action;b.onclick=()=>{opt.onAction();close()};el.querySelector(".tx").after(b)}
-  const feed=$("feed");feed.prepend(el);while(feed.children.length>4)feed.lastChild.remove();Snd.ding();
+  // opt.keep : reste affichée jusqu'au clic sur la croix (indices : chacun lit à son rythme)
+  if(opt.keep){el.classList.add("keep");const x=document.createElement("button");x.className="x";x.textContent="✕";x.title=x.ariaLabel="Close";x.onclick=close;el.append(x)}
+  const feed=$("feed");feed.prepend(el);
+  for(let k=feed.children.length-1;feed.children.length>4&&k>=0;k--){const c=feed.children[k];if(!c.classList.contains("keep")||feed.querySelectorAll(".keep").length>2)c.remove()}
+  Snd.ding();
   function close(){if(!el.isConnected)return;el.classList.add("out");setTimeout(()=>el.remove(),300)}
-  setTimeout(close,opt.long?14000:7000);el.addEventListener("click",e=>{if(e.target.tagName!=="BUTTON")close()});
+  if(!opt.keep){setTimeout(close,opt.long?14000:7000);el.addEventListener("click",e=>{if(e.target.tagName!=="BUTTON")close()})}
 }
 const said=new Set(),runOnce=new Set();
 function sayOnce(key,who,text,opt){if(said.has(key))return;said.add(key);notify(who,text,opt)}
@@ -2681,8 +2689,8 @@ function pickLine(key,vars){
 }
 function sayPool(key,vars,once=true){if(once&&runOnce.has("pool:"+key))return;runOnce.add("pool:"+key);const l=pickLine(key,vars);if(l)notify(l[0],l[1])}
 function hint(){const H=P_.hints;
-  if(hintLvl<H.length)notify("prof",H[hintLvl]);
-  else notify("prof","Want me to show you a solution that works?",{action:"👀 Show me",onAction:applySolution,long:true});
+  if(hintLvl<H.length)notify("prof",H[hintLvl],{keep:true});
+  else notify("prof","Want me to show you a solution that works?",{action:"👀 Show me",onAction:applySolution,keep:true});
   hintLvl++}
 function runTalk(){
   const t=st.t,m=st.m,q=st.qNow,ref=base.peak,pk=P_.goals.find(G=>G.g==="peak"),tgt=pk?1-pk.k:1;
