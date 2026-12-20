@@ -1,6 +1,6 @@
 # Licence du contenu pédagogique
 
-Copyright (c) 2026 [Votre nom]
+Copyright (c) 2026 Hagrou
 
 Le contenu pédagogique de « Goutte à goutte – Comprendre le cycle de l'eau en aménageant un territoire » est mis à disposition selon les termes de la licence **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
 
@@ -29,7 +29,7 @@ Le code source (HTML, CSS, JavaScript, Python) relève de la licence MIT, dans l
 
 Exemple de crédit :
 
-> D'après « Goutte à goutte » de [Votre nom], sous licence CC BY 4.0 — https://github.com/[compte]/goutte-a-goutte
+> D'après « Goutte à goutte » de Hagrou, sous licence CC BY 4.0 — https://github.com/Hagrou/education-goutte-a-goutte
 
 ## Contenus de tiers
 
