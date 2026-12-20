@@ -1,3 +1,5 @@
+![Goutte à goutte : bannière du jeu](fastlane/metadata/android/fr-FR/images/featureGraphic.png)
+
 # Goutte à goutte
 
 *Une vallée, beaucoup trop de pluie, et toi au milieu : un jeu sur le chemin de l'eau.*
@@ -146,7 +148,7 @@ Les bancs de test du moteur (`sources/test.js`, `soltest.js`, `mdtest.js`, `bila
 | `sources/test.js`, `soltest.js`, `mdtest.js`, `bilan.js` | Bancs de test hors écran : stratégies par mission, solutions, mission 9, bilan de masse |
 | `fiches/` | Fiches enseignants en Markdown, en français (`fr/`) et en anglais (`en/`) |
 | `fastlane/metadata/android/` | Fiche de l'appli pour F-Droid et IzzyOnDroid : titre, descriptions, nouveautés par version, icône, bannière, captures. Textes et images servent aussi pour le Play Store |
-| `fdroid/` | Recette de compilation pour F-Droid (copie de référence du fichier proposé à fdroiddata) et marche à suivre pour publier (`LISEZMOI.md`) |
+| `fdroid/` | Recette de compilation pour F-Droid (copie de référence du fichier proposé à fdroiddata), texte de la demande d'inclusion (`merge-request.md`) et marche à suivre pour publier (`LISEZMOI.md`) |
 | `captures/` | Captures d'écran pour ce document |
 | `app/` | Appli Android autonome (Capacitor) : le jeu y est embarqué |
 | `twa/` | Appli Android « web » (TWA, Bubblewrap) : elle ouvre le site |
@@ -157,6 +159,13 @@ Les bancs de test du moteur (`sources/test.js`, `soltest.js`, `mdtest.js`, `bila
 ## Versions
 
 La version actuelle est la **2.0** : voir le [journal des versions](CHANGELOG.md). La version 1.0, avec son interface d'origine, son bac à sable et sa documentation détaillée de la démarche, reste disponible avec le tag [`1.0`](https://github.com/Hagrou/education-goutte-a-goutte/tree/1.0).
+
+## Soutenir le projet
+
+Goutte à goutte est gratuit, sans publicité et sans collecte de données. Si le jeu vous est utile, en classe ou ailleurs, vous pouvez soutenir son développement :
+
+- [GitHub Sponsors](https://github.com/sponsors/Hagrou)
+- [Liberapay](https://liberapay.com/Hagrou)
 
 ## Licence
 

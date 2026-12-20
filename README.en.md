@@ -1,3 +1,5 @@
+![Drop by Drop: game banner](fastlane/metadata/android/en-US/images/featureGraphic.png)
+
 # Drop by Drop
 
 *A valley, way too much rain, and you in the middle: a game about the path of water.*
@@ -146,7 +148,7 @@ The engine test benches (`sources/test.js`, `soltest.js`, `mdtest.js`, `bilan.js
 | `sources/test.js`, `soltest.js`, `mdtest.js`, `bilan.js` | Off-screen test benches: strategies per mission, solutions, mission 9, mass balance |
 | `fiches/` | Teacher's notes in Markdown, in French (`fr/`) and English (`en/`) |
 | `fastlane/metadata/android/` | App listing for F-Droid and IzzyOnDroid: title, descriptions, per-version changes, icon, banner, screenshots. Texts and images also serve for the Play Store |
-| `fdroid/` | F-Droid build recipe (reference copy of the file submitted to fdroiddata) and publishing steps (`LISEZMOI.md`, in French) |
+| `fdroid/` | F-Droid build recipe (reference copy of the file submitted to fdroiddata), inclusion request text (`merge-request.md`) and publishing steps (`LISEZMOI.md`, in French) |
 | `captures/` | Screenshots for this document |
 | `app/` | Standalone Android app (Capacitor): the game is embedded in it |
 | `twa/` | “Web” Android app (TWA, Bubblewrap): it opens the website |
@@ -157,6 +159,13 @@ The engine test benches (`sources/test.js`, `soltest.js`, `mdtest.js`, `bilan.js
 ## Versions
 
 The current version is **2.0**: see the [version history](CHANGELOG.md) (in French). Version 1.0, with its original interface, sandbox and detailed account of how it was built, remains available under the [`1.0`](https://github.com/Hagrou/education-goutte-a-goutte/tree/1.0) tag.
+
+## Supporting the project
+
+Drop by Drop is free, with no ads and no data collection. If you find the game useful, in class or elsewhere, you can support its development:
+
+- [GitHub Sponsors](https://github.com/sponsors/Hagrou)
+- [Liberapay](https://liberapay.com/Hagrou)
 
 ## Licence
 
