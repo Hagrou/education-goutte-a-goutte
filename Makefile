@@ -72,7 +72,6 @@ shell:
 else
 # ---------- dans le conteneur ----------
 GRADLE = cd app/android && GAG_SIGNING="$(SIGNING)" ./gradlew --quiet -PgagVersionCode=$(BUILD) -PgagVersionName=$(VERSION)
-prop   = $(shell sed -n 's/^$(1)=//p' "$(SIGNING)")
 
 signing-check:
 	@test -f "$(SIGNING)" || { echo "Clé de signature introuvable : $(SIGNING) (voir README)"; exit 1; }
@@ -110,8 +109,9 @@ twa: signing-check docs/index.html | $(DIST)
 	python3 -c "import json;p='twa/twa-manifest.json';d=json.load(open(p));d['appVersionName']='$(VERSION)';d['appVersionCode']=$(BUILD);open(p,'w').write(json.dumps(d,indent=2,ensure_ascii=False)+'\n')"
 	python3 -m http.server 8765 --bind 127.0.0.1 --directory docs >/dev/null 2>&1 & srv=$$!; sleep 1; \
 	(cd twa && bubblewrap update --skipVersionUpgrade </dev/null); s=$$?; kill $$srv; exit $$s
-	cd twa && BUBBLEWRAP_KEYSTORE_PASSWORD='$(call prop,storePassword)' BUBBLEWRAP_KEY_PASSWORD='$(call prop,keyPassword)' \
-	  bubblewrap build --skipPwaValidation </dev/null
+	@echo "cd twa && bubblewrap build   (mots de passe lus dans $(SIGNING), non affichés)"
+	@sp=$$(sed -n 's/^storePassword=//p' "$(SIGNING)"); kp=$$(sed -n 's/^keyPassword=//p' "$(SIGNING)"); \
+	  cd twa && BUBBLEWRAP_KEYSTORE_PASSWORD="$$sp" BUBBLEWRAP_KEY_PASSWORD="$$kp" bubblewrap build --skipPwaValidation </dev/null
 	cp twa/app-release-signed.apk $(DIST)/$(NAME)-web.apk
 	cp twa/app-release-bundle.aab $(DIST)/$(NAME)-web.aab
 	@echo "→ $(DIST)/$(NAME)-web.apk et .aab"

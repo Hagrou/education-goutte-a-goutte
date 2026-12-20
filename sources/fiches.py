@@ -11,10 +11,19 @@ import html, json, pathlib, re
 here = pathlib.Path(__file__).resolve().parents[1] / "fiches"   # dossier fiches/ à la racine du dépôt
 NAME = re.compile(r"^\d\d-.*\.md$")
 
+SAFE_URL = re.compile(r"^(https?:|mailto:|#|[^:]*$)", re.I)   # pas de javascript:, data:…
+
+def link(m):
+    """Un lien [texte](adresse) ; une adresse refusée laisse le texte seul (le texte est déjà échappé)."""
+    url = m[2]
+    if not SAFE_URL.match(url):
+        return m[1]
+    return f'<a href="{url.replace(chr(34), "&quot;")}" target="_blank" rel="noopener">{m[1]}</a>'
+
 def inline(s):
     """Gras, italique, liens et exposants d'une ligne de texte (le HTML écrit à la main est affiché tel quel)."""
     s = html.escape(s, quote=False)
-    s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m[2]}" target="_blank" rel="noopener">{m[1]}</a>', s)
+    s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<i>\1</i>", s)
     s = re.sub(r"\^(\w+)\^", r"<sup>\1</sup>", s)
