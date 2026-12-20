@@ -1,0 +1,84 @@
+---
+titre: Mission 4 · Sol saturé
+emoji: 💦
+mission: m4
+resume: Une éponge pleine ne boit plus : stocker l'eau avec un barrage
+---
+
+# Mission 4 · Sol saturé 💦
+
+| Durée | Notion | Outils du jeu |
+|---|---|---|
+| 30 à 45 min | Un sol plein d'eau ne peut plus rien boire ; un barrage stocke la crue | 🧱 barrage (selon sa hauteur), 🌲 forêt, 🌿 prairie, 🪷 zone humide, 🧽 gomme |
+
+## La mission
+
+Il pleut sans arrêt depuis 30 heures. Les sols sont gorgés d'eau, comme une éponge déjà pleine : même la forêt ne peut plus rien boire. Et maintenant, un orage de 110 mm arrive.
+
+Cette fois, planter ne suffit pas. Il faut **stocker l'eau** le temps que la vague passe. Nouvel outil : **le barrage**. On clique dans le creux de la vallée, et il se construit d'un versant à l'autre. Le bouton 📏 change sa hauteur : 2, 4 ou 6 mètres.
+
+Pour réussir, avec 320 pièces :
+- aucune maison les pieds dans l'eau ;
+- faire baisser la vague d'au moins 15 %.
+
+Une jauge « Sol rempli » montre combien le sol est plein.
+
+## Ce que les élèves vont découvrir
+
+- Le sol est comme une éponge : quand il est **plein**, il ne peut plus boire, et presque toute la pluie ruisselle, même sous une forêt.
+- Il faut alors **de la place pour stocker l'eau** : un barrage retient la vague le temps qu'elle passe.
+- Un barrage a aussi des inconvénients : derrière lui, l'eau **noie les terres** (champs, prés).
+
+## Avant de jouer (10 min)
+
+**Une petite expérience** : prenez deux éponges identiques. Laissez la première sèche, trempez la seconde dans l'eau sans l'essorer. Posez-les sur une assiette et versez sur chacune un demi-verre d'eau. Que se passe-t-il ? L'éponge déjà mouillée laisse tout couler.
+
+**Question pour lancer la séance** :
+> « Après plusieurs jours de pluie, pourquoi un orage fait-il plus de dégâts ? »
+
+## Pendant le jeu (15 à 25 min)
+
+**Ce qu'on peut leur demander d'observer** :
+- La jauge « Sol rempli » pendant la pluie : à combien monte-t-elle ?
+- Derrière le barrage, le lac (la retenue) qui se remplit pendant l'orage, puis se vide doucement.
+- Les champs qui se retrouvent sous l'eau derrière le barrage.
+
+**Les erreurs les plus fréquentes** :
+- **Planter des forêts comme dans la mission 1.** Le sol est déjà plein : ça ne suffit pas.
+- **Mettre le barrage tout en haut de la vallée.** Il ne retient que l'eau qui vient d'au-dessus de lui : toute la pluie tombée plus bas passe quand même. Il faut le placer **juste au-dessus de la ville**.
+- **Faire un barrage trop petit.** 2 mètres, c'est trop peu pour retenir la vague.
+
+**Si un groupe bloque** : le bouton « 💡 Indice » donne deux conseils, puis propose une solution : un barrage de 4 m juste au-dessus des premières maisons, pour 65 pièces.
+
+## Après le jeu : la mise en commun (10 min)
+
+| Question à poser | Ce qu'on attend |
+|---|---|
+| Pourquoi planter ne suffisait-il pas cette fois ? | Le sol était déjà plein d'eau : il ne pouvait plus rien boire. |
+| Comment le barrage protège-t-il la ville ? | Il retient l'eau de la crue dans un lac, puis la laisse partir doucement. |
+| Où fallait-il le placer ? | Juste au-dessus de la ville, pour retenir l'eau de presque toute la vallée. |
+| Le barrage a-t-il des inconvénients ? | Il noie les terres derrière lui. Il coûte cher. Il ne protège que ce qui est en dessous de lui. |
+
+## Idées reçues à discuter
+
+- *« Avec une forêt, on est protégé de toutes les crues. »* Pas quand le sol est déjà plein d'eau, après de longues pluies.
+- *« Un barrage règle tous les problèmes. »* Il protège ce qui est en aval (en dessous), mais il noie des terres, et il peut gêner les poissons et la rivière.
+
+## Dans la vraie vie
+
+Pour protéger les villes, on construit des **bassins de rétention** (de grands creux qui se remplissent pendant les orages) et parfois des barrages qui ne servent qu'à retenir les crues. Les crues les plus graves arrivent souvent après plusieurs jours de pluie, quand les sols sont déjà pleins.
+
+## À retenir (trace écrite)
+
+> **Quand le sol est plein**
+> Le sol boit la pluie comme une éponge. Mais quand il est **plein d'eau** (on dit **saturé**), il ne peut plus en boire : toute la pluie **ruisselle**.
+> Pour protéger la ville, on peut alors **stocker l'eau** derrière un **barrage** ou dans un bassin, le temps que la crue passe.
+> Mais un barrage noie les terres qui sont derrière lui.
+
+Pourquoi le barrage doit-il être placé juste au-dessus de la ville, et pas tout en haut de la vallée ?
+
+___
+
+## Pour aller plus loin
+
+- **Mission 5 « Opération eau propre » 🚰** : l'eau ne fait pas que déborder, elle transporte aussi de la terre et des engrais.

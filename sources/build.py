@@ -4,6 +4,7 @@
 - prototype ados    : sources/sim.js + sources/proto/template.html -> ../proto/index.html
   et sa version anglaise -> ../proto/en/index.html : mêmes fichiers, textes remplacés par
   sources/proto/en.json (voir sources/proto/i18n.py ; un texte pas encore traduit reste en français).
+  Les fiches enseignants (Markdown, fiches/) y sont intégrées par sources/proto/fiches.py.
   C'est aussi une appli installable (PWA) : manifeste, service worker pour jouer hors ligne,
   police Fredoka embarquée (licence OFL, sources/fonts/OFL.txt). Les icônes viennent de sources/proto/icon.py.
 """
@@ -99,6 +100,9 @@ def build(src_dir, out_path, lang, sim_dir=None, app=False, root_rel=""):
         template = template.replace('const LANG="fr"', f'const LANG="{lang}"')
         if missing:
             print(f"  {len(missing)} texte(s) pas encore traduit(s), laissés en français (python3 sources/proto/i18n.py todo)")
+    if "/*FICHES*/" in template:   # fiches enseignants (fiches/), après la traduction
+        import fiches
+        template = fiches.inject(template, lang)
     extra = APP_HEAD.format(root=root_rel, **APP_TEXT[lang]) if app else ""
     html = HEAD.format(lang=lang, extra=extra) + template.replace("/*SIM*/", sim) + "\n</body>\n</html>\n"
     out_path.write_text(html, encoding="utf-8")

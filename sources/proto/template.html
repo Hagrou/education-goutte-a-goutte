@@ -250,8 +250,8 @@ button.pill.mission{cursor:pointer}
   .olist li{font-size:15px;padding:6px 10px}
   .logo{font-size:52px}.tag{font-size:18px;margin:10px 16px 18px}
 }
-#bInstall,#bLang{margin-top:12px;font-size:15px;padding:8px 16px}
-.trow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#bInstall,#bLang,#bProf{margin-top:12px;font-size:15px;padding:8px 16px}
+.trow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
 /* les boutons d'une fenêtre restent toujours visibles, même si son texte défile */
 .panel>.prow{position:sticky;bottom:-26px;margin:14px -28px -26px;padding:12px 28px 18px;background:linear-gradient(rgba(255,255,255,0),#fff 14px);z-index:1}
 /* petits écrans, ou texte agrandi dans les réglages du téléphone */
@@ -318,6 +318,40 @@ button.pill.mission{cursor:pointer}
 #rotate p{font-size:17px;margin:0 0 18px;font-weight:500}
 @keyframes turn{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 @media (orientation:portrait) and (max-width:600px) and (pointer:coarse){#rotate{display:grid}}
+/* espace enseignant : fiches lisibles et imprimables */
+.panel.prof{max-width:min(760px,94vw);width:760px}
+.prof .pintro{color:var(--muted);margin:0 0 4px}
+.prof .mcard .mn{background:#f3f5ff;font-size:22px;width:38px;height:38px}
+.prof .mcard .mt small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.pdemo{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--muted);margin-top:6px;cursor:pointer}
+.pdemo input{flex:none;width:20px;height:20px;accent-color:var(--purple)}
+.fiche{-webkit-user-select:text;user-select:text;font-size:16px;line-height:1.45}
+.fiche h1{font-size:30px;margin:0 0 12px;line-height:1.1}
+.fiche h2{font-size:21px;margin:20px 0 6px;color:var(--purple)}
+.fiche h3{font-size:17px;margin:14px 0 4px}
+.fiche p{margin:6px 0}
+.fiche ul,.fiche ol{margin:6px 0;padding-left:24px}
+.fiche li{margin:3px 0}
+.fiche table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+.fiche th,.fiche td{border:1px solid #d6dbf0;padding:6px 9px;text-align:left;vertical-align:top}
+.fiche th{background:#f3f5ff}
+.fiche .box{background:#fff7d6;border-left:5px solid var(--yellow);border-radius:10px;padding:8px 14px;margin:10px 0}
+.fiche hr{border:0;border-top:2px dashed #d6dbf0;margin:16px 0}
+.fiche .lines{height:96px;background:repeating-linear-gradient(transparent 0 31px,#b9c0dc 31px 32px);margin:8px 0}
+.fiche a{color:var(--purple)}
+@media print{
+  @page{margin:14mm}
+  html,body{background:#fff!important;height:auto!important;overflow:visible!important}
+  body>*:not(#prof){display:none!important}
+  #prof{position:static;display:block;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;animation:none;overflow:visible}
+  #prof .panel{max-width:none;width:auto;max-height:none;overflow:visible;box-shadow:none;border-radius:0;padding:0;animation:none}
+  #profHome,#prof .prow{display:none!important}
+  .fiche{font:11.5pt/1.4 system-ui,sans-serif;color:#000}
+  .fiche h1{font-size:20pt}.fiche h2{font-size:14pt;color:#000;break-after:avoid}
+  .fiche table,.fiche .box,.fiche li,.fiche .lines{break-inside:avoid}
+  .fiche th{background:#eee}.fiche .box{background:none;border:1.5px solid #000;border-left-width:5px}
+  .fiche a{color:#000}
+}
 </style>
 
 <canvas id="gl"></canvas>
@@ -379,7 +413,7 @@ button.pill.mission{cursor:pointer}
     <div class="tag">Une vallée. Beaucoup trop de pluie. Et toi au milieu.</div>
     <button class="btn big" id="bPlay">▶ Jouer</button>
     <div class="small">🎧 Avec le son, c'est mieux</div>
-    <div class="trow"><button class="btn" id="bInstall" hidden>📲 Installer l'appli</button><button class="btn" id="bLang" title="Play in English">🇬🇧 English</button></div>
+    <div class="trow"><button class="btn" id="bInstall" hidden>📲 Installer l'appli</button><button class="btn" id="bLang" title="Play in English">🇬🇧 English</button><button class="btn" id="bProf" title="Fiches pour utiliser le jeu en classe">🎓 Enseignants</button></div>
   </div>
 </div>
 
@@ -421,7 +455,26 @@ button.pill.mission{cursor:pointer}
     <div class="kicker">Goutte à goutte</div>
     <h2>Missions 🗺️</h2>
     <div class="mlist" id="mlist"></div>
-    <div class="prow"><button class="btn badge" id="bCase">🏅 Mes badges</button><button class="btn" id="bMClose">Fermer</button></div>
+    <div class="prow"><button class="btn" id="bMProf" title="Fiches pour utiliser le jeu en classe">🎓 Enseignants</button><button class="btn badge" id="bCase">🏅 Mes badges</button><button class="btn" id="bMClose">Fermer</button></div>
+  </div>
+</div>
+
+<div id="prof" class="overlay" hidden>
+  <div class="panel prof">
+    <div id="profHome">
+      <div class="kicker">Goutte à goutte</div>
+      <h2>Espace enseignant 🎓</h2>
+      <p class="pintro">Des fiches pour utiliser le jeu en classe, en CM2 et en sixième. Chacune s'imprime ou s'enregistre en PDF.</p>
+      <div class="mlist" id="profCards"></div>
+      <label class="pdemo"><input type="checkbox" id="profDemo"> 🔓 Débloquer toutes les missions, le temps de la séance (rien n'est enregistré)</label>
+    </div>
+    <article class="fiche" id="profDoc" hidden></article>
+    <div class="prow">
+      <button class="btn" id="bProfBack" hidden>◀ Toutes les fiches</button>
+      <button class="btn" id="bProfPrint" hidden>🖨️ Imprimer</button>
+      <button class="btn big" id="bProfGo" hidden>▶ Lancer la mission</button>
+      <button class="btn" id="bProfClose">Fermer</button>
+    </div>
   </div>
 </div>
 
@@ -1731,7 +1784,8 @@ function liveStep(){dmg+=countWet();
     wetNow[i]=w}}
 const PROG=LS.get("gag-proto",{});
 try{localStorage.removeItem("gag-proto-m1")}catch(e){}   // ancienne clé de la mission 1, plus utilisée
-const unlocked=k=>{if(PM[k].secret)return !!PROG.secret;if(PROG.cheat)return true;const req=PM[k].after||(k?PM[k-1].key:null);return !req||!!(PROG[req]&&PROG[req].won)};   // after : mission à réussir avant (sinon la précédente)
+let DEMO=false;   // case « Débloquer toutes les missions » de l'espace enseignant : jamais enregistrée
+const unlocked=k=>{if(PM[k].secret)return !!PROG.secret;if(PROG.cheat||DEMO)return true;const req=PM[k].after||(k?PM[k-1].key:null);return !req||!!(PROG[req]&&PROG[req].won)};   // after : mission à réussir avant (sinon la précédente)
 
 function loadMission(k){
   P_=PM[k];M=MISSIONS[P_.mi];BUDGET=M.budget;DAYS=M.script.days;
@@ -2743,14 +2797,42 @@ function cheat(){const inp=$("cheatIn"),c=inp.value.normalize("NFD").replace(/[^
 $("bCheatOk").onclick=cheat;$("bCheatX").onclick=()=>{Snd.click();$("cheat").hidden=true};
 $("cheatIn").addEventListener("keydown",e=>{if(e.key==="Enter")cheat()});
 
+/* ----- espace enseignant : les fiches viennent de fiches/ (Markdown), mises là par build.py ----- */
+const FICHES=/*FICHES*/[];
+let profF=null;
+function openProf(id){
+  $("profCards").innerHTML=FICHES.map((f,j)=>`<button class="mcard" data-j="${j}"><span class="mn">${f.emoji}</span><span class="mt">${f.titre}${f.resume?"<small>"+f.resume+"</small>":""}</span></button>`).join("");
+  for(const b of $("profCards").querySelectorAll("button"))b.onclick=()=>{Snd.click();showFiche(FICHES[+b.dataset.j])};
+  $("profDemo").checked=DEMO;
+  for(const o of ["title","missions"])$(o).hidden=true;
+  $("prof").hidden=false;
+  showFiche(FICHES.find(f=>f.id===id)||null)}
+function showFiche(f){profF=f;
+  $("profHome").hidden=!!f;$("profDoc").hidden=!f;$("bProfBack").hidden=!f;
+  $("bProfPrint").hidden=!f||APP||typeof window.print!=="function";
+  $("bProfGo").hidden=!(f&&PM.some(p=>p.key===f.mission));
+  if(f)$("profDoc").innerHTML=f.html;
+  $("prof").querySelector(".panel").scrollTop=0}
+function closeProf(){$("prof").hidden=true;if(phase==="title")$("title").hidden=false;else openMissions()}
+$("bProf").onclick=()=>{Snd.click();openProf()};
+$("bMProf").onclick=()=>{Snd.click();openProf()};
+$("bProfBack").onclick=()=>{Snd.click();showFiche(null)};
+$("bProfClose").onclick=()=>{Snd.click();closeProf()};
+$("bProfPrint").onclick=()=>window.print();
+$("bProfGo").onclick=()=>{const k=PM.findIndex(p=>p.key===profF.mission);if(k<0)return;
+  Snd.init();Snd.click();goLandscape();$("prof").hidden=true;startMission(k)};
+$("profDemo").onchange=e=>{DEMO=e.target.checked;Snd.click()};
+
 /* ----- démarrage -----
    Raccourcis de test dans l'adresse : #prep, #sol, #run, #end, #badge (carte), #award (cérémonie) (mission 1)
-   et #m2, #m2-sol, #m2-run, #m2-end pour la mission 2. */
+   et #m2, #m2-sol, #m2-run, #m2-end pour la mission 2.
+   #prof ouvre l'espace enseignant, #prof-01-deluge une de ses fiches (le nom de son fichier). */
 const HM=/^(?:m(\d+))?-?(prep|sol|run|end|badge|award)?$/.exec(HASH)||[];
 const startK=HM[1]?clamp(+HM[1]-1,0,PM.length-1):0;
 resize();loadMission(startK);sortOrder();setPhase("title");
 if(HASH&&(HM[1]||HM[2])){$("title").hidden=true;setPhase("prep");const mode=HM[2]||"prep";
   if(mode!=="prep"){applySolution();if(mode==="run"){launch();acc=60}if(mode==="end"||mode==="badge"||mode==="award"){launch();while(st.t<DAYS*144){stepSim();if(P_.live)liveStep()}peakSoFar=st.m.peak;finish();if(mode==="badge")openShare(PM[startK].badge?PM[startK].key:BORDER.find(id=>PROG.bdg[id]))}}}
+if(/^prof\b/.test(HASH))openProf(HASH.slice(5));
 requestAnimationFrame(frame);
 })();
 </script>
