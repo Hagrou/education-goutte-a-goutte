@@ -1,11 +1,11 @@
-"""Traduction de la nouvelle version (ados) : le français de template.html reste la seule source.
+"""Traduction anglaise du jeu : le français de template.html reste la seule source.
 
 Chaque texte (texte entre balises HTML, attributs title/alt, chaîne JavaScript) est repéré par un
-identifiant tiré de son contenu ; sources/proto/en.json donne sa version anglaise.
+identifiant tiré de son contenu ; sources/en.json donne sa version anglaise.
 
-  python3 sources/proto/i18n.py          met en.json à jour : ajoute les nouveaux textes (en: null),
+  python3 sources/i18n.py          met en.json à jour : ajoute les nouveaux textes (en: null),
                                           retire ceux qui ont disparu, et dit ce qui reste à traduire
-  python3 sources/proto/i18n.py todo     affiche les textes à traduire (identifiant et français)
+  python3 sources/i18n.py todo     affiche les textes à traduire (identifiant et français)
 
 Dans en.json, "en" est écrit tel qu'il ira dans le code source : dans une chaîne JavaScript entre
 guillemets droits, un guillemet du même type doit être échappé (\\"). Un texte à garder tel quel

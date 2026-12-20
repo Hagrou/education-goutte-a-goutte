@@ -4,11 +4,11 @@ Seuls les fichiers dont le nom commence par deux chiffres (00-guide.md, 01-delug
 fiches, dans l'ordre de ces chiffres. Une fiche absente en anglais est reprise du français.
 Voir fiches/LISEZMOI.md pour la façon de les écrire.
 
-  python3 sources/proto/fiches.py        vérifie les fiches et dit combien il y en a par langue
+  python3 sources/fiches.py        vérifie les fiches et dit combien il y en a par langue
 """
 import html, json, pathlib, re
 
-here = pathlib.Path(__file__).resolve().parents[2] / "fiches"   # dossier fiches/ à la racine du dépôt
+here = pathlib.Path(__file__).resolve().parents[1] / "fiches"   # dossier fiches/ à la racine du dépôt
 NAME = re.compile(r"^\d\d-.*\.md$")
 
 def inline(s):

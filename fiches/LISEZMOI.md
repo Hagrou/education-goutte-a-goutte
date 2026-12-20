@@ -48,6 +48,6 @@ Le HTML écrit à la main n'est pas interprété : il s'affiche tel quel.
 
 ## Voir le résultat
 
-Depuis la racine du dépôt : `make web` (ou `python3 sources/build.py`), puis ouvrir `proto/index.html#prof`. Pour ouvrir directement une fiche : `proto/index.html#prof-01-deluge` (le nom du fichier sans `.md`).
+Depuis la racine du dépôt : `make web` (ou `python3 sources/build.py`), puis ouvrir `docs/index.html#prof`. Pour ouvrir directement une fiche : `docs/index.html#prof-01-deluge` (le nom du fichier sans `.md`).
 
-`python3 sources/proto/fiches.py` vérifie que toutes les fiches se lisent et les liste.
+`python3 sources/fiches.py` vérifie que toutes les fiches se lisent et les liste.

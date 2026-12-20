@@ -1,11 +1,11 @@
-"""Icônes et écran de démarrage de l'appli Android, tirés de proto/icon-512.png (dessinée par sources/proto/icon.py).
+"""Icônes et écran de démarrage de l'appli Android, tirés de docs/icon-512.png (dessinée par sources/icon.py).
 Usage : python3 app/icons.py   (ou make icons ; à relancer seulement si l'icône change)"""
 import pathlib
 from PIL import Image, ImageDraw
 
 here = pathlib.Path(__file__).parent
 res = here / "android" / "app" / "src" / "main" / "res"
-src = Image.open(here.parent / "proto" / "icon-512.png").convert("RGBA")
+src = Image.open(here.parent / "docs" / "icon-512.png").convert("RGBA")
 SKY = "#8FD6FF"
 DPI = {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}
 

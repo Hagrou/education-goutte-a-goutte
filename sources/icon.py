@@ -1,9 +1,9 @@
 """Dessine l'icône de l'appli (goutte low-poly) en SVG, puis la rend en PNG avec Chromium.
-Usage : python3 sources/proto/icon.py   (écrit proto/icon-*.png ; à relancer seulement si on change le dessin)"""
+Usage : python3 sources/icon.py   (écrit docs/icon-*.png ; à relancer seulement si on change le dessin)"""
 import math, pathlib, subprocess, tempfile
 
 here = pathlib.Path(__file__).parent
-out = here.parent.parent / "proto"
+out = here.parent / "docs"
 
 def svg(size=512):
     cx, cy, r, tip = 256, 300, 130, (256, 78)

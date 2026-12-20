@@ -1,13 +1,13 @@
 # Goutte à goutte : génère les pages web et les applis Android.
 #
 #   make            aide
-#   make web        pages HTML (index.html, en/, proto/ et proto/en/) depuis sources/ (python3 suffit)
+#   make web        le jeu (docs/index.html et docs/en/index.html) depuis sources/ et fiches/ (python3 suffit)
 #   make apk        appli autonome (Capacitor, jeu embarqué) : APK signé, à copier sur le téléphone
 #   make aab        appli autonome : paquet pour le Play Store
 #   make debug      appli autonome : APK de test (sans la clé de signature)
-#   make twa        appli « web » (TWA) : ouvre la version en ligne de /proto/ ; APK + AAB
+#   make twa        appli « web » (TWA) : ouvre la version en ligne du jeu ; APK + AAB
 #   make all        web, apk, aab et twa
-#   make icons      redessine icônes et écran de démarrage depuis proto/icon-512.png
+#   make icons      redessine icônes et écran de démarrage depuis docs/icon-512.png
 #   make image      (re)construit le conteneur de build (fait tout seul la première fois)
 #   make shell      ouvre un terminal dans le conteneur de build
 #   make clean      efface dist/ et les compilations
@@ -16,7 +16,7 @@
 # Les fichiers produits sont dans dist/. Tout l'outillage Android (JDK, SDK, Node, Capacitor, Bubblewrap)
 # vit dans le conteneur décrit par container/Containerfile : rien n'est installé sur la machine.
 
-VERSION ?= 1.0.0
+VERSION ?= 2.0.0
 BUILD   ?= 1
 
 ENGINE ?= podman
@@ -38,10 +38,10 @@ help:
 	@sed -n '3,17p' Makefile | sed 's/^# \{0,1\}//'
 
 # ---------- pages web (sur la machine) ----------
-WEB := index.html en/index.html proto/index.html proto/en/index.html
+WEB := docs/index.html docs/en/index.html
 web: $(WEB)
-$(WEB) &: sources/build.py sources/sim.js sources/template.html sources/en/template.html sources/proto/template.html \
-          sources/proto/en.json sources/proto/i18n.py
+$(WEB) &: sources/build.py sources/sim.js sources/template.html sources/en.json sources/i18n.py sources/fiches.py \
+          $(wildcard fiches/*/*.md)
 	python3 sources/build.py
 
 all: web apk aab twa
@@ -83,8 +83,8 @@ app/node_modules: app/package.json app/package-lock.json
 	@touch $@
 
 # le jeu tient en un seul fichier par langue : ce sont eux qu'on embarque
-sync: proto/index.html proto/en/index.html app/node_modules
-	mkdir -p app/www/en && cp proto/index.html app/www/index.html && cp proto/en/index.html app/www/en/index.html
+sync: docs/index.html docs/en/index.html app/node_modules
+	mkdir -p app/www/en && cp docs/index.html app/www/index.html && cp docs/en/index.html app/www/en/index.html
 	cd app && npx cap sync android
 
 apk: signing-check sync | $(DIST)
@@ -105,10 +105,10 @@ debug: sync | $(DIST)
 icons:
 	python3 app/icons.py
 
-# Bubblewrap télécharge les icônes : un petit serveur local sert proto/ le temps de la génération
-twa: signing-check proto/index.html | $(DIST)
+# Bubblewrap télécharge les icônes : un petit serveur local sert docs/ le temps de la génération
+twa: signing-check docs/index.html | $(DIST)
 	python3 -c "import json;p='twa/twa-manifest.json';d=json.load(open(p));d['appVersionName']='$(VERSION)';d['appVersionCode']=$(BUILD);open(p,'w').write(json.dumps(d,indent=2,ensure_ascii=False)+'\n')"
-	python3 -m http.server 8765 --bind 127.0.0.1 --directory proto >/dev/null 2>&1 & srv=$$!; sleep 1; \
+	python3 -m http.server 8765 --bind 127.0.0.1 --directory docs >/dev/null 2>&1 & srv=$$!; sleep 1; \
 	(cd twa && bubblewrap update --skipVersionUpgrade </dev/null); s=$$?; kill $$srv; exit $$s
 	cd twa && BUBBLEWRAP_KEYSTORE_PASSWORD='$(call prop,storePassword)' BUBBLEWRAP_KEY_PASSWORD='$(call prop,keyPassword)' \
 	  bubblewrap build --skipPwaValidation </dev/null

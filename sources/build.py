@@ -1,17 +1,17 @@
-"""Assemble sim.js et template.html en un seul fichier autonome, pour chaque langue :
-- version française : sources/sim.js + sources/template.html  -> ../index.html
-- version anglaise  : sources/en/sim.js + sources/en/template.html -> ../en/index.html
-- prototype ados    : sources/sim.js + sources/proto/template.html -> ../proto/index.html
-  et sa version anglaise -> ../proto/en/index.html : mêmes fichiers, textes remplacés par
-  sources/proto/en.json (voir sources/proto/i18n.py ; un texte pas encore traduit reste en français).
-  Les fiches enseignants (Markdown, fiches/) y sont intégrées par sources/proto/fiches.py.
-  C'est aussi une appli installable (PWA) : manifeste, service worker pour jouer hors ligne,
-  police Fredoka embarquée (licence OFL, sources/fonts/OFL.txt). Les icônes viennent de sources/proto/icon.py.
+"""Assemble le jeu en un seul fichier autonome par langue, dans docs/ (le dossier publié par GitHub Pages) :
+- français : sources/sim.js + sources/template.html -> docs/index.html
+- anglais  : les mêmes fichiers, textes remplacés par sources/en.json -> docs/en/index.html
+  (voir sources/i18n.py ; un texte pas encore traduit reste en français).
+Les fiches enseignants (Markdown, fiches/) y sont intégrées par sources/fiches.py.
+C'est aussi une appli installable (PWA) : manifeste, service worker pour jouer hors ligne,
+police Fredoka embarquée (licence OFL, sources/fonts/OFL.txt). Les icônes viennent de sources/icon.py.
+
+  python3 sources/build.py      (ou make web)
 """
 import base64, hashlib, json, pathlib
 
 here = pathlib.Path(__file__).parent
-root = here.parent
+out = here.parent / "docs"
 
 HEAD = """<!doctype html>
 <html lang="{lang}">
@@ -86,28 +86,26 @@ def fonts_css():
                 f"src:url(data:font/woff2;base64,{data}) format('woff2');unicode-range:{rng}}}\n")
     return css
 
-def build(src_dir, out_path, lang, sim_dir=None, app=False, root_rel=""):
-    template = (src_dir / "template.html").read_text(encoding="utf-8")
-    sim = ((sim_dir or src_dir) / "sim.js").read_text(encoding="utf-8")
-    assert template.count("/*SIM*/") == 1, f"le repère /*SIM*/ doit apparaître une fois dans {src_dir / 'template.html'}"
-    if "/*FONTS*/" in template:
-        template = template.replace("/*FONTS*/", fonts_css())
+def build(out_path, lang, root_rel=""):
+    template = (here / "template.html").read_text(encoding="utf-8")
+    sim = (here / "sim.js").read_text(encoding="utf-8")
+    assert template.count("/*SIM*/") == 1, "le repère /*SIM*/ doit apparaître une fois dans sources/template.html"
+    template = template.replace("/*FONTS*/", fonts_css())
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    if app and lang != "fr":   # version traduite du prototype
+    if lang != "fr":   # version traduite
         import i18n
         template, missing = i18n.translate(template)
         assert template.count('const LANG="fr"') == 1, "le repère const LANG=\"fr\" doit apparaître une fois"
         template = template.replace('const LANG="fr"', f'const LANG="{lang}"')
         if missing:
-            print(f"  {len(missing)} texte(s) pas encore traduit(s), laissés en français (python3 sources/proto/i18n.py todo)")
-    if "/*FICHES*/" in template:   # fiches enseignants (fiches/), après la traduction
-        import fiches
-        template = fiches.inject(template, lang)
-    extra = APP_HEAD.format(root=root_rel, **APP_TEXT[lang]) if app else ""
+            print(f"  {len(missing)} texte(s) pas encore traduit(s), laissés en français (python3 sources/i18n.py todo)")
+    import fiches   # fiches enseignants (fiches/), après la traduction
+    template = fiches.inject(template, lang)
+    extra = APP_HEAD.format(root=root_rel, **APP_TEXT[lang])
     html = HEAD.format(lang=lang, extra=extra) + template.replace("/*SIM*/", sim) + "\n</body>\n</html>\n"
     out_path.write_text(html, encoding="utf-8")
     print("écrit :", out_path, len(html), "caractères")
-    if app and lang == "fr":
+    if lang == "fr":
         d = out_path.parent
         (d / "manifest.webmanifest").write_text(json.dumps(MANIFEST, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         en = d / "en" / "index.html"
@@ -115,8 +113,6 @@ def build(src_dir, out_path, lang, sim_dir=None, app=False, root_rel=""):
         (d / "sw.js").write_text(SW.format(version=version), encoding="utf-8")
         print("écrit :", d / "manifest.webmanifest", "et", d / "sw.js", "(cache gag-" + version + ")")
 
-build(here, root / "index.html", "fr")
-build(here / "en", root / "en" / "index.html", "en")
-import sys; sys.path.insert(0, str(here / "proto"))
-build(here / "proto", root / "proto" / "en" / "index.html", "en", sim_dir=here, app=True, root_rel="../")
-build(here / "proto", root / "proto" / "index.html", "fr", sim_dir=here, app=True)
+import sys; sys.path.insert(0, str(here))
+build(out / "en" / "index.html", "en", root_rel="../")   # l'anglais d'abord : le cache du service worker dépend des deux pages
+build(out / "index.html", "fr")
