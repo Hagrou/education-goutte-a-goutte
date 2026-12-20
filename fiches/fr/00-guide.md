@@ -28,9 +28,13 @@ Les premières missions sont les plus faciles. Pour le cycle 3, nous conseillons
 | 5 · Opération eau propre 🚰 | L'eau emporte ce qu'elle traverse | 45 min | ●● |
 | Bonus · Le grand saccage 😈 | Tout faire de travers pour comprendre | 20 à 30 min | ● |
 | Bonus · Alerte orage ⏱️ | Les gestes d'urgence pendant la crue | 20 à 30 min | ●● |
-| 6 à 10 | Nappe, sécheresse, partage de l'eau, pluie… | 45 min chacune | ●●● |
+| 6 · Canicule 🥵 | La rivière d'été vient de la pluie de l'hiver (la nappe) | 45 min | ●●● |
+| 7 · Partage de l'eau 🌽 | Pomper pour les champs, c'est prendre à la rivière | 45 min | ●●● |
+| 8 · D'où vient la pluie ? ☁️ | Le cycle de l'eau, la transpiration des plantes | 45 min | ●●● |
+| 9 · 3 ans de galère 🏜️ | Sécheresse : stocker l'eau ou aider le sol à la garder | 45 min à 1 h | ●●● |
+| 10 · Le grand final 🏆 | Partager la même eau entre la ville, les champs et la rivière | 45 min à 1 h | ●●● |
 
-## Trois façons de l'utiliser
+## Quatre façons de l'utiliser
 
 **Une séance découverte (environ 1 h)**
 1. Mission 1 · Le déluge.
@@ -43,8 +47,14 @@ Les premières missions sont les plus faciles. Pour le cycle 3, nous conseillons
 3. Mission 3 : la ville et le béton.
 4. Mission 5 : l'eau propre, l'eau sale. Puis une trace écrite commune.
 
+**Pour aller plus loin : l'eau en été (fin de CM2 ou 6^e^, 4 séances)**
+1. Mission 6 : la nappe et la rivière d'été.
+2. Mission 7 : partager l'eau entre les champs et la rivière.
+3. Mission 8 : le cycle de l'eau, de la mer au ciel.
+4. Mission 10 : la synthèse, en groupes. La mission 9 peut remplacer ou compléter la 10, sous forme de débat.
+
 **Un débat**
-Après les missions 3 ou 5 : « Faut-il construire de nouvelles maisons près de la rivière ? » ou « Comment cultiver sans salir l'eau qu'on boit ? ». Le jeu donne aux élèves des exemples concrets pour défendre leur avis.
+Après les missions 3, 5, 7 ou 9 : « Faut-il construire de nouvelles maisons près de la rivière ? », « Comment cultiver sans salir l'eau qu'on boit ? » ou « Quand il n'y a pas assez d'eau, qui passe en premier ? ». Le jeu donne aux élèves des exemples concrets pour défendre leur avis.
 
 ## En pratique
 

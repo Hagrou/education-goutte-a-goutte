@@ -82,4 +82,5 @@ ___
 ## Pour aller plus loin
 
 - **Mission bonus « Le grand saccage » 😈** : tout faire de travers pour vérifier ce qu'on a compris.
+- **Mission 6 « Canicule » 🥵** (pour les élèves à l'aise) : d'où vient l'eau de la rivière en été ?
 - **Débat** : « Comment cultiver sans salir l'eau qu'on boit ? »

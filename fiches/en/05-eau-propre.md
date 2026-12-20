@@ -82,4 +82,5 @@ ___
 ## To go further
 
 - **Bonus mission “The Great Wreckage” 😈**: doing everything wrong to check what you have understood.
+- **Mission 6 “Heatwave” 🥵** (for confident pupils): where does river water come from in summer?
 - **Debate**: “How can we farm without polluting the water we drink?”

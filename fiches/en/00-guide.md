@@ -28,9 +28,13 @@ The first missions are the easiest. For this age group, we recommend **missions 
 | 5 · Operation Clean Water 🚰 | Water carries away what it flows over | 45 min | ●● |
 | Bonus · The Great Wreckage 😈 | Doing everything wrong to understand | 20 to 30 min | ● |
 | Bonus · Storm Alert ⏱️ | Emergency actions during the flood | 20 to 30 min | ●● |
-| 6 to 10 | Groundwater, drought, sharing water, rain… | 45 min each | ●●● |
+| 6 · Heatwave 🥵 | The summer river comes from winter rain (groundwater) | 45 min | ●●● |
+| 7 · Sharing the Water 🌽 | Pumping for the fields means taking from the river | 45 min | ●●● |
+| 8 · Where Does Rain Come From? ☁️ | The water cycle, plant transpiration | 45 min | ●●● |
+| 9 · 3 Rough Years 🏜️ | Drought: store water or help the soil keep it | 45 min to 1 h | ●●● |
+| 10 · The Grand Finale 🏆 | Sharing the same water between the town, the fields and the river | 45 min to 1 h | ●●● |
 
-## Three ways to use it
+## Four ways to use it
 
 **A discovery lesson (about 1 hour)**
 1. Mission 1 · The Deluge.
@@ -43,8 +47,14 @@ The first missions are the easiest. For this age group, we recommend **missions 
 3. Mission 3: towns and concrete.
 4. Mission 5: clean water, dirty water. Then a shared written summary.
 
+**To go further: water in summer (older pupils, 4 lessons)**
+1. Mission 6: groundwater and the summer river.
+2. Mission 7: sharing water between the fields and the river.
+3. Mission 8: the water cycle, from the sea to the sky.
+4. Mission 10: the round-up, in groups. Mission 9 can replace or add to mission 10, as a debate.
+
 **A debate**
-After mission 3 or 5: “Should new houses be built near the river?” or “How can we farm without polluting the water we drink?”. The game gives pupils concrete examples to back up their opinion.
+After mission 3, 5, 7 or 9: “Should new houses be built near the river?”, “How can we farm without polluting the water we drink?” or “When there isn't enough water, who comes first?”. The game gives pupils concrete examples to back up their opinion.
 
 ## In practice
 
