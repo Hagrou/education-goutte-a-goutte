@@ -127,6 +127,8 @@ Les bancs de test du moteur (`sources/test.js`, `soltest.js`, `mdtest.js`, `bila
 
 **Applis Android** : `make apk` (APK à installer à la main), `make aab` (paquet pour le Play Store), `make twa` (appli qui ouvre le site), `make all` pour tout ; les fichiers arrivent dans `dist/`. Il faut seulement Podman (ou Docker, avec `make ENGINE=docker …`) : tout l'outillage est dans un conteneur, construit au premier lancement. La signature utilise une clé gardée hors du dépôt, décrite par `~/.android-keys/goutte-a-goutte.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) ; `make debug` produit un APK de test sans clé. À chaque mise à jour publiée : `make VERSION=2.0.1 BUILD=2 aab` (`BUILD` doit toujours augmenter).
 
+**Magasins d'applis** : la politique de confidentialité, demandée par le Play Store, est publiée à [`…/confidentialite.html`](https://hagrou.github.io/education-goutte-a-goutte/confidentialite.html) (anglais : [`…/en/confidentialite.html`](https://hagrou.github.io/education-goutte-a-goutte/en/confidentialite.html)) ; elle vient de `sources/confidentialite/`. Les textes et captures des fiches F-Droid et IzzyOnDroid sont dans `fastlane/metadata/android/` : à chaque version, ajouter `changelogs/<BUILD>.txt` en français et en anglais, puis poser un tag Git (`v2.0.1`).
+
 ## Fichiers
 
 | Fichier | Rôle |
@@ -135,12 +137,14 @@ Les bancs de test du moteur (`sources/test.js`, `soltest.js`, `mdtest.js`, `bila
 | `sources/sim.js` | Moteur de simulation et réglages des missions |
 | `sources/template.html` | Le jeu : interface, rendu 3D, missions, habitants, badges, son, espace enseignant |
 | `sources/en.json`, `sources/i18n.py` | Traduction anglaise, texte par texte, et l'outil qui la tient à jour |
+| `sources/confidentialite/` | Politique de confidentialité (Markdown), en français et en anglais |
 | `sources/fiches.py` | Convertit les fiches enseignants en HTML pour le jeu |
 | `sources/build.py` | Assemble le tout en un fichier par langue, dans `docs/` |
 | `sources/icon.py` | Dessine l'icône de l'appli |
 | `sources/fonts/` | Police Fredoka embarquée (licence SIL OFL, voir `OFL.txt`) |
 | `sources/test.js`, `soltest.js`, `mdtest.js`, `bilan.js` | Bancs de test hors écran : stratégies par mission, solutions, mission 9, bilan de masse |
 | `fiches/` | Fiches enseignants en Markdown, en français (`fr/`) et en anglais (`en/`) |
+| `fastlane/metadata/android/` | Fiche de l'appli pour F-Droid et IzzyOnDroid : titre, descriptions, nouveautés par version, icône, captures |
 | `captures/` | Captures d'écran pour ce document |
 | `app/` | Appli Android autonome (Capacitor) : le jeu y est embarqué |
 | `twa/` | Appli Android « web » (TWA, Bubblewrap) : elle ouvre le site |

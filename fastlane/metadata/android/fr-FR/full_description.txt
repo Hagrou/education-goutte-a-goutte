@@ -1,0 +1,21 @@
+<p>Une vallée, beaucoup trop de pluie, et toi au milieu : <b>Goutte à goutte</b> est un jeu sérieux pour comprendre le cycle de l'eau et ses enjeux, dès 9-10 ans.</p>
+
+<p>On aménage une vallée en 3D (forêts, prairies, haies, maisons, zones humides, barrages, pompes…), puis la pluie tombe, et l'on voit ce que chaque choix change : les crues, la rivière en été, la nappe, la qualité de l'eau, et même la pluie. Chaque objectif est comparé à ce qui se passerait « sans toi », sur le même terrain et avec la même pluie.</p>
+
+<p><b>10 missions et 2 bonus</b>, de la crue d'orage aux sécheresses sur trois ans :</p>
+<ul>
+<li>un orage sur des collines rasées, une rivière redressée, 60 maisons à construire ;</li>
+<li>un sol saturé, l'eau du robinet polluée par les champs ;</li>
+<li>une canicule, le partage de l'eau entre la nappe, la rivière et les cultures ;</li>
+<li>d'où vient la pluie, trois années de plus en plus sèches, et un grand final.</li>
+</ul>
+
+<p>Des indices progressifs, puis une solution si l'on bloque ; des étoiles, 20 badges à gagner et à partager ; des habitants qui commentent tes choix… et un niveau secret.</p>
+
+<p><b>Pour les enseignants</b> : un espace dans le jeu (bouton 🎓) avec un guide et une fiche par mission, pour le CM2 et la sixième : une expérience à faire en classe, des questions pour la mise en commun et une trace écrite.</p>
+
+<p><b>Respect de la vie privée</b> : aucune donnée collectée, pas de compte, pas de publicité. Le jeu marche sans réseau ; la progression reste sur l'appareil.</p>
+
+<p>En français et en anglais. Logiciel libre (licence MIT), contenu pédagogique sous licence CC BY 4.0.</p>
+
+<p><i>C'est un outil pédagogique, pas un outil scientifique : ses chiffres sont des ordres de grandeur sur une vallée inventée, sans données mesurées.</i></p>

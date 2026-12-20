@@ -1,0 +1,1 @@
+Version 2.0 : un jeu refait de fond en comble, en 3D, avec 10 missions, 2 bonus, des badges, des habitants qui commentent tes choix et un espace pour les enseignants. En français et en anglais.

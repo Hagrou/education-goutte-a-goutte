@@ -1,0 +1,21 @@
+<p>A valley, way too much rain, and you in the middle: <b>Drop by Drop</b> is a serious game for understanding the water cycle and what is at stake, from age 9 or 10.</p>
+
+<p>You shape a 3D valley (forests, meadows, hedges, houses, wetlands, dams, pumps…), then the rain falls, and you see what each choice changes: floods, the river in summer, groundwater, water quality, and even the rain itself. Every goal is compared with what would happen "without you", on the same land and with the same rain.</p>
+
+<p><b>10 missions and 2 bonus missions</b>, from a flash flood to three years of drought:</p>
+<ul>
+<li>a storm over bare hills, a straightened river, 60 houses to build;</li>
+<li>waterlogged soil, tap water polluted by the fields;</li>
+<li>a heatwave, sharing water between groundwater, the river and the crops;</li>
+<li>where rain comes from, three ever drier years, and a grand finale.</li>
+</ul>
+
+<p>Step-by-step hints, then a solution if you get stuck; stars, 20 badges to earn and share; villagers who comment on your choices… and a secret level.</p>
+
+<p><b>For teachers</b>: a space inside the game (🎓 button) with a guide and a sheet per mission, for 9 to 12 year olds: a classroom experiment, questions for the class discussion and a summary to copy down.</p>
+
+<p><b>Privacy</b>: no data collected, no account, no ads. The game works offline; progress stays on the device.</p>
+
+<p>In English and French. Free software (MIT licence), teaching content under CC BY 4.0.</p>
+
+<p><i>A teaching tool, not a scientific tool: its figures are orders of magnitude for an imaginary valley, with no measured data.</i></p>

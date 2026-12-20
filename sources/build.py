@@ -5,6 +5,8 @@
 Les fiches enseignants (Markdown, fiches/) y sont intégrées par sources/fiches.py.
 C'est aussi une appli installable (PWA) : manifeste, service worker pour jouer hors ligne,
 police Fredoka embarquée (licence OFL, sources/fonts/OFL.txt). Les icônes viennent de sources/icon.py.
+La politique de confidentialité (demandée par les magasins d'applis) vient de sources/confidentialite/<langue>.md
+-> docs/confidentialite.html et docs/en/confidentialite.html.
 
   python3 sources/build.py      (ou make web)
 """
@@ -113,6 +115,24 @@ def build(out_path, lang, root_rel=""):
         (d / "sw.js").write_text(SW.format(version=version), encoding="utf-8")
         print("écrit :", d / "manifest.webmanifest", "et", d / "sw.js", "(cache gag-" + version + ")")
 
+PRIVACY_CSS = """<title>{title}</title>
+<link rel="icon" href="{root}icon.svg" type="image/svg+xml">
+<style>html body{{max-width:44em;margin:0 auto;padding:1.5em 1.2em 3em;font:16px/1.55 system-ui,sans-serif;color:#1d3b4f;background:#f4fbff}}
+h1{{font-size:1.6em;line-height:1.25;color:#0b6fa4}}h2{{font-size:1.15em;margin-top:1.6em;color:#0b6fa4}}a{{color:#0b6fa4}}li{{margin:.3em 0}}</style>
+"""
+
+def privacy(lang, out_path, root_rel=""):
+    """Politique de confidentialité : une page à part, à donner en lien aux magasins d'applis."""
+    import fiches
+    text = (here / "confidentialite" / f"{lang}.md").read_text(encoding="utf-8")
+    title = text.split("\n", 1)[0].lstrip("# ").strip()
+    body = fiches.md(text).replace('href="./" target="_blank" rel="noopener"', 'href="./"')   # « retour au jeu » : même onglet
+    html = HEAD.format(lang=lang, extra=PRIVACY_CSS.format(title=title, root=root_rel)) + body + "\n</body>\n</html>\n"
+    out_path.write_text(html, encoding="utf-8")
+    print("écrit :", out_path)
+
 import sys; sys.path.insert(0, str(here))
 build(out / "en" / "index.html", "en", root_rel="../")   # l'anglais d'abord : le cache du service worker dépend des deux pages
 build(out / "index.html", "fr")
+privacy("fr", out / "confidentialite.html")
+privacy("en", out / "en" / "confidentialite.html", root_rel="../")
