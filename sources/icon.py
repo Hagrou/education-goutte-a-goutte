@@ -120,7 +120,8 @@ def drop(cx, cy, r):
     o.append(poly([(cx - r * .48, cy - r * .1), (cx - r * .34, cy - r * .5), (cx - r * .16, cy - r * .3), (cx - r * .34, cy + r * .12)], "rgba(255,255,255,.8)"))
     return o
 
-def svg(size=512):
+def scene():
+    """La vallée, ses nuages et la goutte, sans le ciel (repère de 512 × 512) : sert aussi à la bannière."""
     rnd = random.Random(7)
     parts = []
     parts.append(f'<ellipse cx="{CX}" cy="{TOP + 2*HH + DEPTH + 10}" rx="{HW*0.82:.0f}" ry="16" fill="rgba(29,35,64,.16)"/>')
@@ -138,6 +139,10 @@ def svg(size=512):
         parts += o
     parts += cloud(408, 74, 0.55) + cloud(196, 104, 1.0)
     parts += drop(250, 152, 30)
+    return parts
+
+def svg(size=512):
+    parts = scene()
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 512 512">
 <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc6ff"/><stop offset="1" stop-color="#d6f2ff"/></linearGradient></defs>
 <rect width="512" height="512" fill="url(#s)"/>

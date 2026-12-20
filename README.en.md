@@ -141,10 +141,11 @@ The engine test benches (`sources/test.js`, `soltest.js`, `mdtest.js`, `bilan.js
 | `sources/fiches.py` | Converts the teacher's notes to HTML for the game |
 | `sources/build.py` | Assembles everything into one file per language, in `docs/` |
 | `sources/icon.py` | Draws the app icon |
+| `sources/banniere.py` | Draws the 1024 × 500 app store banner, in French and English (`fastlane/…/images/featureGraphic.png`) |
 | `sources/fonts/` | Embedded Fredoka font (SIL OFL licence, see `OFL.txt`) |
 | `sources/test.js`, `soltest.js`, `mdtest.js`, `bilan.js` | Off-screen test benches: strategies per mission, solutions, mission 9, mass balance |
 | `fiches/` | Teacher's notes in Markdown, in French (`fr/`) and English (`en/`) |
-| `fastlane/metadata/android/` | App listing for F-Droid and IzzyOnDroid: title, descriptions, per-version changes, icon, screenshots |
+| `fastlane/metadata/android/` | App listing for F-Droid and IzzyOnDroid: title, descriptions, per-version changes, icon, banner, screenshots. Texts and images also serve for the Play Store |
 | `fdroid/` | F-Droid build recipe (reference copy of the file submitted to fdroiddata) and publishing steps (`LISEZMOI.md`, in French) |
 | `captures/` | Screenshots for this document |
 | `app/` | Standalone Android app (Capacitor): the game is embedded in it |

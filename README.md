@@ -141,10 +141,11 @@ Les bancs de test du moteur (`sources/test.js`, `soltest.js`, `mdtest.js`, `bila
 | `sources/fiches.py` | Convertit les fiches enseignants en HTML pour le jeu |
 | `sources/build.py` | Assemble le tout en un fichier par langue, dans `docs/` |
 | `sources/icon.py` | Dessine l'icône de l'appli |
+| `sources/banniere.py` | Dessine la bannière 1024 × 500 des magasins d'applis, en français et en anglais (`fastlane/…/images/featureGraphic.png`) |
 | `sources/fonts/` | Police Fredoka embarquée (licence SIL OFL, voir `OFL.txt`) |
 | `sources/test.js`, `soltest.js`, `mdtest.js`, `bilan.js` | Bancs de test hors écran : stratégies par mission, solutions, mission 9, bilan de masse |
 | `fiches/` | Fiches enseignants en Markdown, en français (`fr/`) et en anglais (`en/`) |
-| `fastlane/metadata/android/` | Fiche de l'appli pour F-Droid et IzzyOnDroid : titre, descriptions, nouveautés par version, icône, captures |
+| `fastlane/metadata/android/` | Fiche de l'appli pour F-Droid et IzzyOnDroid : titre, descriptions, nouveautés par version, icône, bannière, captures. Textes et images servent aussi pour le Play Store |
 | `fdroid/` | Recette de compilation pour F-Droid (copie de référence du fichier proposé à fdroiddata) et marche à suivre pour publier (`LISEZMOI.md`) |
 | `captures/` | Captures d'écran pour ce document |
 | `app/` | Appli Android autonome (Capacitor) : le jeu y est embarqué |
