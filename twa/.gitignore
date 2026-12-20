@@ -1,0 +1,5 @@
+# tout est régénéré par « make twa » à partir de twa-manifest.json
+*
+!.gitignore
+!twa-manifest.json
+!assetlinks.json

@@ -1,0 +1,11 @@
+{
+  "appId": "io.github.hagrou.goutteagoutte",
+  "appName": "Goutte à goutte",
+  "webDir": "www",
+  "backgroundColor": "#8fd6ff",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

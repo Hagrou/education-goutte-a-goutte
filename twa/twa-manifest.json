@@ -1,0 +1,41 @@
+{
+  "packageId": "io.github.hagrou.goutteagoutte.web",
+  "host": "hagrou.github.io",
+  "name": "Goutte à goutte (web)",
+  "launcherName": "Goutte à goutte",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "themeColor": "#8fd6ff",
+  "themeColorDark": "#8fd6ff",
+  "navigationColor": "#000000",
+  "navigationColorDark": "#000000",
+  "navigationDividerColor": "#000000",
+  "navigationDividerColorDark": "#000000",
+  "backgroundColor": "#8fd6ff",
+  "enableNotifications": false,
+  "startUrl": "/education-goutte-a-goutte/",
+  "iconUrl": "http://localhost:8765/icon-512.png",
+  "maskableIconUrl": "http://localhost:8765/icon-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "/home/philippe/.android-keys/goutte-a-goutte.keystore",
+    "alias": "goutte"
+  },
+  "appVersionName": "2.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://hagrou.github.io/education-goutte-a-goutte/",
+  "minSdkVersion": 24,
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": []
+}

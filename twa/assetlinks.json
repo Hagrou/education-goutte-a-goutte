@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.hagrou.goutteagoutte.web",
+    "sha256_cert_fingerprints": ["D9:BF:FE:DA:AA:8D:CD:F6:1E:B3:C1:66:92:AE:BD:DD:AA:23:0D:CA:34:E4:E0:2D:95:A0:DC:AC:F3:A3:27:CC"]
+  }
+}]

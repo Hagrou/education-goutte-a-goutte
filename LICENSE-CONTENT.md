@@ -1,6 +1,6 @@
 # Licence du contenu pédagogique
 
-Copyright (c) 2026 [Votre nom]
+Copyright (c) 2026 Hagrou / Philippe BOINOT
 
 Le contenu pédagogique de « Goutte à goutte – Comprendre le cycle de l'eau en aménageant un territoire » est mis à disposition selon les termes de la licence **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
 
@@ -9,11 +9,10 @@ Résumé : https://creativecommons.org/licenses/by/4.0/deed.fr
 
 ## Ce qui est couvert
 
-- les textes des missions : consignes, indices, solutions expliquées, « Ce qu'il faut retenir » ;
-- le tutoriel ;
-- la page « Jeu ou réalité ? » ;
-- la légende des terrains et des vues ;
-- les fichiers `README.md`, `README.en.md` et la documentation ;
+- les textes des missions : récits, consignes, indices, « Ce qu'il faut retenir » ;
+- les répliques des habitants et les textes des badges ;
+- les fiches enseignants (dossier `fiches/`) ;
+- les fichiers `README.md`, `README.en.md`, `CHANGELOG.md` et la documentation ;
 - la version anglaise du jeu (« Drop by Drop ») et ses textes.
 
 Le code source (HTML, CSS, JavaScript, Python) relève de la licence MIT, dans le fichier `LICENSE`.
@@ -29,8 +28,8 @@ Le code source (HTML, CSS, JavaScript, Python) relève de la licence MIT, dans l
 
 Exemple de crédit :
 
-> D'après « Goutte à goutte » de [Votre nom], sous licence CC BY 4.0 — https://github.com/[compte]/goutte-a-goutte
+> D'après « Goutte à goutte » de Hagrou / Philippe BOINOT, sous licence CC BY 4.0 — https://github.com/Hagrou/education-goutte-a-goutte
 
 ## Contenus de tiers
 
-Les modèles hydrologiques cités dans la page « Jeu ou réalité ? » sont seulement mentionnés, avec un lien vers leur site : ils restent la propriété de leurs auteurs. Les polices Google Fonts sont chargées depuis leur serveur, sous licence SIL Open Font License.
+Les modèles hydrologiques cités dans le README sont seulement mentionnés, avec un lien vers leur site : ils restent la propriété de leurs auteurs. La police Fredoka est embarquée dans le jeu, sous licence SIL Open Font License (voir `sources/fonts/OFL.txt`).
