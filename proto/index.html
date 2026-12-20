@@ -116,6 +116,11 @@ button.pill.mission{cursor:pointer}
 .mini{display:flex;flex-direction:column;gap:6px}
 .mini .btn{font-size:14px;padding:7px 12px;border-radius:12px;white-space:nowrap}
 .hide{display:none!important}
+.logo,.brand,#missions .kicker{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#cheatIn{width:100%;font:700 26px Fredoka,sans-serif;text-align:center;letter-spacing:5px;text-transform:uppercase;border:3px solid #dfe3f5;border-radius:14px;padding:10px;margin:6px 0 4px;outline:none}
+#cheatIn:focus{border-color:var(--purple)}
+#cheatIn.bad{border-color:#ff5d5d;animation:wobble .3s}
+@keyframes wobble{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .pill.alarm{background:#ff5d5d;color:#fff;animation:alarm .45s ease-in-out infinite alternate}
 @keyframes alarm{to{transform:scale(1.08)}}
 
@@ -421,6 +426,15 @@ button.pill.mission{cursor:pointer}
   <div class="panel" id="briefPanel"></div>
 </div>
 
+<div id="cheat" class="overlay" hidden>
+  <div class="panel" style="max-width:380px">
+    <div class="kicker">🤫 Psst…</div>
+    <h2>Code secret 🔑</h2>
+    <input id="cheatIn" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" aria-label="Code secret">
+    <p class="small" id="cheatMsg">Tape un code, puis Valider.</p>
+    <div class="prow"><button class="btn" id="bCheatX">Fermer</button><button class="btn big" id="bCheatOk">Valider</button></div>
+  </div>
+</div>
 <div id="missions" class="overlay" hidden>
   <div class="panel">
     <div class="kicker">Goutte à goutte</div>
@@ -948,6 +962,7 @@ const Snd=(()=>{
     fail(){[392,370,349,330].forEach((f,k)=>tone(f,k===3?0.9:0.35,{type:"sawtooth",vol:0.07,when:k*0.3}))},
     thud(){tone(90,0.35,{slide:45,vol:0.5});burst(0.25,{f:600,f2:120,vol:0.35})},
     whoosh(){burst(0.9,{f:300,f2:3200,type:"bandpass",vol:0.35,q:1.2})},
+    roar(){tone(110,1.6,{type:"sawtooth",vol:0.22,slide:45});tone(165,1.3,{type:"square",vol:0.07,slide:70,when:0.08});burst(1.4,{f:600,f2:90,vol:0.45,q:0.7})},
     mood(m){mood=m}
   };
 })();
@@ -1024,6 +1039,7 @@ const REC=(()=>{
     save(){ST.push([M.slice(),this.fillStyle,this.strokeStyle,this.lineWidth,this.lineCap,this.globalAlpha,this.font,this.textAlign,this.textBaseline,this.shadowBlur])},
     restore(){const s=ST.pop();if(s)[M,this.fillStyle,this.strokeStyle,this.lineWidth,this.lineCap,this.globalAlpha,this.font,this.textAlign,this.textBaseline,this.shadowBlur]=s},
     translate(x,y){M[4]+=M[0]*x+M[2]*y;M[5]+=M[1]*x+M[3]*y},
+    scale(x,y){M[0]*=x;M[1]*=x;M[2]*=y;M[3]*=y},
     rotate(t){const c=Math.cos(t),s=Math.sin(t),a=M[0],b=M[1],c_=M[2],d=M[3];M[0]=a*c+c_*s;M[1]=b*c+d*s;M[2]=c_*c-a*s;M[3]=d*c-b*s},
     beginPath(){np=0;ns=0;seq++;ovr=null},
     moveTo(x,y){sub();add(x,y);seq++},
@@ -1990,6 +2006,85 @@ PM.push({key:"rush",mi:MISSIONS.length-1,num:"🚨",bonus:true,live:true,after:"
                   ["boul","Le fournil a tenu ! Croissants pour toute l'équipe de crise 🥐"]],
          rushLose:[["boul","On a perdu la course contre l'eau. Mais maintenant, on sait où il faut agir 😤"],
                    ["mamie","Pompon et moi, sur l'armoire. Encore. Réessaie, tu vas l'avoir 🐈"]]}});
+// niveau secret (code CASTOR) : Kevin a tous les outils, gratuits. Si on rase presque toute la forêt,
+// la nature se venge : le Méga-Castor surgit, replante tout sur son passage et barre la rivière au-dessus de la ville.
+const KJ={x:0,y:0,path:[],rest:-1,active:false,rise:0,visits:0,planted:0,dir:1,stepT:0,last:-1,quiet:false,f0:1};
+const forestLeft=()=>{let n=0;for(let i=0;i<N;i++)if(cov[i]===0)n++;return n/KJ.f0};
+PM.push({key:"kevin",mi:3,num:"🦫",bonus:true,secret:true,free:true,card:true,kaiju:true,title:"Kevin aux commandes",emoji:"📱",only:["meteo"],
+  alert:"Un orage arrive sur une vallée déjà gorgée d'eau. Et Kevin a la tablette de la mairie.",
+  story:["Kevin a « emprunté » la tablette de la mairie 📱 Tous les outils sont débloqués : planter, construire… ou tout raser. Et c'est gratuit : il a aussi trouvé la carte bleue 💳",
+         "Un orage arrive. Fais ce que tu veux, mais la ville doit rester au sec.",
+         "Mamie a quand même prévenu : « Quand j'étais petite, on disait qu'il ne fallait <b>jamais</b> raser toute la forêt de la vallée. Quelque chose dort dessous. » 🌲👀"],
+  tools:["forest","prairie","wetland","dam","raze","beton","ditch","erase"],
+  goals:[{g:"town"},{g:"peak",k:0.15}],
+  win:r=>r.town&&r.peak,
+  stars:[{l:"Ville au sec",ok:r=>r.win},{l:"Réveiller la nature",ok:()=>KJ.visits>0},{l:"Les deux à la fois",ok:r=>r.win&&KJ.visits>0}],
+  winTitle:"Vallée sauvée ! 💪",perfectTitle:"La nature est avec toi ! 🦫🌲",loseTitle:"La vague a gagné 🌊",
+  learnFn(r){const L=[];
+    if(KJ.visits){L.push("🪓 En rasant la forêt, tu as changé les pentes en toboggan : la pluie dévale au lieu d'entrer dans le sol.");
+      L.push("🦫 La vengeance du Méga-Castor, c'est ce que fait la nature, en accéléré : <b>"+KJ.planted+" cases replantées</b>, des fossés rebouchés, la rivière freinée. En vrai, pas de castor géant : une forêt rasée met 30 ans à repousser.");
+      L.push("🦫 Les vrais castors, eux, existent : leurs barrages ralentissent l'eau et leurs mares la retiennent. Dans plusieurs pays, on les réintroduit exprès !")}
+    else{L.push(r.win?"🌲 Forêts, zones humides, barrage au bon endroit : tu sais ce qui protège une vallée.":"🌊 Pour protéger la ville, il faut que la pluie entre dans le sol en amont, ou qu'un barrage retienne la vague juste au-dessus d'elle.");
+      L.push("🤫 Il paraît que si on rase <b>presque toute</b> la forêt, quelque chose se réveille…")}
+    return L},
+  hints:["Construire ou détruire, tout est permis. Mais quand l'orage arrive, la ville doit rester au sec 🏘️",
+         "Mamie dit que la forêt cache un secret… Essaie de raser presque tous les arbres avec le bulldozer 🚜 et regarde ce qui arrive 👀"],
+  sol(){for(let i=0;i<N;i++)if(cov0[i]===0)cov[i]=3;kaijuAwake(true);kaijuFlush();   // on rase tout, le castor se venge… puis on replante le reste
+    for(let i=0;i<N;i++)if(!sea[i]&&cov[i]===3&&dist[i]!==0)cov[i]=0},
+  solMsg:"Toute la forêt rasée, le Méga-Castor s'est vengé… et j'ai replanté le reste derrière lui 🌲🦫 Lance l'orage !",
+  welcome:["voisin","Salut, c'est Kevin 😎 J'ai la tablette de la mairie ET la carte bleue. Tout est gratuit, fais-toi plaisir 💳"],
+  coach:[{txt:"Tous les outils sont à toi, et tout est gratuit 💳 Construis, détruis… mais garde la ville au sec quand l'orage arrive ⛈️",btn:"OK"},
+         {txt:"Psst : Mamie dit qu'il ne faut jamais raser TOUTE la forêt. Quelque chose dort dessous 👀",target:"tool-raze",btn:"Compris"}],
+  prepTalk(){if(KJ.active)return;const f=forestLeft();
+    if(f<=0.75)sayOnce("ecuK","ecu","Euh… c'était ma maison, ça 🐿️😨");
+    if(f<=0.5&&!said.has("trem1")){said.add("trem1");shake=6;Snd.thud();notify("prof","Vous avez senti ? Le sol a tremblé… 🤔📈")}
+    if(f<=0.35&&!said.has("trem2")){said.add("trem2");shake=10;Snd.thunder(false);notify("mamie","Arrête, mon grand ! Je t'avais dit que quelque chose dormait sous la forêt 😱")}
+    if(f<=0.25)kaijuAwake()},
+  runTalk(){if(KJ.visits&&st.rain.left>0&&st.t>=STORMT)sayRun("castorRain","castor","Je mesure 40 mètres et je suis trempé. La dignité, quoi 🦫💧")},
+  lines:{meteo:[["meteo","⚠️ ORAGE : {mm} mm en {h} h sur la vallée. Kevin, rends cette tablette."]],
+         win:[["mamie","Le Méga-Castor a sauvé mon salon. Je lui tricote une écharpe. Il me faudra 3 km de laine 🧶🦫"],
+              ["mairie","Kevin, tu rends la tablette. TOUT DE SUITE. (Mais la ville est au sec, bravo.) 📱"]],
+         lose:[["mamie","Pompon est sur l'armoire. Kevin aussi. Je confisque la tablette 🐈📱"],
+               ["voisin","J'ai peut-être appuyé sur le mauvais bouton. Encore 😬"]]}});
+function kaijuReset(){KJ.path=[];KJ.rest=-1;KJ.active=false;KJ.rise=0;KJ.visits=0;KJ.planted=0;KJ.dir=1;KJ.last=-1;KJ.quiet=false;
+  let n=0;for(let i=0;i<N;i++)if(cov0[i]===0)n++;KJ.f0=Math.max(1,n)}
+function kaijuAwake(quiet){if(KJ.active)return;KJ.active=true;KJ.rise=quiet?1:0;KJ.quiet=!!quiet;
+  const W_=y=>clamp(st.axis[y],2,GW-3);KJ.x=W_(2)+0.5;KJ.y=2.5;KJ.last=-1;   // il surgit en haut de la vallée, puis zigzague d'un versant à l'autre
+  KJ.path=[[4,-1],[7,1],[10,-1],[13,1]].map(([y,sd])=>{   // il passe au milieu des anciennes forêts, d'un versant à l'autre
+    const c=[];for(let yy=y-1;yy<=y+1;yy++)for(let x=0;x<GW;x++){const k=yy*GW+x;if(cov0[k]===0&&Math.sign(x-st.axis[yy])===sd)c.push(k)}
+    c.sort((a,b)=>a%GW-b%GW);return c.length?c[c.length>>1]:y*GW+clamp(W_(y)+7*sd,1,GW-2)}).concat([15*GW+W_(15)]);
+  if(quiet)return;
+  Snd.roar();Snd.thunder(true);flash=1;shake=16;
+  notify("castor","VOUS AVEZ RASÉ MA FORÊT 🦫💢 LA NATURE SE VENGE !",{long:true});
+  setTimeout(()=>notify("voisin","OK. Ça, c'était PAS dans l'appli 😱📱"),2200)}
+function kaijuStep(c){const cx=c%GW,cy=c/GW|0;   // ses pas : la forêt repousse, le béton neuf redevient marais, les fossés se rebouchent
+  for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){if(dx*dx+dy*dy>10)continue;const x=cx+dx,y=cy+dy;if(x<0||y<0||x>=GW||y>=GH-2)continue;const k=y*GW+x;
+    if(sea[k]||cov0[k]===4||DAM[k])continue;let ch=false;
+    if(dist[k]===0){if(fr[k]===2&&fr0[k]!==2){fr[k]=fr0[k];ch=true}}   // rivière redressée : il lui rend ses courbes
+    else{if(cov[k]===3){cov[k]=0;KJ.planted++;ch=true}else if(cov[k]===4){cov[k]=5;ch=true}if(fr[k]===2){fr[k]=0;ch=true}}
+    if(ch){born[k]=now;if(!KJ.quiet)burstAt(k,"#3fbf6a",3)}}}
+function kaijuUpdate(dt){
+  if(!KJ.active){if(KJ.rest<0)return;   // après le barrage, il va s'asseoir sur le versant pour ne pas cacher la ville
+    const tx=KJ.rest%GW+0.5,ty=(KJ.rest/GW|0)+0.5,dx=tx-KJ.x,dy=ty-KJ.y,d=Math.hypot(dx,dy),v=3*dt;if(Math.abs(dx)>0.05)KJ.dir=dx>0?1:-1;
+    if(d<=v){KJ.x=tx;KJ.y=ty;KJ.rest=-1}else{KJ.x+=dx/d*v;KJ.y+=dy/d*v}return}
+  if(KJ.rise<1){KJ.rise=Math.min(1,KJ.rise+dt/1.6);shake=Math.max(shake,6);if(KJ.rise>=1&&!KJ.quiet)Snd.roar();return}
+  const j=KJ.path[0],tx=j%GW+0.5,ty=(j/GW|0)+0.5,dx=tx-KJ.x,dy=ty-KJ.y,d=Math.hypot(dx,dy),v=7*dt;if(Math.abs(dx)>0.05)KJ.dir=dx>0?1:-1;
+  if(d<=v){KJ.x=tx;KJ.y=ty;KJ.path.shift();if(!KJ.path.length)kaijuArrive(j);return}
+  KJ.x+=dx/d*v;KJ.y+=dy/d*v;const k=(KJ.y|0)*GW+(KJ.x|0);if(k!==KJ.last){KJ.last=k;kaijuStep(k)}
+  if(!KJ.quiet){KJ.stepT-=dt;if(KJ.stepT<=0){KJ.stepT=0.3;Snd.thud();shake=Math.max(shake,5)}}}
+function kaijuArrive(j){KJ.active=false;KJ.visits++;for(const H of [8,6,5,4])if(placeDam(j,H,true))break;   // juste au-dessus de la ville : c'est là qu'un barrage protège le mieux
+  const y=j/GW|0,ry=Math.max(2,y-4);KJ.rest=ry*GW+clamp(st.axis[ry]-9,1,GW-2);
+  if(!KJ.quiet){Snd.thud();shake=12;burstAt(j,"#b8b8c4",16);notify("castor","Voilà. Forêt replantée, fossés rebouchés, et un barrage juste AU-DESSUS de la ville pour retenir la vague. Ne recommence pas 🦫😤",{long:true})}
+  KJ.quiet=false;spent=tally();ui()}
+function kaijuFlush(){KJ.quiet=true;KJ.rise=1;let n=0;while(KJ.active&&n++<5000)kaijuUpdate(0.05);KJ.quiet=false;
+  if(KJ.rest>=0){KJ.x=KJ.rest%GW+0.5;KJ.y=(KJ.rest/GW|0)+0.5;KJ.rest=-1}}
+function drawKaiju(){if(!KJ.active&&!KJ.visits||SS<3)return;const r=KJ.active?KJ.rise:1;
+  P(KJ.x,KJ.y,zAt(KJ.x,KJ.y));const bx=pt[0],by=pt[1],sz=SS*4.2,walk=KJ.active&&r>=1,bob=walk?Math.abs(Math.sin(now*9))*SS*0.6:Math.sin(now*2)*SS*0.08;
+  if(KJ.active){g.fillStyle="rgba(255,60,60,"+(0.18+0.08*Math.sin(now*8)).toFixed(3)+")";g.beginPath();g.ellipse(bx,by-sz*0.45*r,sz*0.6,sz*0.5*r,0,0,6.3);g.fill()}
+  g.fillStyle="rgba(0,0,0,.22)";g.beginPath();g.ellipse(bx,by,sz*0.45,sz*0.16,0,0,6.3);g.fill();
+  g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";   // emojis opaques : le texte reprend l'alpha de fillStyle
+  g.save();g.translate(bx,by-sz*0.45*r-bob);g.scale(-KJ.dir,1);g.font=(sz|0)+"px sans-serif";g.fillText("🦫",0,0);g.restore();
+  if(KJ.active){g.font=(SS*1.6|0)+"px sans-serif";g.fillText("💢",bx+sz*0.3,by-sz*0.95*r-bob)}}
 const TEASE=[];
 
 /* =====================================================================
@@ -2013,7 +2108,7 @@ function liveStep(){dmg+=countWet();
     wetNow[i]=w}}
 const PROG=LS.get("gag-proto",{});
 try{localStorage.removeItem("gag-proto-m1")}catch(e){}   // ancienne clé de la mission 1, plus utilisée
-const unlocked=k=>{const req=PM[k].after||(k?PM[k-1].key:null);return !req||!!(PROG[req]&&PROG[req].won)};   // after : mission à réussir avant (sinon la précédente)
+const unlocked=k=>{if(PM[k].secret)return !!PROG.secret;if(PROG.cheat)return true;const req=PM[k].after||(k?PM[k-1].key:null);return !req||!!(PROG[req]&&PROG[req].won)};   // after : mission à réussir avant (sinon la précédente)
 
 function loadMission(k){
   P_=PM[k];M=MISSIONS[P_.mi];BUDGET=M.budget;DAYS=M.script.days;
@@ -2032,6 +2127,7 @@ function loadMission(k){
   if(QUAL){const c=st.cap,y=c/GW|0;for(const dx of [2,-2,3,-3]){const j=c+dx;if((dist[j]===2||dist[j]===3)&&cov0[j]!==4){INTAKE=j;break}}}
   for(let i=0;i<N;i++)Cd[i]=0;
   computeDN();geometry();for(let i=0;i<N;i++){Wd[i]=W[i];born[i]=-9}
+  if(P_.kaiju){BUDGET=1e9;kaijuReset()}   // tout est gratuit : la carte bleue de la mairie
   spent=0;painted=0;hintLvl=0;stats={forest:0,prairie:0,highForest:0,hedge:0,meanderTown:0,wetland:0,townRiver:0};said.clear();runOnce.clear();
   tool=P_.tools[0];peakSoFar=0;tracers.length=0;
   buildTools();buildGoals();buildBrief();
@@ -2082,7 +2178,7 @@ function startMission(k){
   loadMission(k);setPhase("brief");$("brief").hidden=false;Snd.whoosh();
 }
 function launch(){
-  if(phase!=="prep")return;hideCoach(99);skyH=[];vapor.length=0;dmg=0;wetNow.fill(0);wetSay=0;if(P_.live)fast=false;
+  if(phase!=="prep")return;if(P_.kaiju)kaijuFlush();hideCoach(99);skyH=[];vapor.length=0;dmg=0;wetNow.fill(0);wetSay=0;if(P_.live)fast=false;
   s.restore(snap);s.resetRun();st.etpDay=M.script.etp[0][1];acc=0;peakSoFar=0;runOnce.clear();tracers.length=0;
   setPhase("run");Snd.whoosh();
   const r=M.script.rain.find(e=>e[1]>=20)||M.script.rain[0];sayPool("meteo",r?{mm:r[1]*r[2],h:r[2]}:{});
@@ -2157,8 +2253,9 @@ function finish(){
   $("starLbl").innerHTML=P_.stars.map((S,j)=>`<span class="${lit[j]?"on":""}">${S.l}</span>`).join("");
   $("learn").innerHTML="<b>💡 À retenir</b>"+(P_.learnFn?P_.learnFn(r):P_.learn).map(t=>"<p>"+t+"</p>").join("");
   const k=PM.indexOf(P_),nx=$("bNext");
-  if(k+1<PM.length&&unlocked(k+1)){nx.disabled=false;nx.textContent=PM[k+1].bonus?"Bonus "+PM[k+1].num+" ▶":"Mission "+(k+2)+" ▶";nx.onclick=()=>{Snd.click();startMission(k+1)}}
-  else if(k+1<PM.length){nx.disabled=true;nx.textContent=(PM[k+1].bonus?"Bonus "+PM[k+1].num:"Mission "+(k+2))+" 🔒";nx.onclick=null}
+  const more=k+1<PM.length&&!(PM[k+1].secret&&!PROG.secret);   // le niveau secret reste caché tant qu'on n'a pas le code
+  if(more&&unlocked(k+1)){nx.disabled=false;nx.textContent=PM[k+1].bonus?"Bonus "+PM[k+1].num+" ▶":"Mission "+(k+2)+" ▶";nx.onclick=()=>{Snd.click();startMission(k+1)}}
+  else if(more){nx.disabled=true;nx.textContent=(PM[k+1].bonus?"Bonus "+PM[k+1].num:"Mission "+(k+2))+" 🔒";nx.onclick=null}
   else{nx.disabled=false;nx.textContent="🗺️ Missions";nx.onclick=()=>{Snd.click();$("end").hidden=true;openMissions()}}
   const stEls=document.querySelectorAll(".star");stEls.forEach(e=>e.classList.remove("lit"));
   setTimeout(()=>{$("end").hidden=false;if(HASH)stEls.forEach((e,j)=>lit[j]&&e.classList.add("lit"));drawWave($("endChart"),st.hist,baseHist,true);
@@ -2425,7 +2522,7 @@ function applyCost(j){const T=TOOLS[tool];let c2=cov[j],f2=fr[j];
   else{c2=cov0[j];f2=fr0[j]}
   if(c2===cov[j]&&f2===fr[j])return null;return{c2,f2,dc:P_.free?0:costCov(c2,j)+costFr(f2,j)-costCov(cov[j],j)-costFr(fr[j],j)}}
 function paintAt(i,first){
-  if(!canEdit()||i<0)return;let changed=0,refused=false;const T=TOOLS[tool];
+  if(!canEdit()||i<0||(P_.kaiju&&KJ.active))return;let changed=0,refused=false;const T=TOOLS[tool];
   if(T.kind==="bag"){if(first)bagClick(i);return}
   if(T.kind==="dam"){if(first)damClick(i);return}
   if(T.kind==="pump"){if(first)pumpClick(i);return}
@@ -2457,7 +2554,7 @@ function pumpClick(i){if(i<0)return;
   if(spent+s.COST_PUMP>BUDGET){Snd.buzz();sayOnce("broke","mairie","Budget à sec 💸 Clique sur une pompe pour la retirer.");return}
   s.setPump(i,1);spent=tally();born[i]=now;painted++;stats.pumps=(stats.pumps||0)+1;Snd.thud();burstAt(i,"#4d96f7",10);bump();P_.prepTalk();coachPaint();ui()}
 function bump(){const e=$("coins");e.classList.add("bump");clearTimeout(bump.t);bump.t=setTimeout(()=>e.classList.remove("bump"),120)}
-function resetMap(){BAGS.fill(0);cov.set(cov0);fr.set(fr0);s.pump.fill(0);s.setPump(0,0);s.res.fill(0);s.setRes(0,0);s.soilv.fill(0);s.setOrifices([]);if(dams.length){h.set(h0);dams=[];DAM.fill(0);geometry();computeDN()}damPrev=null;spent=0}
+function resetMap(){BAGS.fill(0);if(P_.kaiju)kaijuReset();cov.set(cov0);fr.set(fr0);s.pump.fill(0);s.setPump(0,0);s.res.fill(0);s.setRes(0,0);s.soilv.fill(0);s.setOrifices([]);if(dams.length){h.set(h0);dams=[];DAM.fill(0);geometry();computeDN()}damPrev=null;spent=0}
 function applySolution(){if(!canEdit())return;resetMap();
   if(P_.sol)P_.sol();else M.sol.apply(solOps((i,H)=>placeDam(i,H,true)));
   const ch=[];for(let i=0;i<N;i++)if(cov[i]!==cov0[i]||fr[i]!==fr0[i])ch.push(i);ch.sort((a,b)=>h[a]-h[b]);
@@ -2567,7 +2664,7 @@ function coachPaint(){if(coachStep<0)return;const c=P_.coach[coachStep];if(c.wai
    ===================================================================== */
 function buildTools(){const box=$("toolbox");box.innerHTML="";
   for(const k of P_.tools){const T=TOOLS[k],b=document.createElement("button");b.className="tool";b.id="tool-"+k;b.dataset.t=k;
-    b.innerHTML=`${(P_.newTools||[]).includes(k)?'<span class="new">NOUVEAU</span>':""}<span class="em">${T.em}</span><span class="nm">${T.nm}</span><span class="pr">${T.pr}</span>`;
+    b.innerHTML=`${(P_.newTools||[]).includes(k)?'<span class="new">NOUVEAU</span>':""}<span class="em">${T.em}</span><span class="nm">${T.nm}</span><span class="pr">${P_.free&&T.kind!=="erase"?"gratuit":T.pr}</span>`;
     b.onclick=()=>{tool=k;setHand(false);Snd.click();ui()};
     b.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){clearTimeout(tipT);tipT=setTimeout(()=>showTip(k,b),350)}});
     b.addEventListener("pointerleave",()=>hideTip());
@@ -2634,7 +2731,7 @@ function goalLine(G){const [t,v]=goalTitle(G);
   if(G.g==="soak")return["🏠","Mettre au moins <b>"+G.n+" maisons</b> les pieds dans l'eau 😈"];
   if(G.g==="dmg")return["💦","Garder les dégâts sous <b>"+Math.round((1-G.k)*100)+" %</b> de ce qu'ils seraient sans toi<br><small>chaque minute où une maison a les pieds dans l'eau compte</small>"]}
 function buildBrief(){
-  const lis=P_.goals.map(goalLine).filter(Boolean).concat([P_.free?["🪙","Budget : <b>illimité</b>. Détruire, c'est gratuit 😈"]:["🪙","Budget : <b>"+BUDGET+" pièces</b>"]]);
+  const lis=P_.goals.map(goalLine).filter(Boolean).concat([P_.card?["💳","Budget : la carte bleue de la mairie. Kevin l'a trouvée aussi 😬"]:P_.free?["🪙","Budget : <b>illimité</b>. Détruire, c'est gratuit 😈"]:["🪙","Budget : <b>"+BUDGET+" pièces</b>"]]);
   for(const k of P_.newTools||[]){const T=TOOLS[k];lis.push([T.em,"Nouvel outil : <b>"+T.nm+"</b> ("+T.pr+")"])}
   $("briefPanel").innerHTML=`<div class="kicker">${P_.bonus?"Mission bonus "+P_.num:"Mission "+P_.num}</div><h2>${P_.title} ${P_.emoji}</h2><p class="alert">⚠️ ${P_.alert}</p>`+
     P_.story.map(t=>"<p>"+t+"</p>").join("")+`<ul class="olist">${lis.map(l=>`<li><span class="e">${l[0]}</span><span>${l[1]}</span></li>`).join("")}</ul>`+
@@ -2645,7 +2742,7 @@ function briefGo(){Snd.click();$("brief").hidden=true;if(phase!=="brief")return;
   if(!LS.get("gag-coach-"+P_.key,0))setTimeout(()=>showCoach(0),900)}
 function openMissions(){
   const st_=k=>{const p=PROG[PM[k].key];return p?"★".repeat(p.stars)+"☆".repeat(3-p.stars):"☆☆☆"};
-  $("mlist").innerHTML=PM.map((p,k)=>{const ok=unlocked(k);return `<button class="mcard ${ok?"":"locked"}" data-k="${k}" ${ok?"":"disabled"}><span class="mn">${p.num}</span><span class="mt">${p.title} ${p.emoji}</span><span class="ms">${ok?st_(k):"🔒"}</span></button>`}).join("")+
+  $("mlist").innerHTML=PM.map((p,k)=>{if(p.secret&&!PROG.secret)return "";const ok=unlocked(k);return `<button class="mcard ${ok?"":"locked"}" data-k="${k}" ${ok?"":"disabled"}><span class="mn">${p.num}</span><span class="mt">${p.title} ${p.emoji}</span><span class="ms">${ok?st_(k):"🔒"}</span></button>`}).join("")+
     TEASE.map((t,j)=>`<button class="mcard locked" disabled><span class="mn">${PM.length+1+j}</span><span class="mt">${t}</span><span class="ms">bientôt</span></button>`).join("");
   for(const b of $("mlist").querySelectorAll("button[data-k]"))b.onclick=()=>{Snd.click();startMission(+b.dataset.k)};
   $("missions").hidden=false}
@@ -2655,7 +2752,7 @@ const WEATHER=()=>P_.season?(st.rain.left>0?"🌧️":st.etpDay>=6?"🥵":"☀�
 function ui(force){
   const left=BUDGET-spent,co=$("coins");co.textContent=P_.free?"🪙 gratuit":"🪙 "+left;co.classList.toggle("low",left<BUDGET*0.08);
   for(const b of document.querySelectorAll(".tool"))b.classList.toggle("on",b.dataset.t===tool);
-  $("bBrush").classList.toggle("hide",TOOLS[tool].kind==="pump"||TOOLS[tool].kind==="bag");$("bBrush").textContent=TOOLS[tool].kind==="dam"?"📏 "+damH+" m":brush===3?"🖌️ Gros":"✏️ Fin";
+  $("bBrush").classList.toggle("hide",TOOLS[tool].kind==="pump"||TOOLS[tool].kind==="bag"); $("bBrush").textContent=TOOLS[tool].kind==="dam"?"📏 "+damH+" m":brush===3?"🖌️ Gros":"✏️ Fin";
   $("bSound").classList.toggle("off",!Snd.on);$("bSound").textContent=Snd.on?"🔊":"🔇";$("bMusic").classList.toggle("off",!Snd.musOn);
   $("bFast").textContent=fast?"▶️ Normal":"⏩ Accélérer";
   const clk=$("clock");clk.classList.remove("alarm");
@@ -2843,6 +2940,7 @@ let last=performance.now(),birdT=0,fishT=0,thunderT=2;
 function update(dt){
   now+=dt;
   if(phase==="title")cam.rotT+=dt*0.06;
+  if(P_.kaiju&&(phase==="prep"||!KJ.active))kaijuUpdate(dt);
   cam.rot+=(cam.rotT-cam.rot)*Math.min(1,dt*7);cam.zoom+=(cam.zoomT-cam.zoom)*Math.min(1,dt*8);
   cam.px+=(cam.pxT-cam.px)*Math.min(1,dt*8);cam.py+=(cam.pyT-cam.py)*Math.min(1,dt*8);
   cs=Math.cos(cam.rot);sn=Math.sin(cam.rot);SS=cam.S*cam.zoom;OX=cam.cx+cam.px;OY=cam.cy+cam.py;
@@ -2885,7 +2983,7 @@ function draw(dt){
   resStats();for(let k=0;k<order.length;k++)drawTile(order[k]);
   skirts();
   if(STORM>0.02){g.fillStyle="rgba(40,50,72,"+(STORM*0.12).toFixed(3)+")";g.fillRect(0,0,VW,VH)}
-  tracerLayer(dt);vaporLayer(dt);fxLayer(dt);
+  tracerLayer(dt);vaporLayer(dt);if(P_.kaiju&&phase!=="title")drawKaiju();fxLayer(dt);
   if(phase==="prep"&&ZONE&&TOOLS[tool].zone){const a_=0.16+0.06*Math.sin(now*3);g.fillStyle="rgba(123,97,255,"+a_.toFixed(3)+")";g.strokeStyle="rgba(123,97,255,.55)";g.lineWidth=1;
     for(let j=0;j<N;j++){if(!ZONE[j]||cov[j]===4||sea[j])continue;const x=j%GW,y=j/GW|0,a=y*CW+x,b=a+1,c=a+CW+1,d=a+CW;
       g.beginPath();g.moveTo(CX[a],CY[a]);g.lineTo(CX[b],CY[b]);g.lineTo(CX[c],CY[c]);g.lineTo(CX[d],CY[d]);g.closePath();g.fill();g.stroke()}}
@@ -3002,8 +3100,25 @@ new ResizeObserver(()=>document.documentElement.style.setProperty("--dh",$("dock
 $("bLang").onclick=()=>{Snd.click();const l=LANG==="fr"?"en":"fr";LS.set("gag-lang",l);location.href=pageOf(l)+"?lang"};
 $("bPlay").onclick=()=>{Snd.init();goLandscape();cam.rotT=Math.round((cam.rot-0.42)/(2*Math.PI))*2*Math.PI+0.42;
   if(!PROG.m1){startMission(0);return}$("title").hidden=true;openMissions()};
-window.addEventListener("keydown",e=>{if(!canEdit())return;const n=+e.key;if(n>=1&&n<=P_.tools.length){tool=P_.tools[n-1];setHand(false)}else if(e.key===" "){e.preventDefault();launch()}ui()});
+window.addEventListener("keydown",e=>{if(!canEdit()||e.target.tagName==="INPUT")return;const n=+e.key;if(n>=1&&n<=P_.tools.length){tool=P_.tools[n-1];setHand(false)}else if(e.key===" "){e.preventDefault();launch()}ui()});
 $("coach").addEventListener("click",e=>{if(e.target.tagName==="BUTTON")return;const c=P_.coach[coachStep];if(c&&c.btn&&!c.target)showCoach(coachStep+1)});
+
+/* ----- codes secrets : toucher 5 fois le logo ouvre le champ -----
+   POMPON : toutes les missions débloquées · CASTOR : le niveau secret « Kevin aux commandes » */
+let logoTaps=0,logoT=0;
+for(const el of document.querySelectorAll(".logo,.brand,#missions .kicker"))el.addEventListener("click",()=>{
+  const t=performance.now();logoTaps=t-logoT<1200?logoTaps+1:1;logoT=t;
+  if(logoTaps>=5){logoTaps=0;Snd.init();Snd.click();openCheat()}});
+function openCheat(){const inp=$("cheatIn");inp.value="";inp.classList.remove("bad");$("cheatMsg").textContent="Tape un code, puis Valider.";$("cheat").hidden=false;setTimeout(()=>inp.focus(),50)}
+function cheat(){const inp=$("cheatIn"),c=inp.value.normalize("NFD").replace(/[^A-Za-z0-9]/g,"").toUpperCase();
+  if(c==="POMPON"){PROG.cheat=1;saveProg();$("cheat").hidden=true;Snd.fanfare();confettiBurst();
+    notify("mamie","Pompon a ouvert toutes les portes de la vallée 🐈🔓 Toutes les missions sont débloquées !");if(!$("missions").hidden)openMissions()}
+  else if(c==="CASTOR"||c==="BEAVER"){PROG.secret=1;saveProg();$("cheat").hidden=true;Snd.thunder(true);shake=14;flash=1;
+    notify("voisin","Code accepté 😎 J'ai invoqué un ami. Un GRAND ami. Regarde tout en bas des missions 🦫",{long:true});
+    if(phase==="title"||!$("missions").hidden)openMissions()}
+  else{Snd.buzz();inp.classList.remove("bad");void inp.offsetWidth;inp.classList.add("bad");$("cheatMsg").textContent="Code inconnu 🤔 Essaie encore."}}
+$("bCheatOk").onclick=cheat;$("bCheatX").onclick=()=>{Snd.click();$("cheat").hidden=true};
+$("cheatIn").addEventListener("keydown",e=>{if(e.key==="Enter")cheat()});
 
 /* ----- démarrage -----
    Raccourcis de test dans l'adresse : #prep, #sol, #run, #end, #badge (carte), #award (cérémonie) (mission 1)
