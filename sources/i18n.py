@@ -1,4 +1,5 @@
 """Traduction anglaise du jeu : le français de template.html reste la seule source.
+(Les textes des missions n'y sont pas : ils ont leurs propres fichiers anglais, missions/en/, voir missions.py.)
 
 Chaque texte (texte entre balises HTML, attributs title/alt, chaîne JavaScript) est repéré par un
 identifiant tiré de son contenu ; sources/en.json donne sa version anglaise.

@@ -1,7 +1,7 @@
 # Goutte à goutte : génère les pages web et les applis Android.
 #
 #   make            aide
-#   make web        le jeu (docs/index.html et docs/en/index.html) depuis sources/ et fiches/ (python3 suffit)
+#   make web        le jeu (docs/index.html et docs/en/index.html) depuis sources/, fiches/ et missions/ (python3 suffit)
 #   make apk        appli autonome (Capacitor, jeu embarqué) : APK signé, à copier sur le téléphone
 #   make aab        appli autonome : paquet pour le Play Store
 #   make debug      appli autonome : APK de test (sans la clé de signature)
@@ -40,8 +40,8 @@ help:
 # ---------- pages web (sur la machine) ----------
 WEB := docs/index.html docs/en/index.html
 web: $(WEB)
-$(WEB) &: sources/build.py sources/sim.js sources/template.html sources/en.json sources/i18n.py sources/fiches.py \
-          $(wildcard fiches/*/*/*.md)
+$(WEB) &: sources/build.py sources/sim.js sources/template.html sources/en.json sources/i18n.py sources/fiches.py sources/missions.py \
+          $(wildcard fiches/*/*/*.md) $(wildcard missions/*/*.md)
 	python3 sources/build.py
 
 all: web apk aab twa

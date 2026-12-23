@@ -2,7 +2,8 @@
 - français : sources/sim.js + sources/template.html -> docs/index.html
 - anglais  : les mêmes fichiers, textes remplacés par sources/en.json -> docs/en/index.html
   (voir sources/i18n.py ; un texte pas encore traduit reste en français).
-Les fiches enseignants (Markdown, fiches/) y sont intégrées par sources/fiches.py.
+Les fiches enseignants (Markdown, fiches/) y sont intégrées par sources/fiches.py,
+les textes des missions (Markdown, missions/) par sources/missions.py.
 C'est aussi une appli installable (PWA) : manifeste, service worker pour jouer hors ligne,
 police Fredoka embarquée (licence OFL, sources/fonts/OFL.txt). Les icônes viennent de sources/icon.py.
 La politique de confidentialité (demandée par les magasins d'applis) vient de sources/confidentialite/<langue>.md
@@ -103,6 +104,8 @@ def build(out_path, lang, root_rel=""):
             print(f"  {len(missing)} texte(s) pas encore traduit(s), laissés en français (python3 sources/i18n.py todo)")
     import fiches   # fiches enseignants (fiches/), après la traduction
     template = fiches.inject(template, lang)
+    import missions   # textes des missions (missions/), après la traduction eux aussi
+    template = missions.inject(template, lang)
     extra = APP_HEAD.format(root=root_rel, **APP_TEXT[lang])
     html = HEAD.format(lang=lang, extra=extra) + template.replace("/*SIM*/", sim) + "\n</body>\n</html>\n"
     out_path.write_text(html, encoding="utf-8")

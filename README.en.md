@@ -123,13 +123,13 @@ What the game does not show at all: the town's drinking water and wastewater, er
 
 ## Building the game
 
-The published game is in `docs/`, generated from `sources/` and `fiches/`:
+The published game is in `docs/`, generated from `sources/`, `fiches/` and `missions/`:
 
 ```
 make web        # or: python3 sources/build.py
 ```
 
-Only Python 3 is needed. After changing the French text in `sources/template.html`, `python3 sources/i18n.py todo` lists new or changed texts, to translate in `sources/en.json` (`en` field). Until a text is translated, the English version shows it in French, and `build.py` reports it.
+Only Python 3 is needed. After changing the French text in `sources/template.html`, `python3 sources/i18n.py todo` lists new or changed texts, to translate in `sources/en.json` (`en` field). Until a text is translated, the English version shows it in French, and `build.py` reports it. The mission texts (title, briefing, “Remember”, hints, solution) are not in `template.html` but in `missions/`: one file per mission and per language (see [`missions/LISEZMOI.md`](missions/LISEZMOI.md), in French).
 
 The engine test benches (`sources/test.js`, `soltest.js`, `mdtest.js`, `bilan.js`) need Node.js, available in the build container: `make shell`, then `cd sources && node soltest.js`.
 
@@ -147,12 +147,14 @@ The engine test benches (`sources/test.js`, `soltest.js`, `mdtest.js`, `bilan.js
 | `sources/en.json`, `sources/i18n.py` | English translation, text by text, and the tool that keeps it up to date |
 | `sources/confidentialite/` | Privacy policy (Markdown), in French and English |
 | `sources/fiches.py` | Converts the teacher's notes to HTML for the game |
+| `sources/missions.py` | Reads the mission texts for the game |
 | `sources/build.py` | Assembles everything into one file per language, in `docs/` |
 | `sources/icon.py` | Draws the app icon |
 | `sources/banniere.py` | Draws the 1024 × 500 app store banner, in French and English (`fastlane/…/images/featureGraphic.png`) |
 | `sources/fonts/` | Embedded Fredoka font (SIL OFL licence, see `OFL.txt`) |
 | `sources/test.js`, `soltest.js`, `mdtest.js`, `bilan.js` | Off-screen test benches: strategies per mission, solutions, mission 9, mass balance |
 | `fiches/` | Teacher's notes in Markdown, in French (`fr/`) and English (`en/`) |
+| `missions/` | Mission texts in Markdown (title, briefing, “Remember”, hints, solution), in French (`fr/`) and English (`en/`) |
 | `fastlane/metadata/android/` | App listing for F-Droid and IzzyOnDroid: title, descriptions, per-version changes, icon, banner, screenshots. Texts and images also serve for the Play Store |
 | `fdroid/` | F-Droid build recipe (reference copy of the file submitted to fdroiddata), inclusion request text (`merge-request.md`) and publishing steps (`LISEZMOI.md`, in French) |
 | `captures/` | Screenshots for this document |

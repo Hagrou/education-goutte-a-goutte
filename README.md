@@ -123,13 +123,13 @@ Ce que le jeu ne montre pas du tout : l'eau potable et les rejets de la ville, l
 
 ## Fabriquer le jeu
 
-Le jeu publié est dans `docs/`, produit à partir de `sources/` et de `fiches/` :
+Le jeu publié est dans `docs/`, produit à partir de `sources/`, de `fiches/` et de `missions/` :
 
 ```
 make web        # ou : python3 sources/build.py
 ```
 
-Il faut seulement Python 3. Après une modification du texte français de `sources/template.html`, `python3 sources/i18n.py todo` liste les textes nouveaux ou changés, à traduire dans `sources/en.json` (champ `en`). Tant qu'un texte n'est pas traduit, la version anglaise l'affiche en français, et `build.py` le signale.
+Il faut seulement Python 3. Après une modification du texte français de `sources/template.html`, `python3 sources/i18n.py todo` liste les textes nouveaux ou changés, à traduire dans `sources/en.json` (champ `en`). Tant qu'un texte n'est pas traduit, la version anglaise l'affiche en français, et `build.py` le signale. Les textes des missions (titre, présentation, « À retenir », indices, solution) ne sont pas dans `template.html` mais dans `missions/` : un fichier par mission et par langue (voir [`missions/LISEZMOI.md`](missions/LISEZMOI.md)).
 
 Les bancs de test du moteur (`sources/test.js`, `soltest.js`, `mdtest.js`, `bilan.js`) demandent Node.js, disponible dans le conteneur de build : `make shell`, puis `cd sources && node soltest.js`.
 
@@ -147,12 +147,14 @@ Les bancs de test du moteur (`sources/test.js`, `soltest.js`, `mdtest.js`, `bila
 | `sources/en.json`, `sources/i18n.py` | Traduction anglaise, texte par texte, et l'outil qui la tient à jour |
 | `sources/confidentialite/` | Politique de confidentialité (Markdown), en français et en anglais |
 | `sources/fiches.py` | Convertit les fiches enseignants en HTML pour le jeu |
+| `sources/missions.py` | Lit les textes des missions pour le jeu |
 | `sources/build.py` | Assemble le tout en un fichier par langue, dans `docs/` |
 | `sources/icon.py` | Dessine l'icône de l'appli |
 | `sources/banniere.py` | Dessine la bannière 1024 × 500 des magasins d'applis, en français et en anglais (`fastlane/…/images/featureGraphic.png`) |
 | `sources/fonts/` | Police Fredoka embarquée (licence SIL OFL, voir `OFL.txt`) |
 | `sources/test.js`, `soltest.js`, `mdtest.js`, `bilan.js` | Bancs de test hors écran : stratégies par mission, solutions, mission 9, bilan de masse |
 | `fiches/` | Fiches enseignants en Markdown, en français (`fr/`) et en anglais (`en/`) |
+| `missions/` | Textes des missions en Markdown (titre, présentation, « À retenir », indices, solution), en français (`fr/`) et en anglais (`en/`) |
 | `fastlane/metadata/android/` | Fiche de l'appli pour F-Droid et IzzyOnDroid : titre, descriptions, nouveautés par version, icône, bannière, captures. Textes et images servent aussi pour le Play Store |
 | `fdroid/` | Recette de compilation pour F-Droid (copie de référence du fichier proposé à fdroiddata), texte de la demande d'inclusion (`merge-request.md`) et marche à suivre pour publier (`LISEZMOI.md`) |
 | `captures/` | Captures d'écran pour ce document |

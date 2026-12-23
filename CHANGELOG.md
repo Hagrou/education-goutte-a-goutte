@@ -7,6 +7,9 @@
 - Les fiches sont rangées par niveau dans `fiches/<langue>/<niveau>/` ; l'adresse `#prof-seconde` ouvre un niveau.
 - Le jeu est annoncé « à partir de 9 ans ».
 
+**Dans le dépôt**
+- Les textes des missions (titre, présentation, « À retenir », indices, solution) sont sortis du code : un fichier Markdown par mission dans `missions/<langue>/`, assemblés par `make web` (voir `missions/LISEZMOI.md`).
+
 ## 2.0 (décembre 2026)
 
 Une nouvelle version du jeu, refaite de fond en comble : l'interface de la 1.0 était jugée trop chargée et trop sérieuse. Le moteur de simulation (`sources/sim.js`) reste le même.
