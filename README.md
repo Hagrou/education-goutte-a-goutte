@@ -32,7 +32,7 @@ Goutte à goutte est un jeu sérieux pour comprendre le cycle de l'eau et ses en
 
 **Aucune donnée n'est collectée** : pas de compte, pas de publicité. Les missions réussies et les badges restent dans le navigateur de l'appareil.
 
-## Ce qu'on y fait
+## Principes
 
 Chaque mission pose un problème : une crue qui menace la ville, une rivière à sec en été, une eau du robinet polluée… On aménage la vallée avec un budget de pièces, puis on lance la météo. Chaque objectif est comparé à ce qui se passerait **« sans toi »**, sur le même terrain et avec la même pluie. On peut recommencer autant qu'on veut. Le bouton « 💡 Indice » donne des conseils, puis propose une solution qui marche.
 
@@ -71,7 +71,7 @@ Les fiches s'impriment ou s'enregistrent en PDF. Le bouton « ▶ Lancer la miss
 
 Les fiches sont de simples fichiers texte, dans [`fiches/`](fiches/) : chacun peut les adapter (voir [`fiches/LISEZMOI.md`](fiches/LISEZMOI.md)).
 
-## Le modèle
+## Modèle
 
 La simulation avance par pas de 10 minutes sur une grille de 44 × 28 cases de terre, de 250 m de côté. Chaque case porte trois stocks d'eau, en millimètres : la lame d'eau en surface, la réserve du sol et la nappe.
 
@@ -119,7 +119,8 @@ Ce que le jeu simplifie au point de pouvoir induire en erreur :
 - **La pluie** tombe partout pareil.
 - **La mission 9** compare des voies dont les effets réels dépendent fortement des sols, des nappes et des cultures. Le gain du sol vivant et de l'effet brise-vent sont des hypothèses ; la sobriété n'est représentée que par des parcelles rendues à la prairie. La réserve est simplifiée : saisons raccourcies, évaporation et qualité de l'eau stockée approchées. Le jeu donne des ordres de grandeur sur un cas fictif, pas un avis sur des projets réels, dont l'évaluation fait l'objet de débats.
 
-Ce que le jeu ne montre pas du tout : l'eau potable et les rejets de la ville, l'érosion et l'envasement, l'interception de la pluie par le feuillage, la neige, les milieux vivants que protège le débit minimal et le changement climatique.
+
+Absent du jeu : l'eau potable et les rejets de la ville, l'érosion et l'envasement, l'interception de la pluie par le feuillage, la neige, les milieux vivants que protège le débit minimal et le changement climatique.
 
 ## Fabriquer le jeu
 
@@ -166,7 +167,7 @@ Les bancs de test du moteur (`sources/test.js`, `soltest.js`, `mdtest.js`, `bila
 
 ## Versions
 
-La version actuelle est la **2.0** : voir le [journal des versions](CHANGELOG.md). La version 1.0, avec son interface d'origine, son bac à sable et sa documentation détaillée de la démarche, reste disponible avec le tag [`1.0`](https://github.com/Hagrou/education-goutte-a-goutte/tree/1.0).
+La version actuelle est la **2.0.1** : voir le [journal des versions](CHANGELOG.md). La version 1.0, avec son interface d'origine, son bac à sable et sa documentation détaillée de la démarche, reste disponible avec le tag [`1.0`](https://github.com/Hagrou/education-goutte-a-goutte/tree/1.0).
 
 ## Soutenir le projet
 

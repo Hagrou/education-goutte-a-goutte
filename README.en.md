@@ -32,7 +32,7 @@ Drop by Drop is a serious game for understanding the water cycle and what is at 
 
 **No data is collected**: no account, no ads. Completed missions and badges stay in the device's browser.
 
-## What you do
+## Principles
 
 Each mission sets a problem: a flood threatening the town, a river running dry in summer, polluted tap water… You shape the valley with a budget of coins, then start the weather. Each goal is compared with what would happen **“without you”**, on the same land with the same rain. You can try again as often as you like. The “💡 Hint” button gives tips, then offers a solution that works.
 
@@ -71,7 +71,7 @@ The notes can be printed or saved as PDF. The “▶ Start the mission” button
 
 The notes are plain text files in [`fiches/`](fiches/) (`en/` for English): anyone can adapt them (see [`fiches/LISEZMOI.md`](fiches/LISEZMOI.md), in French).
 
-## The model
+## Model
 
 The simulation runs in 10-minute steps on a grid of 44 × 28 land tiles, 250 m across. Each tile holds three water stores, in millimetres: surface water, soil water and groundwater.
 
@@ -119,7 +119,7 @@ What the game simplifies to the point of possibly misleading:
 - **Rain** falls the same everywhere.
 - **Mission 9** compares approaches whose real effects depend heavily on soils, aquifers and crops. The gains from living soil and the windbreak effect are assumptions; water sobriety is represented only by plots returned to meadow. The reservoir is simplified: shortened seasons, approximate evaporation and stored-water quality. The game gives orders of magnitude for a fictional case, not an opinion on real projects, whose assessment is debated.
 
-What the game does not show at all: the town's drinking water and wastewater, erosion and silting, rain interception by foliage, snow, the living environments that minimum flow protects, and climate change.
+Not in the game: the town's drinking water and wastewater, erosion and silting, rain interception by foliage, snow, the living environments that minimum flow protects, and climate change.
 
 ## Building the game
 
@@ -166,7 +166,7 @@ The engine test benches (`sources/test.js`, `soltest.js`, `mdtest.js`, `bilan.js
 
 ## Versions
 
-The current version is **2.0**: see the [version history](CHANGELOG.md) (in French). Version 1.0, with its original interface, sandbox and detailed account of how it was built, remains available under the [`1.0`](https://github.com/Hagrou/education-goutte-a-goutte/tree/1.0) tag.
+The current version is **2.0.1**: see the [version history](CHANGELOG.md) (in French). Version 1.0, with its original interface, sandbox and detailed account of how it was built, remains available under the [`1.0`](https://github.com/Hagrou/education-goutte-a-goutte/tree/1.0) tag.
 
 ## Supporting the project
 
