@@ -2,25 +2,27 @@
 titre: Mission 1 · Le déluge
 emoji: ⛈️
 mission: m1
-resume: Le sol boit la pluie : pente nue ou pente plantée
+resume: Le sol boit la pluie : terre nue ou pente plantée
 ---
 
 # Mission 1 · Le déluge ⛈️
 
 | Durée | Notion | Outils du jeu |
 |---|---|---|
-| 30 à 45 min | Le sol boit la pluie, une pente nue la laisse filer | 🌲 forêt, 🌿 prairie, 🧽 gomme |
+| 30 à 45 min | Le sol boit la pluie, la terre nue la laisse filer | 🌲 forêt, 🌿 prairie, 🧽 gomme |
+
+**Programme du cycle 3** : Risque naturel : l'inondation (CM1-CM2).
 
 ## La mission
 
-Toutes les collines de la vallée ont été rasées. Un gros orage arrive : 80 mm de pluie en 2 heures. Sans arbres ni herbe, la pluie va dévaler les pentes et la rivière va déborder sur la ville.
+Tous les arbres des collines ont été coupés : il ne reste que de la **terre nue** (en marron sur la carte). Un gros orage arrive : 80 mm de pluie en 2 heures. Sans arbres ni herbe, la pluie va dévaler les pentes et la rivière va déborder sur la ville.
 
 Les élèves ont un budget de pièces pour **planter des forêts ou des prairies**. Pour réussir, il faut que la vague de crue baisse d'au moins 30 % et que le sol boive beaucoup plus de pluie qu'avant.
 
 ## Ce que les élèves vont découvrir
 
 - Quand la pluie tombe sur un sol couvert de plantes, une grande partie **entre dans le sol** (elle s'infiltre).
-- Sur un sol nu, elle **glisse** jusqu'à la rivière (elle ruisselle). La rivière se remplit d'un coup et déborde.
+- Sur la terre nue, elle **glisse** jusqu'à la rivière (elle ruisselle). La rivière se remplit d'un coup et déborde.
 - Avec la même pluie, la crue peut être grosse ou petite : **c'est le sol qui décide.**
 
 ## Avant de jouer (10 min)
@@ -34,7 +36,7 @@ Notez les réponses au tableau, sans corriger : on y reviendra à la fin.
 
 ## Pendant le jeu (15 à 25 min)
 
-Le jeu commence par un petit guide qui montre la vallée et les outils. Ensuite, les élèves plantent, puis lancent l'orage.
+Le jeu commence par un petit guide qui montre la vallée et les outils, puis explique les deux courbes : la rouge montre ce qui se passerait si l'élève ne faisait rien, la bleue ce qui se passe avec lui. Ensuite, les élèves plantent, puis lancent l'orage.
 
 **Ce qu'on peut leur demander d'observer** :
 - La couleur des pentes avant et après l'orage : où l'eau a-t-elle coulé ?
@@ -51,10 +53,10 @@ Le jeu commence par un petit guide qui montre la vallée et les outils. Ensuite,
 
 | Question à poser | Ce qu'on attend |
 |---|---|
-| Pourquoi la rivière a-t-elle débordé au début ? | Sur les pentes nues, la pluie ne rentre pas dans le sol : elle file toute en même temps vers la rivière. |
+| Pourquoi la rivière a-t-elle débordé au début ? | Sur la terre nue, la pluie ne rentre pas dans le sol : elle file toute en même temps vers la rivière. |
 | Qu'ont changé les arbres et l'herbe ? | Les racines et les feuilles aident l'eau à entrer dans le sol. Il en arrive moins dans la rivière, et moins vite. |
 | Où valait-il mieux planter ? | En bas des pentes, près de la rivière : c'est l'eau qui arrive en premier qui fait la vague. |
-| Est-ce que le jeu, c'est la vraie vie ? | La vallée est inventée, mais le mécanisme est vrai : un sol couvert boit plus d'eau qu'un sol nu. |
+| Est-ce que le jeu, c'est la vraie vie ? | La vallée est inventée, mais le mécanisme est vrai : un sol couvert boit plus d'eau que la terre nue. |
 
 Revenez aux réponses notées au tableau avant le jeu : lesquelles étaient justes ?
 
@@ -71,7 +73,7 @@ Les communes et les agriculteurs plantent des haies, gardent des prairies et év
 
 > **Où va la pluie ?**
 > Quand la pluie tombe sur un sol couvert de plantes, une grande partie **s'infiltre** : elle entre dans le sol, comme dans une éponge.
-> Sur un sol nu, elle **ruisselle** : elle glisse jusqu'à la rivière, très vite.
+> Sur la terre nue, elle **ruisselle** : elle glisse jusqu'à la rivière, très vite.
 > Si toute l'eau arrive en même temps, la rivière **déborde** : c'est une **crue**.
 
 Et toi, qu'as-tu planté, et où ? Pourquoi ?

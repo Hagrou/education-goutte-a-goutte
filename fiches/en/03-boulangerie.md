@@ -11,6 +11,8 @@ resume: Concrete doesn't drink water: building without making the flood worse
 |---|---|---|
 | 30 to 45 min | Concrete doesn't drink water, and the valley floor belongs to the river | 🏘️ houses (free), 🌲 forest (3 coins), 🌿 meadow (1), 🪷 wetland (3), 🧽 eraser |
 
+**French curriculum (cycle 3)**: Natural hazards: flooding; the effects of human activity on the environment.
+
 ## The mission
 
 The valley is getting popular: the town hall has to build **60 new houses**, in the purple zone around the town. The problem: rain that falls on a roof, a road or a car park doesn't go into the soil. It goes straight to the river. A 100 mm storm is coming.

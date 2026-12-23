@@ -9,7 +9,9 @@ resume: Une année entière : partager la même eau entre la ville, les champs e
 
 | Durée | Notion | Outils du jeu |
 |---|---|---|
-| 45 min à 1 h | Chaque aménagement a deux faces ; gérer l'eau, c'est partager le même stock | 🧱 barrage, 🌿 prairie, 🌲 forêt, 🌳 haie, 🪷 zone humide, 🚿 pompe, 🧽 gomme |
+| 45 min à 1 h | Chaque aménagement a deux faces ; gérer l'eau, c'est partager le même stock | 🧱 retenue d'eau, 🌿 prairie, 🌲 forêt, 🌳 haie, 🪷 zone humide, 🚿 pompe, 🧽 gomme |
+
+**Programme du cycle 3** : Gestion de la ressource en eau, en projet d'éducation au développement durable (CM2-6^e^) ; risque naturel : l'inondation.
 
 > **Pour les élèves à l'aise.** C'est la mission de synthèse : elle réunit les crues (missions 1 à 4) et l'eau en été (missions 6 et 7). Elle se prête bien à une dernière séance, en groupes.
 
@@ -19,7 +21,7 @@ Mamie Josette fête ses 79 ans à la fin de l'été, en pique-nique au bord de l
 
 Cette fois, **tout arrive la même année** : un hiver pluvieux, un orage de 80 mm sur un sol trempé qui menace la ville, puis la canicule qui assoiffe les champs et la rivière. Les élèves ont tous leurs outils… mais pas le budget pour tout faire.
 
-Nouveauté : le barrage a un **trou au fond**. La rivière passe dessous, et seule la vague de crue est retenue.
+Nouveauté : la retenue d'eau a un **trou au fond**. La rivière passe dessous, et seule la vague de crue est retenue.
 
 Pour réussir, avec 500 pièces, il faut cinq choses à la fois :
 - aucune maison les pieds dans l'eau ;
@@ -50,7 +52,7 @@ Pour réussir, avec 500 pièces, il faut cinq choses à la fois :
 ## Pendant le jeu (25 à 35 min)
 
 **Ce qu'on peut leur demander d'observer** :
-- La vague de l'orage d'hiver, et le lac du barrage qui la retient.
+- La vague de l'orage d'hiver, et le lac de la retenue qui la garde.
 - La nappe qui se remplit l'hiver, puis la rivière et les champs pendant l'été.
 - Les cinq objectifs : lesquels sont atteints, lesquels ne le sont pas ?
 
@@ -58,14 +60,14 @@ Pour réussir, avec 500 pièces, il faut cinq choses à la fois :
 - **Tout miser sur un seul problème.** Par exemple, beaucoup de forêt contre la crue : la rivière manque d'eau en été, et le budget fond.
 - **Mettre les pompes près de la rivière.** Comme dans la mission 7, la rivière baisse tout de suite.
 
-**Si un groupe bloque** : le bouton « 💡 Indice » rappelle « trois problèmes, trois outils », puis propose une solution : un barrage de 4 m au-dessus de la ville, 200 cases de prairie sur les pentes pelées et 12 pompes à 8 cases de la rivière, pour 385 pièces.
+**Si un groupe bloque** : le bouton « 💡 Indice » rappelle « trois problèmes, trois outils », puis propose une solution : une retenue d'eau de 4 m en amont de la ville, 200 cases de prairie sur la terre nue et 12 pompes à 8 cases de la rivière, pour 385 pièces.
 
 ## Après le jeu : la mise en commun (15 min)
 
 | Question à poser | Ce qu'on attend |
 |---|---|
-| Quels outils avez-vous utilisés, et pour quel problème ? | Le barrage pour la crue, les prairies pour remplir la nappe, les pompes pour les champs. |
-| Un outil avait-il des inconvénients ? | Oui : la forêt boit l'eau de l'été, les pompes prennent à la rivière, le barrage noie des terres. |
+| Quels outils avez-vous utilisés, et pour quel problème ? | La retenue d'eau pour la crue, les prairies pour remplir la nappe, les pompes pour les champs. |
+| Un outil avait-il des inconvénients ? | Oui : la forêt boit l'eau de l'été, les pompes prennent à la rivière, la retenue d'eau noie des terres. |
 | Pourquoi parle-t-on de « partager » l'eau ? | C'est la même eau qui sert à la ville, aux champs et à la rivière, au fil des saisons. |
 | Dans la vraie vie, qui décide ? | Les communes, avec les agriculteurs, les habitants, les pêcheurs, les associations… Il faut se mettre d'accord. |
 

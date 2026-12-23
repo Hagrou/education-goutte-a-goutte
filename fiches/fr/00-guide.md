@@ -21,7 +21,7 @@ Les premières missions sont les plus faciles. Pour le cycle 3, nous conseillons
 
 | Mission | Ce qu'on découvre | Durée | Difficulté |
 |---|---|---|---|
-| 1 · Le déluge ⛈️ | Le sol boit la pluie, une pente nue la laisse filer | 30 à 45 min | ● |
+| 1 · Le déluge ⛈️ | Le sol boit la pluie, la terre nue la laisse filer | 30 à 45 min | ● |
 | 2 · La course de l'eau 🏎️ | Freiner l'eau fait baisser la crue | 30 à 45 min | ● |
 | 3 · Sauvez la boulangerie 🥖 | Le béton ne boit pas l'eau | 30 à 45 min | ●● |
 | 4 · Sol saturé 💦 | Une éponge pleine ne boit plus | 30 à 45 min | ●● |
@@ -59,11 +59,30 @@ Après les missions 3, 5, 7 ou 9 : « Faut-il construire de nouvelles maisons pr
 ## En pratique
 
 - **Matériel** : un ordinateur, une tablette ou un téléphone, dans un navigateur récent. Rien à installer. La carte se peint plus facilement à la souris ou au doigt sur une tablette.
-- **Par deux** : un élève manipule, l'autre lit la mission et surveille le budget. On échange à chaque essai. Avec des lecteurs fragiles, l'enseignant peut lire la carte de mission à voix haute, au vidéoprojecteur.
+- **Par deux** : un élève manipule, l'autre lit la mission et surveille le budget. On échange à chaque essai. Avec des lecteurs fragiles, l'enseignant peut lire la carte de mission à voix haute, au vidéoprojecteur. La ligne verte « 🎯 Ta mission » dit en une phrase ce qu'il faut faire : c'est elle qu'il faut faire reformuler aux élèves avant de jouer.
 - **Le son** aide à suivre l'orage, mais un casque est conseillé en classe.
 - **La progression** : les missions se débloquent l'une après l'autre. Elle est enregistrée dans le navigateur de l'appareil, et nulle part ailleurs. Pour aller directement à une mission, utilisez le bouton « ▶ Lancer la mission » d'une fiche, ou cochez « Débloquer toutes les missions » dans l'espace enseignant.
 - **Si un groupe bloque** : le bouton « 💡 Indice » donne un premier conseil, puis un deuxième. Au troisième appui, il propose de placer une solution qui marche (« 👀 Montre-moi »).
 - **Aucune donnée n'est collectée** : pas de compte, pas de nom, pas de suivi des élèves.
+
+## Le jeu et le programme
+
+Le jeu s'appuie sur le programme de sciences et technologie du cycle 3 paru au *Bulletin officiel* n° 24 du 11 juin 2026. Ce programme s'applique en CM1 à la rentrée 2026, puis en CM2 et en 6^e^ à la rentrée 2027. D'ici là, le CM2 et la 6^e^ suivent encore l'ancien programme.
+
+Le programme ne cite pas « le cycle de l'eau » en tant que tel au cycle 3. Le jeu rejoint plusieurs de ses notions :
+
+| Notion du programme | Niveau | Missions |
+|---|---|---|
+| Un risque naturel au choix, ici **l'inondation**, avec les mesures de prévention et de protection | CM1-CM2 | 1, 2, 3, 4, Alerte orage |
+| Les **états de l'eau** et les changements d'état : évaporation, vapeur d'eau, gouttelettes, nuage, liquéfaction | CM2 | 8 |
+| Les **mélanges** : décantation, filtration ; la disponibilité de l'**eau potable** | CM1-CM2 | 5 |
+| **Climat local** et **changement climatique** : conséquences et adaptation | CM1-CM2 | 9 |
+| Les **conséquences des actions humaines** sur l'environnement | CM1-6^e^ | 3, Le grand saccage |
+| Un projet d'éducation au développement durable, sur un thème comme **l'eau** | CM2-6^e^ | 6, 7, 9, 10 |
+
+Chaque fiche de mission rappelle la notion du programme qu'elle illustre, sous son tableau d'en-tête.
+
+Le jeu va aussi **au-delà du programme**. La nappe, l'infiltration, le ruissellement, la crue, l'amont et l'aval ou la transpiration des plantes ne sont pas au programme du cycle 3. Le jeu les fait découvrir par l'expérience, et les explique à leur première apparition. En classe, on peut les présenter comme un enrichissement.
 
 ## Le jeu n'est pas la réalité
 
@@ -71,13 +90,24 @@ La vallée est inventée et les chiffres sont des ordres de grandeur. Le jeu fai
 
 ## Petit vocabulaire
 
-| Mot | Pour l'expliquer aux élèves |
-|---|---|
-| s'infiltrer | l'eau entre dans le sol, comme dans une éponge |
-| ruisseler | l'eau glisse sur le sol sans y entrer, et file vers la rivière |
-| une crue | la rivière grossit après une grosse pluie, et peut déborder |
-| la vallée | le creux entre les collines, où coule la rivière |
-| la nappe | l'eau cachée sous la terre, entre les grains du sol et les cailloux |
-| une zone humide | un terrain souvent mouillé (marais, prairie inondable) qui garde et nettoie l'eau |
-| une haie | une rangée d'arbustes qui freine l'eau et le vent |
-| un méandre | un virage de la rivière : l'eau va moins vite |
+Le jeu emploie des mots simples, toujours les mêmes. La deuxième colonne dit comment il les écrit, pour faire le lien avec les mots de la leçon. La dernière colonne indique si le mot est au programme du cycle 3 (✅) ou s'il va au-delà (➕).
+
+| Mot | Dans le jeu | Pour l'expliquer aux élèves | Programme |
+|---|---|---|---|
+| une inondation | « maisons inondées » | l'eau de la rivière déborde et entre dans les maisons | ✅ |
+| une crue | « la vague » | la rivière gonfle d'un coup après une grosse pluie, et peut déborder | ➕ |
+| s'évaporer, l'évaporation | « s'évapore » | l'eau devient de la vapeur, invisible, et monte dans l'air | ✅ |
+| la vapeur d'eau, les gouttelettes, le nuage | « les petits nuages blancs » | la vapeur est invisible ; en refroidissant, elle redevient des gouttelettes, qui forment les nuages | ✅ |
+| l'eau potable | « station d'eau potable », « eau du robinet » | l'eau qu'on peut boire, nettoyée avant d'arriver au robinet | ✅ |
+| le climat, le changement climatique | « des hivers de moins en moins pluvieux » | le temps qu'il fait en moyenne sur de nombreuses années, et la façon dont il change | ✅ |
+| s'infiltrer | « rentrer dans le sol » | l'eau entre dans le sol, comme dans une éponge | ➕ |
+| ruisseler | « glisser sur le sol » | l'eau glisse sur le sol sans y entrer, et file vers la rivière | ➕ |
+| un sol nu | « la terre nue » (en marron sur la carte) | un sol sans arbres ni herbe | ➕ |
+| en amont, en aval | « en amont », « en aval » | en amont, c'est du côté d'où vient la rivière ; en aval, du côté où elle va, vers la mer | ➕ |
+| la nappe | « la nappe » | l'eau cachée sous la terre, entre les grains du sol et les cailloux | ➕ |
+| transpirer (les plantes) | « transpirent » | les plantes rejettent de la vapeur d'eau par leurs feuilles, comme nous quand on a chaud | ➕ |
+| un barrage, une retenue | « retenue d'eau » | le barrage est le mur ; la retenue est le lac qu'il retient | ➕ |
+| une zone humide | « zone humide » | un terrain souvent mouillé (marais, prairie inondable) qui garde et nettoie l'eau | ➕ |
+| une haie | « haie » | une rangée d'arbustes qui freine l'eau et le vent | ➕ |
+| un méandre | « virages » | un virage de la rivière : l'eau va moins vite | ➕ |
+| la vallée | « la vallée » | le creux entre les collines, où coule la rivière | ➕ |

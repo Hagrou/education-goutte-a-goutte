@@ -11,11 +11,13 @@ resume: Slowing water down to lower the flood
 |---|---|---|
 | 30 to 45 min | A flood is water arriving all at once: slowing it down lowers the wave | 🌳 hedge (2 coins), 🧽 eraser |
 
+**French curriculum (cycle 3)**: Natural hazards: flooding, and how to prevent it (CM1-CM2).
+
 ## The mission
 
 To drain the fields, someone dug ditches everywhere (the blue lines on the map) and straightened the river. As a result, water from the whole valley rushes to the town and arrives all at once. A 100 mm storm is coming.
 
-Pupils have only one tool: **the hedge**. Placed on a ditch, it blocks it and slows the water down. Placed on the river, it creates a **meander**: the river bends and slows down.
+Pupils have only one tool: **the hedge**. Placed on a ditch, it blocks it and slows the water down. Placed on the river, it creates a **meander**: the river bends and slows down. The game simply says “bends”.
 
 To succeed, with 300 coins:
 - lower the wave by at least 20 %;
@@ -44,7 +46,7 @@ To succeed, with 300 coins:
 - What the villagers say: Jeannot the farmer doesn't like hedges in the middle of his fields.
 
 **The most common mistakes**:
-- **Putting hedges right in front of the town.** Slowed-down water piles up and rises, right where the houses are. It's better to slow it down upstream, higher up the valley.
+- **Putting hedges right in front of the town.** Slowed-down water piles up and rises, right where the houses are. It's better to slow it down upstream, on the side the river comes from.
 - **Planting hedges in the middle of the fields.** The harvest drops and the “harvest” goal is missed. The riverbanks and the ditches are better places.
 
 **If a group gets stuck**: the “💡 Hint” button gives two tips, then offers a solution: two rows of hedges on each side of the river, along its whole length. Pupils can then try to do as well with fewer coins.

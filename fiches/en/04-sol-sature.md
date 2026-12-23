@@ -11,6 +11,8 @@ resume: A full sponge can't drink any more: storing water with a dam
 |---|---|---|
 | 30 to 45 min | Soil full of water can't drink any more; a dam stores the flood | 🧱 dam (cost depends on height), 🌲 forest, 🌿 meadow, 🪷 wetland, 🧽 eraser |
 
+**French curriculum (cycle 3)**: Natural hazards: flooding, prevention and protection (CM1-CM2).
+
 ## The mission
 
 It has been raining non-stop for 30 hours. The soil is soaked, like a sponge that is already full: even the forest can't drink anything any more. And now a 110 mm storm is coming.
@@ -45,10 +47,10 @@ A “Soil full” gauge shows how full the soil is.
 
 **The most common mistakes**:
 - **Planting forests like in mission 1.** The soil is already full: it isn't enough.
-- **Putting the dam at the very top of the valley.** It only holds back the water coming from above it: all the rain that fell lower down still gets through. It must be placed **just above the town**.
+- **Putting the dam at the very top of the valley.** It only holds back the water coming from upstream: all the rain that fell between it and the town still gets through. It must be placed **just upstream of the town**.
 - **Building a dam that is too small.** 2 metres is too low to hold back the wave.
 
-**If a group gets stuck**: the “💡 Hint” button gives two tips, then offers a solution: a 4 m dam just above the first houses, for 65 coins.
+**If a group gets stuck**: the “💡 Hint” button gives two tips, then offers a solution: a 4 m dam just upstream of the first houses, for 65 coins.
 
 ## After the game: class discussion (10 min)
 
@@ -56,13 +58,13 @@ A “Soil full” gauge shows how full the soil is.
 |---|---|
 | Why wasn't planting enough this time? | The soil was already full of water: it couldn't drink any more. |
 | How does the dam protect the town? | It holds back the flood water in a lake, then lets it out slowly. |
-| Where did it need to go? | Just above the town, to hold back the water from almost the whole valley. |
-| Does the dam have downsides? | It floods the land behind it. It is expensive. It only protects what is below it. |
+| Where did it need to go? | Just upstream of the town, to hold back the water from almost the whole valley. |
+| Does the dam have downsides? | It floods the land behind it. It is expensive. It only protects what is downstream. |
 
 ## Common misconceptions to discuss
 
 - *“With a forest, you're protected from every flood.”* Not when the soil is already full of water, after long periods of rain.
-- *“A dam solves every problem.”* It protects what is downstream (below it), but it floods land, and it can get in the way of fish and of the river.
+- *“A dam solves every problem.”* It protects what is downstream (on the side the river flows to), but it floods land, and it can get in the way of fish and of the river.
 
 ## In real life
 
@@ -75,7 +77,7 @@ To protect towns, people build **retention basins** (big hollows that fill up du
 > To protect the town, we can then **store the water** behind a **dam** or in a basin, while the flood goes by.
 > But a dam floods the land behind it.
 
-Why must the dam be placed just above the town, and not at the very top of the valley?
+Why must the dam be placed just upstream of the town, and not at the very top of the valley?
 
 ___
 

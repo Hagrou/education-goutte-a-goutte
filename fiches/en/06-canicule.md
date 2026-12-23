@@ -11,15 +11,17 @@ resume: The summer river is winter rain kept in the groundwater
 |---|---|---|
 | 45 min | Winter rain soaks into the soil, fills the groundwater and keeps the river flowing in summer | 🌿 meadow (1 coin), 🌲 forest (3), 🪷 wetland (3), 🧱 dam, 🧽 eraser |
 
+**French curriculum (cycle 3)**: Managing water resources, as a sustainable development project (CM2-6^e^). Groundwater is not in the cycle 3 curriculum: it goes further.
+
 > **For confident pupils.** From this mission on, the game covers a whole season: pupils have to follow graphs and gauges over time. Best for the older end of the age group, after missions 1 to 5.
 
 ## The mission
 
 No storm this time. It rains for 8 days in winter, then summer comes: **26 days of heatwave**, without a drop. Without rain, the river is only fed by **the groundwater**: the water hidden under the valley, which slowly seeps back into the river.
 
-The bare slopes let the winter rain rush to the sea in a few hours. Pupils must get **the winter water into the soil**, so that some is left in the river at the end of the summer.
+The **bare ground** lets the winter rain rush to the sea in a few hours. Pupils must get **the winter water into the soil**, so that some is left in the river at the end of the summer.
 
-To succeed, with 450 coins: keep **15 % more water** in the river at the end of the summer (the game measures its lowest flow, between day 24 and day 34). Bonus: lower the winter flood by 40 %.
+To succeed, with 450 coins: keep **15 % more water** in the river at the end of the summer (the game measures its lowest flow, between day 24 and day 34). Bonus: make the winter wave 40 % smaller.
 
 ## What pupils will discover
 
@@ -46,9 +48,9 @@ That's what happens in the valley: the rain (the glass of water) fills the soil 
 
 **The most common mistakes**:
 - **Planting forest.** It costs 3 times more than meadow, and trees drink a lot of water in summer. Meadow everywhere is better than forest here and there.
-- **Building a dam.** The lake keeps the water and evaporates it in the sun: in summer, the river below gets less. It's a trap in this mission.
+- **Building a dam.** The lake keeps the water and evaporates it in the sun: in summer, the river downstream gets less. It's a trap in this mission.
 
-**If a group gets stuck**: the “💡 Hint” button gives two tips, then offers a solution: meadow on the 300 lowest tiles of bare slope, for 300 coins.
+**If a group gets stuck**: the “💡 Hint” button gives two tips, then offers a solution: meadow on the 300 lowest tiles of bare ground, for 300 coins.
 
 ## After the game: class discussion (10 min)
 
@@ -56,7 +58,7 @@ That's what happens in the valley: the rain (the glass of water) fills the soil 
 |---|---|
 | Where does river water come from in summer, when it doesn't rain? | From the groundwater, which was filled by the winter rain. |
 | Why cover the slopes with meadows? | Winter rain soaks into the soil instead of rushing to the sea: it fills the groundwater. |
-| Why didn't the dam help? | The lake water evaporates in the sun, and the river below gets less. |
+| Why didn't the dam help? | The lake water evaporates in the sun, and the river downstream gets less. |
 | What happens if the winter is dry? | The groundwater doesn't fill up well, and the river may nearly dry up in summer. |
 
 ## Common misconceptions to discuss

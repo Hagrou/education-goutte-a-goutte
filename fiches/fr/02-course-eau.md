@@ -11,11 +11,13 @@ resume: Freiner l'eau pour faire baisser la crue
 |---|---|---|
 | 30 à 45 min | Une crue, c'est de l'eau qui arrive en même temps : la freiner fait baisser la vague | 🌳 haie (2 pièces), 🧽 gomme |
 
+**Programme du cycle 3** : Risque naturel : l'inondation, et les mesures de prévention (CM1-CM2).
+
 ## La mission
 
 Pour assécher les champs, quelqu'un a creusé des fossés partout (les traits bleus sur la carte) et a redressé la rivière en ligne droite. Résultat : l'eau de toute la vallée fonce vers la ville et arrive en même temps. Un orage de 100 mm arrive.
 
-Les élèves n'ont qu'un outil : **la haie**. Posée sur un fossé, elle le bouche et freine l'eau. Posée sur la rivière, elle crée un **méandre** : la rivière fait des virages et ralentit.
+Les élèves n'ont qu'un outil : **la haie**. Posée sur un fossé, elle le bouche et freine l'eau. Posée sur la rivière, elle crée un **méandre** : la rivière fait des virages et ralentit. Le jeu dit simplement « virages ».
 
 Pour réussir, avec 300 pièces :
 - faire baisser la vague d'au moins 20 % ;
@@ -44,7 +46,7 @@ Pour réussir, avec 300 pièces :
 - Ce que disent les habitants : l'agriculteur Jeannot n'aime pas qu'on mette des haies au milieu de ses champs.
 
 **Les erreurs les plus fréquentes** :
-- **Mettre des haies juste devant la ville.** L'eau freinée s'entasse et monte, là où sont les maisons. Il vaut mieux freiner en amont, plus haut dans la vallée.
+- **Mettre des haies juste devant la ville.** L'eau freinée s'entasse et monte, là où sont les maisons. Il vaut mieux freiner en amont, du côté d'où vient la rivière.
 - **Planter des haies en plein milieu des champs.** La récolte baisse et l'objectif « récolte » n'est plus atteint. Les berges de la rivière et les fossés sont de meilleurs endroits.
 
 **Si un groupe bloque** : le bouton « 💡 Indice » donne deux conseils, puis propose une solution : deux rangées de haies de chaque côté de la rivière, sur toute sa longueur. Les élèves peuvent ensuite chercher à faire aussi bien avec moins de pièces.

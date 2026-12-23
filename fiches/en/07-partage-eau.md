@@ -11,6 +11,8 @@ resume: Pumping for the fields means taking from the river
 |---|---|---|
 | 45 min | Groundwater and the river are the same water: it has to be shared | 🚿 pump (10 coins), 🧽 eraser |
 
+**French curriculum (cycle 3)**: Managing water resources, as a sustainable development project (CM2-6^e^).
+
 > **For confident pupils.** Do it after mission 6, which explains what groundwater is.
 
 ## The mission

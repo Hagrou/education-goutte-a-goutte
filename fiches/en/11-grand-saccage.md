@@ -11,6 +11,8 @@ resume: Doing everything wrong to understand what protects a valley
 |---|---|---|
 | 20 to 30 min | Understanding what protects a valley by destroying it | 🚜 bulldozer, 🏗️ cement mixer, ⛏️ digger, 🧽 eraser (all free) |
 
+**French curriculum (cycle 3)**: The effects of human activity on the environment; natural hazards: flooding.
+
 > **How to get there**: in the game, this mission unlocks after mission 10. In class, use the “▶ Start the mission” button on this note, or tick “Unlock every mission” in the teachers' corner.
 
 ## The mission

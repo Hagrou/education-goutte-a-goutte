@@ -1049,14 +1049,14 @@ function boltsLayer(dt){
 const fr=s.fr, Vv=s.V;
 const TOOLS={
   forest:{em:"🌲",nm:"Forêt",pr:"3 🪙",kind:"cov",v:0,col:"#3fbf6a",tag:"L'éponge pro",
-    txt:"Les racines et les feuilles mortes font un sol tout mou : la pluie y rentre 10 fois plus vite que sur un sol nu. Et les troncs freinent l'eau qui ruisselle.",
+    txt:"Les racines et les feuilles mortes font un sol tout mou : la pluie y rentre 10 fois plus vite que sur la terre nue. Et les troncs freinent l'eau qui ruisselle.",
     plus:"Écureuils et oiseaux emménagent 🐿️",minus:"Les arbres boivent beaucoup : en été, ils gardent l'eau pour eux."},
   prairie:{em:"🌿",nm:"Prairie",pr:"1 🪙",kind:"cov",v:1,col:"#a6e36b",tag:"L'éponge pas chère",
-    txt:"De l'herbe toute l'année : la pluie rentre 6 fois mieux que sur un sol nu, et l'herbe freine l'eau qui dévale.",
+    txt:"De l'herbe toute l'année : la pluie rentre 6 fois mieux que sur la terre nue, et l'herbe freine l'eau qui dévale.",
     plus:"3 fois moins chère que la forêt. Les vaches valident 🐄",minus:"Un peu moins efficace que la forêt, case par case."},
   hedge:{em:"🌳",nm:"Haie",pr:"2 🪙",kind:"fr",v:1,col:"#2f9e57",tag:"Le ralentisseur",
-    txt:"Une rangée d'arbustes qui freine l'eau sans toucher au sol. Sur la rivière, elle devient un méandre : la rivière serpente et ralentit.",
-    plus:"Elle abrite les champs du vent (+5 % de récolte autour) et loge hérissons, oiseaux et abeilles 🦔🐝",minus:"En plein champ, elle prend 10 % de la place. Et l'eau ralentie monte : pas de méandres devant les maisons !"},
+    txt:"Une rangée d'arbustes qui freine l'eau sans toucher au sol. Sur la rivière, elle crée des virages : la rivière serpente et ralentit.",
+    plus:"Elle abrite les champs du vent (+5 % de récolte autour) et loge hérissons, oiseaux et abeilles 🦔🐝",minus:"En plein champ, elle prend 10 % de la place. Et l'eau ralentie monte : pas de virages devant les maisons !"},
   town:{em:"🏘️",nm:"Maisons",pr:"gratuit",kind:"cov",v:4,col:"#ff8a65",zone:true,tag:"Béton et bitume",
     txt:"Toits, routes et parkings : la pluie n'y rentre presque plus, 40 fois moins que dans une forêt. Elle file direct à la rivière, et vite.",
     plus:"Il faut bien loger tout le monde 🏡",minus:"Au fond de la vallée, c'est construire là où la rivière déborde."},
@@ -1065,19 +1065,19 @@ const TOOLS={
     plus:"Un paradis pour grenouilles, libellules et oiseaux 🐸",minus:"Elle évapore beaucoup d'eau quand il fait chaud."},
   pump:{em:"🚿",nm:"Pompe",pr:"10 🪙",kind:"pump",col:"#4d96f7",tag:"L'arroseur",
     txt:"Clique pour la poser : elle arrose les champs dans un carré de 7 × 7 cases autour d'elle. Sur la rivière, elle prend l'eau qui passe ; ailleurs, elle pompe dans la nappe, sous tes pieds.",
-    plus:"Des champs bien verts même en pleine canicule 🌽💧",minus:"La nappe nourrit la rivière en été : chaque goutte pompée lui manque. Plus la pompe est près de la rivière, plus vite ça se voit."},
-  res:{em:"💧",nm:"Réserve",pr:"20 🪙",kind:"res",col:"#4d96f7",tag:"Le bassin bâché",
-    txt:"Un grand bassin bâché de 5 m de profondeur. En hiver, on le remplit en pompant la nappe ; en été, il arrose les champs à 6 cases autour.",
+    plus:"Des champs bien verts même en pleine canicule 🌽💧",minus:"La nappe fait couler la rivière en été : chaque goutte pompée lui manque. Plus la pompe est près de la rivière, plus vite ça se voit."},
+  res:{em:"💧",nm:"Réserve",pr:"20 🪙",kind:"res",col:"#4d96f7",tag:"Le grand bassin",
+    txt:"Un grand bassin de 5 m de profondeur, au fond couvert de plastique. En hiver, on le remplit en pompant la nappe. En été, il arrose les champs à 6 cases autour.",
     plus:"Une vraie réserve pour les champs pendant la sécheresse 🌽💧",minus:"Il ne se remplit que si la nappe est assez haute en hiver. Après un hiver sec… Et l'eau stockée au soleil s'évapore."},
   soil:{em:"🪱",nm:"Sol vivant",pr:"1 🪙",kind:"soil",col:"#6f9a3c",tag:"L'éponge des champs",
-    txt:"Sur les champs seulement : on garde le sol couvert entre deux cultures et on y laisse l'humus. Les vers de terre font le reste 🪱 : le sol boit mieux la pluie et garde plus d'eau.",
+    txt:"Sur les champs seulement : on ne laisse jamais la terre nue entre deux récoltes, et on y laisse les restes de plantes. Les vers de terre en font de l'humus, une terre riche et molle 🪱 : le sol boit mieux la pluie et garde plus d'eau.",
     plus:"Pas cher, rien à pomper, et les champs restent des champs 🌽",minus:"Ça aide, mais ça ne fait pas de miracle pendant un été brûlant."},
-  dam:{em:"🧱",nm:"Barrage",pr:"selon hauteur",kind:"dam",col:"#b8b8c4",tag:"Le stockeur",
-    txt:"Clique dans le creux de la vallée : il se construit tout seul d'un versant à l'autre. Derrière, la retenue stocke la vague le temps qu'elle passe.",
-    plus:"Quand le sol est plein, c'est l'arme ultime. Les castors approuvent 🦫",minus:"Il noie les terres derrière lui. Trop bas ou trop loin de la ville, il ne sert à rien."},
+  dam:{em:"🧱",nm:"Retenue d'eau",pr:"selon hauteur",kind:"dam",col:"#b8b8c4",tag:"Le mur à vague",
+    txt:"Clique dans le creux de la vallée : un mur se construit tout seul d'un versant à l'autre. Derrière, son lac stocke la vague le temps qu'elle passe.",
+    plus:"Quand le sol est plein, c'est l'arme ultime. Les castors approuvent 🦫",minus:"Son lac noie les terres derrière elle. Trop basse ou trop loin de la ville, elle ne sert à rien."},
   raze:{em:"🚜",nm:"Bulldozer",pr:"gratuit",kind:"raze",col:"#c98a4b",tag:"Le grand nettoyage",
     txt:"Il rase tout ce qui pousse : forêts, prairies, haies, zones humides. Il ne reste que de la terre nue, bien tassée.",
-    plus:"Ça fait de la place 😈",minus:"Sur sol nu, la pluie rentre 10 fois moins bien que dans une forêt. Les écureuils déménagent."},
+    plus:"Ça fait de la place 😈",minus:"Sur la terre nue, la pluie rentre 10 fois moins bien que dans une forêt. Les écureuils déménagent."},
   beton:{em:"🏗️",nm:"Bétonnière",pr:"gratuit",kind:"cov",v:4,col:"#9a9aa8",tag:"Parking géant",
     txt:"Béton et bitume où tu veux, même au bord de la rivière. Aucun permis de construire, c'est la fête.",
     plus:"Les promoteurs t'adorent 💸",minus:"La pluie n'y rentre plus du tout. Et au bord de l'eau, les maisons sont aux premières loges."},
@@ -1085,11 +1085,11 @@ const TOOLS={
     txt:"Creuse des fossés dans les champs. Sur la rivière, elle la redresse en ligne droite.",
     plus:"L'eau file, file, file 🏎️",minus:"Toute l'eau de la vallée arrive en bas EN MÊME TEMPS."},
   floodfield:{em:"🌾",nm:"Champ inondable",pr:"3 🪙",kind:"cov",v:5,col:"#5cc0a0",onlyCov:2,maxDist:4,tag:"Le sacrifice",
-    txt:"On ouvre la berge d'un champ au bord de la rivière : la crue s'y étale au lieu de foncer vers la ville. Jeannot est d'accord, contre un dédommagement.",
+    txt:"On ouvre la berge d'un champ au bord de la rivière : l'eau de la vague s'y étale au lieu de foncer vers la ville. Jeannot est d'accord, si on lui paie sa récolte perdue.",
     plus:"Un champ noyé, c'est beaucoup d'eau en moins chez les gens 🏠",minus:"Adieu la récolte de ce champ. Et loin de la rivière, l'eau n'y arrive pas."},
   sandbag:{em:"🛡️",nm:"Sacs de sable",pr:"4 🪙",kind:"bag",col:"#d9c08a",tag:"Le bouclier de porte",
     txt:"Clique sur une maison : on empile des sacs de sable devant les portes. Ils arrêtent l'eau tant qu'elle ne dépasse pas 20 cm.",
-    plus:"Ça protège tout de suite, même en pleine crue ⚡",minus:"Au-delà de 20 cm, l'eau passe par-dessus. Et ça ne baisse pas la crue d'un millimètre."},
+    plus:"Ça protège tout de suite, même en pleine inondation ⚡",minus:"Au-delà de 20 cm, l'eau passe par-dessus. Et ça ne fait pas baisser la vague d'un millimètre."},
   fascine:{em:"🪵",nm:"Fascines",pr:"2 🪙",kind:"fr",v:1,col:"#b08850",noRiver:true,tag:"Le frein express",
     txt:"Des fagots de branches plantés en travers de la pente, posés en une heure. Ils freinent l'eau qui dévale et retiennent la boue.",
     plus:"Rapide à poser, partout sur les pentes 💪",minus:"Ça freine l'eau, ça ne la boit pas. Face à un gros orage, c'est un petit coup de pouce."},
@@ -1111,7 +1111,7 @@ const PM=[
     facts:r=>[["🌊",pctS(-r.peakRed),"de vague"],["🧽",pctS(r.inflGain),"de pluie bue"],["🏠",String(r.flood),r.flood>1?"maisons inondées":"maison inondée"]],
     quote:"Je t'ai fait une tarte aux pommes pour te remercier 🥧 Passe la prendre, elle est encore tiède."},
   stars:[{l:"Vague 30 % plus petite",ok:r=>r.peak},{l:"40 % de pluie bue en plus",ok:r=>r.infl},{l:"Aucune maison inondée",ok:r=>r.town}],
-  learn:["Même orage, crue différente : <b>c'est le sol qui décide.</b>","Terre nue = toboggan 🛝. Pente plantée = éponge 🧽.",
+  learn:["Même orage, vague différente : <b>c'est le sol qui décide.</b>","Terre nue = toboggan 🛝. Pente plantée = éponge 🧽.",
          "Plante surtout en bas des pentes, près de la rivière. L'eau tombée tout en haut met longtemps à descendre : elle arrive après la vague."],
   hints:["Sur la terre nue, la pluie glisse direct jusqu'à la rivière. Sur une forêt ou une prairie, elle rentre dans le sol 🧽",
          "La vague grossit quand toute l'eau arrive en même temps. Plante plutôt en bas des pentes, juste au-dessus des champs jaunes 🌾"],
@@ -1137,22 +1137,23 @@ const PM=[
 {key:"m2",mi:1,num:2,title:"La course de l'eau",emoji:"🏎️",
   alert:"Nouvel orage en approche : 100 mm en 2 heures.",
   story:["Pour assécher les champs, quelqu'un a creusé des fossés partout (les traits bleus) et redressé la rivière en ligne droite. Résultat : l'eau de toute la vallée fonce vers la ville et arrive <b>en même temps</b> 🏎️.",
-         "Ta mission : freiner l'eau. Ton arme secrète : <b>la haie</b> 🌳. Posée sur la rivière, elle devient un méandre."],
+         "Ton arme secrète : <b>la haie</b> 🌳, une rangée d'arbustes qui freine l'eau."],
+  mission:"freine l'eau avec des haies. Sur un fossé, la haie le bouche. Sur la rivière, elle lui fait faire des virages.",
   tools:["hedge","erase"],newTools:["hedge"],
   goals:[{g:"peak",k:0.20},{g:"lag",h:1},{g:"town"},{g:"harvest",k:0.95}],
   badge:{em:"🐌",nm:"Pro du ralentissement",
     facts:r=>[["🌊",pctS(-r.peakRed),"de vague"],["⏱️",(r.lagH>=0?"+":"−")+Math.abs(r.lagH).toFixed(1).replace(".",DEC)+" h","de retard"],["🌾",String(r.harvestPct).replace(".",DEC)+" %","de récolte"]],
     quote:"Pas une goutte chez moi 💙 Je te garde un pot de confiture de mûres, celles de tes haies 🫐"},
   win:r=>r.peak&&r.lag&&r.town&&r.harvest,
-  stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Vague −35 %",ok:r=>r.win&&r.peakRed>=35},{l:"Récolte ≥ 99 %",ok:r=>r.win&&r.harvestPct>=99}],
-  learn:["Une crue, c'est de l'eau qui arrive <b>en même temps</b>. Freine-la : elle arrive étalée, et la vague est plus basse 🐢.",
+  stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Vague 35 % plus petite",ok:r=>r.win&&r.peakRed>=35},{l:"Récolte ≥ 99 %",ok:r=>r.win&&r.harvestPct>=99}],
+  learn:["Une vague, c'est de l'eau qui arrive <b>en même temps</b>. Freine l'eau : elle arrive étalée, et la vague est plus basse 🐢.",
          "Attention : freiner l'eau, c'est comme freiner des voitures sur l'autoroute, ça bouchonne 🚗🚗🚗. L'eau ralentie s'entasse et monte. Freine-la loin de la ville, pas juste devant les maisons.",
          "Bonus : quelques haies bien placées abritent les champs du vent. Trop de haies en plein champ, et la récolte baisse."],
   hints:["Les traits bleus sont des fossés : des autoroutes à eau 🏎️. Une haie posée dessus bouche le fossé et freine l'eau.",
-         "Toute l'eau des pentes finit par entrer dans la rivière. Une bande de haies le long des berges, des deux côtés, la freine au dernier moment. Mais pas juste devant la ville : freiner l'eau, c'est comme freiner des voitures sur l'autoroute, ça bouchonne 🚗🚗🚗 et ça monte."],
+         "Toute l'eau finit dans la rivière. Des haies le long des deux berges la freinent au dernier moment. Mais pas juste devant la ville ! L'eau freinée s'entasse et monte, comme les voitures dans un bouchon 🚗🚗🚗."],
   solMsg:"Voilà : deux rangées de haies de chaque côté de la rivière, sur toute sa longueur. 200 pièces. Tu peux faire mieux ? 😏",
   welcome:["mairie","Les fossés, c'était « pour aller plus vite » 🙃 Bon. C'était peut-être pas l'idée du siècle."],
-  coach:[{txt:"Nouvel outil : la haie 🌳 Elle freine l'eau sans changer le sol. Sur la rivière, ça fait des méandres. Pose-en quelques-unes !",target:"tool-hedge",waitPaint:8},
+  coach:[{txt:"Nouvel outil : la haie 🌳 Elle freine l'eau sans changer le sol. Sur la rivière, ça fait des virages. Pose-en quelques-unes !",target:"tool-hedge",waitPaint:8},
          {txt:"Pendant l'orage, regarde les traînées blanches : elles montrent à quelle vitesse l'eau court 💨",target:"bGo",btn:"Compris"}],
   prepTalk(){
     if(stats.hedge>=3)sayOnce("herisson","heri","Une haie !! Hérissons, oiseaux, abeilles : on emménage 🦔🐝");
@@ -1164,33 +1165,34 @@ const PM=[
   },
   runTalk(){
     if(st.t>40&&countFr(2,true)>30)sayRun("toboggan","kayak","La rivière en ligne droite, c'est un toboggan géant 🛝 on adore (pas la ville)");
-    if(st.t>60&&countFr(1,true)>8)sayRun("calme","fish","Enfin des coins calmes dans les méandres pour se reposer 🐟💤");
+    if(st.t>60&&countFr(1,true)>8)sayRun("calme","fish","Enfin des coins calmes dans les virages pour se reposer 🐟💤");
   },
   lines:{win:[["mamie","Pas une goutte chez moi 💙 Je te garde un pot de confiture de mûres, celles de tes haies 🫐"]],
          river:[["kayak","L'eau a fait le tour de la vallée en 3 minutes chrono. Les fossés, quelle idée 🏎️"]],
          lose:[["jean","Mes fossés ont envoyé toute l'eau en ville d'un coup. Désolé, la ville 😬"]]}},
 {key:"m3",mi:2,num:3,title:"Sauvez la boulangerie",emoji:"🥖",
-  alert:"Orage annoncé : 100 mm en 2 heures. Et 60 familles qui attendent leur maison.",
-  story:["La vallée attire du monde : la mairie doit construire <b>60 nouvelles maisons</b> 🏗️, dans la zone violette autour de la ville.",
-         "Problème : le béton et le bitume ne boivent pas. La pluie qui tombe sur un toit, une route ou un parking file direct à la rivière. Construis sans faire grossir la vague… et sans mouiller la boulangerie 🥖."],
+  alert:"Orage annoncé : 100 mm en 2 heures. Et 60 familles attendent leur maison.",
+  story:["La vallée attire du monde : la mairie doit construire <b>60 nouvelles maisons</b> 🏗️ dans la zone violette, autour de la ville.",
+         "Problème : sur un toit, une route ou un parking, la pluie ne rentre pas dans le sol. Elle file direct à la rivière."],
+  mission:"construis les 60 maisons sans faire grossir la vague. Et garde la ville au sec (surtout la boulangerie 🥖).",
   tools:["town","forest","prairie","wetland","erase"],newTools:["town","wetland"],zone:6,
   goals:[{g:"build",n:60},{g:"peak",k:-0.05},{g:"town"}],
   badge:{em:"🏡",nm:"Architecte au sec",
     facts:r=>[["🏗️",String(r.newTown),"maisons construites"],["🌊",pctS(-r.peakRed),"de vague"],floodF(r)],
     quote:"Kevin et moi, on a regardé l'orage depuis la fenêtre en mangeant des crêpes 🥞💙"},
   win:r=>r.build&&r.peak&&r.town,
-  stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Vague −20 %",ok:r=>r.win&&r.peakRed>=20},{l:"150 pièces max",ok:r=>r.win&&r.cost<=150}],
+  stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Vague 20 % plus petite",ok:r=>r.win&&r.peakRed>=20},{l:"150 pièces max",ok:r=>r.win&&r.cost<=150}],
   learn:["Le béton et le bitume ne boivent pas : chaque toit, chaque route renvoie sa pluie à la rivière, et plus vite 🏎️.",
          "Construire au fond de la vallée, c'est s'installer là où la rivière déborde. Les pentes, c'est plus sûr.",
-         "On peut compenser : une forêt, une prairie ou une zone humide un peu plus loin boivent ce que la ville ne boit plus 🧽."],
+         "On peut rattraper : une forêt, une prairie ou une zone humide un peu plus loin boivent ce que la ville ne boit plus 🧽."],
   hints:["Le fond de la vallée, c'est la place de la rivière quand elle déborde. Construis plutôt sur les pentes de la zone violette, loin de l'eau.",
-         "Chaque toit renvoie sa pluie à la rivière. Pour compenser, rends le sol plus buveur ailleurs : forêt 🌲, prairie 🌿 ou zone humide 🪷, en bas des pentes de préférence."],
+         "Chaque toit renvoie sa pluie à la rivière. Pour rattraper, fais boire le sol ailleurs : forêt 🌲, prairie 🌿 ou zone humide 🪷, plutôt en bas des pentes."],
   sol(){const zt=[];for(let i=0;i<N;i++)if(ZONE[i]&&cov0[i]!==4&&!sea[i])zt.push(i);zt.sort((a,b)=>dist[b]-dist[a]);zt.slice(0,60).forEach(i=>cov[i]=4);
     const lo=[];for(let i=0;i<N;i++)if(!sea[i]&&(cov[i]===2||cov[i]===3))lo.push(i);lo.sort((a,b)=>h[a]-h[b]);lo.slice(0,85).forEach(i=>cov[i]=0)},
-  solMsg:"Voilà : les maisons sur les pentes, loin de la rivière, et 85 cases de forêt en bas de la vallée pour compenser le béton et le bitume. 255 pièces… tu peux faire moins cher ? 😏",
+  solMsg:"Voilà : les maisons sur les pentes, loin de la rivière, et 85 cases de forêt en bas de la vallée pour rattraper le béton et le bitume. 255 pièces… tu peux faire moins cher ? 😏",
   welcome:["mairie","60 familles attendent leur maison 🏡 Elles comptent sur toi (et la boulangerie aussi)."],
   coach:[{txt:"Nouvel outil : les maisons 🏘️ Gratuites, mais seulement dans la zone violette. Construis-en 60 !",target:"tool-town",waitPaint:9},
-         {txt:"Autre nouveauté : la zone humide 🪷 Une éponge géante qui retient l'eau. Pense à compenser le béton et le bitume !",target:"tool-wetland",btn:"OK"}],
+         {txt:"Autre nouveauté : la zone humide 🪷 Une éponge géante qui retient l'eau. Pense à faire boire ailleurs ce que le béton ne boit plus !",target:"tool-wetland",btn:"OK"}],
   prepTalk(){
     const nt=newTown();
     if(nt>=3)sayOnce("voisins","voisin","On a signé pour la maison !! 🏡🎉 Merci la mairie");
@@ -1198,7 +1200,7 @@ const PM=[
     if(stats.townRiver>=4)sayOnce("tr","boul","Tu construis les pieds dans la rivière ? Courageux 😬");
     if(nt>=60)sayOnce("n60","mairie","60 maisons ✅ Les familles emménagent. Maintenant… et s'il pleut ? 🌧️");
     if(stats.wetland>=3)sayOnce("frog","frog","Une zone humide ?! Croâ de joie 🐸💚");
-    if(nt>=60&&stats.forest+stats.prairie+stats.wetland===0)sayOnce("nocomp","prof","60 toits, c'est 60 cases qui ne boivent plus la pluie 🤔 Et si on compensait quelque part ?");
+    if(nt>=60&&stats.forest+stats.prairie+stats.wetland===0)sayOnce("nocomp","prof","60 toits, c'est 60 cases qui ne boivent plus la pluie 🤔 Et si on faisait boire le sol ailleurs ?");
   },
   runTalk(){
     let wet=0;for(let i=0;i<N;i++)if(cov[i]===4&&cov0[i]!==4&&W[i]>s.FLOOD)wet++;
@@ -1210,36 +1212,37 @@ const PM=[
          wave:[["kayak","Les toits, les routes, les parkings : tout file à la rivière. Ça se sent 😬"]]}}];
 PM.push({key:"m4",mi:3,num:4,title:"Sol saturé",emoji:"💦",
   alert:"Pluie non-stop pendant 30 heures… PUIS un orage de 110 mm.",
-  story:["Il pleut depuis un jour entier ☔. Les sols sont gorgés d'eau, comme une éponge déjà pleine : même la forêt ne peut plus rien boire. Et là… l'orage arrive.",
-         "Cette fois, planter ne suffira pas. Il faut <b>stocker l'eau</b> le temps que la vague passe. Nouvel outil : <b>le barrage</b> 🧱."],
+  story:["Il pleut depuis un jour entier ☔. Les sols sont pleins d'eau, comme une éponge mouillée : même la forêt ne peut plus rien boire. Et là… l'orage arrive.",
+         "Planter ne suffira pas. Nouvel outil : la <b>retenue d'eau</b> 🧱. C'est un mur en travers de la vallée : il garde l'eau dans un lac le temps que la vague passe."],
+  mission:"construis une retenue d'eau au bon endroit pour garder la ville au sec.",
   tools:["dam","forest","prairie","wetland","erase"],newTools:["dam"],
   goals:[{g:"town"},{g:"peak",k:0.15},{g:"soil",info:true}],
   badge:{em:"🦫",nm:"Ingénieur·e castor",
     facts:r=>[floodF(r),["🌊",pctS(-r.peakRed),"de vague"],["🪙",String(r.cost),"pièces"]],
     quote:"Pompon est ressorti. C'est bon signe 🐈💙"},
   win:r=>r.town&&r.peak,
-  stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Vague −25 %",ok:r=>r.win&&r.peakRed>=25},{l:"100 pièces max",ok:r=>r.win&&r.cost<=100}],
+  stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Vague 25 % plus petite",ok:r=>r.win&&r.peakRed>=25},{l:"100 pièces max",ok:r=>r.win&&r.cost<=100}],
   learn:["Une éponge pleine ne boit plus : après de longues pluies, presque toute l'eau ruisselle, forêt ou pas 🧽💦.",
-         "Il faut alors de la place pour stocker l'eau : un barrage retient la vague le temps qu'elle passe.",
-         "Mais au bon endroit (juste avant la ville), assez haut… et il noie les terres derrière lui. Rien n'est gratuit !"],
+         "Il faut alors de la place pour garder l'eau : une retenue d'eau stocke la vague le temps qu'elle passe.",
+         "Elle doit être juste en amont de la ville, et assez haute. Mais son lac noie les terres derrière elle. Rien n'est gratuit !"],
   hints:["Regarde la jauge « Sol rempli » pendant la pluie : au-delà de 90 %, le sol ne boit plus rien. Planter ne suffira pas, il faut stocker l'eau 🧱.",
-         "Un barrage ne retient que l'eau venue d'en haut. Trop loin en amont, il laisse passer toute la pluie tombée en dessous. Place-le juste avant la ville… et 2 m, c'est trop petit."],
-  solMsg:"Voilà : un barrage de 4 m juste au-dessus des premières maisons. 65 pièces. La retenue avale la vague pendant qu'elle passe 🧱",
+         "Une retenue d'eau ne garde que l'eau qui arrive de l'amont (du côté d'où vient la rivière). Placée trop loin en amont, elle laisse passer toute la pluie tombée entre elle et la ville. Mets-la juste en amont de la ville… et 2 m, c'est trop petit."],
+  solMsg:"Voilà : une retenue d'eau de 4 m juste en amont des premières maisons. 65 pièces. Son lac avale la vague pendant qu'elle passe 🧱",
   welcome:["meteo","Ça fait des heures qu'on vous le dit : PLUIE. Et ça ne va pas s'arrêter ☔"],
-  coach:[{txt:"Nouvel outil : le barrage 🧱 Clique dans le creux de la vallée : il se construit tout seul. La zone bleue, c'est ce qui sera noyé derrière.",target:"tool-dam",waitPaint:1},
-         {txt:"Ici, tu choisis sa hauteur : 2, 4 ou 6 m. Plus haut = plus de stockage… et plus cher. Clique sur un barrage pour le retirer.",target:"bBrush",btn:"OK"}],
+  coach:[{txt:"Nouvel outil : la retenue d'eau 🧱 Clique dans le creux de la vallée : elle se construit toute seule. La zone bleue, c'est ce qui sera noyé derrière.",target:"tool-dam",waitPaint:1},
+         {txt:"Ici, tu choisis sa hauteur : 2, 4 ou 6 m. Plus haut = plus de stockage… et plus cher. Clique sur une retenue d'eau pour la retirer.",target:"bBrush",btn:"OK"}],
   prepTalk(){
     if(stats.forest>=20)sayOnce("fsat","prof","Bonne idée en temps normal… mais là, le sol est plein comme une éponge mouillée 🧽💦 Les arbres ne pourront plus rien boire.");
     if(dams.length)sayOnce("castor","castor","Un barrage ?! Respect, collègue 🦫🤝");
-    if(dams.some(d=>(d.i/GW|0)<11))sayOnce("damhaut","prof","Hmm, si haut dans la vallée ? Toute la pluie qui tombe en dessous passera quand même 🤔");
-    if(dams.some(d=>d.H===2))sayOnce("dam2","mairie","2 m… c'est un barrage ou un ralentisseur ? 😅");
+    if(dams.some(d=>(d.i/GW|0)<11))sayOnce("damhaut","prof","Hmm, si loin en amont ? Toute la pluie qui tombe entre ta retenue et la ville passera quand même 🤔");
+    if(dams.some(d=>d.H===2))sayOnce("dam2","mairie","2 m… c'est une retenue d'eau ou une flaque ? 😅");
     if(dams.some(d=>d.up.filter(j=>cov[j]===2).length>=8))sayOnce("noye","jean","Euh, ta retenue va noyer mes champs là 😰 Bon… si ça sauve la ville.");
   },
   runTalk(){
     if(st.t>60&&st.rain.left>0)sayRun("drizzle","jean","Ça fait des heures qu'il pleut… mes champs sont des éponges pleines 🧽💦");
     if(st.t>100&&st.rain.left>0)sayRun("pompon","mamie","Mon chat Pompon refuse de sortir depuis hier. Il a raison 🐈☔");
     if(st.t>150&&soilFill()>0.88)sayRun("plein","prof","Regarde la jauge du sol : il est quasi plein. La moindre goutte va ruisseler maintenant.");
-    if(dams.some(d=>d.up.some(j=>W[j]>800)))sayRun("tient","castor","La retenue se remplit… et ça tient ! 💪🦫");
+    if(dams.some(d=>d.up.some(j=>W[j]>800)))sayRun("tient","castor","Le lac se remplit… et ça tient ! 💪🦫");
   },
   lines:{meteo:[["meteo","⚠️ ALERTE : pluie continue pendant 30 h, puis un orage de 110 mm. Courage."],
                 ["meteo","⚠️ 30 h de pluie, puis 110 mm d'orage. Oui, les deux. Non, ce n'est pas une blague."]],
@@ -1317,7 +1320,7 @@ PM.push({key:"m6",mi:5,num:6,title:"Canicule",emoji:"🥵",season:true,only:["me
   loseTitle:"La rivière a séché 🏜️",
   learn:["La rivière d'été, c'est la pluie de l'hiver. L'eau qui rentre dans le sol descend jusqu'à la nappe. Elle met des semaines à ressortir dans la rivière 🐢. L'eau qui glisse sur le sol arrive à la mer en quelques heures 🏃‍♂️.",
          "Une prairie partout vaut mieux qu'une forêt par-ci par-là : la forêt boit beaucoup en été, et elle coûte 3 fois plus cher.",
-         "Un barrage garde l'eau dans son lac, où le soleil la fait s'évaporer. En été, la rivière en aval reçoit moins d'eau 🦫🥵."],
+         "Une retenue d'eau garde l'eau dans son lac, où le soleil la fait s'évaporer. En été, la rivière en aval reçoit moins d'eau 🦫🥵."],
   hints:["Regarde la jauge « Nappe » pendant l'hiver : elle doit se remplir 💧. Toute la pluie qui glisse sur la terre nue part à la mer, sans remplir la nappe. Couvre-la !",
          "Il te faut beaucoup de surface pour un petit budget : la prairie 🌿 à 1 pièce bat la forêt à 3 pièces. Commence par la terre nue la plus basse, près de la rivière."],
   sol(){const L=[];for(let i=0;i<N;i++)if(!sea[i]&&cov[i]===3)L.push(i);L.sort((a,b)=>h[a]-h[b]);L.slice(0,300).forEach(i=>cov[i]=1)},
@@ -1327,11 +1330,11 @@ PM.push({key:"m6",mi:5,num:6,title:"Canicule",emoji:"🥵",season:true,only:["me
          {txt:"La pluie qui rentre dans le sol en hiver descend lentement jusqu'à la nappe. Couvre la terre nue : la prairie 🌿 ne coûte qu'une pièce !",target:"tool-prairie",waitPaint:10},
          {txt:"On regarde la rivière à la fin de l'été, entre le jour 24 et le jour 34, le jour où elle est la plus basse ⏳ Ça passe vite, accroche-toi !",target:"bGo",btn:"Compris"}],
   prepTalk(){
-    if(painted>=2)sayOnce("mamieG","mamie","Mes géraniums ont survécu à la crue grâce à toi. Si tu pouvais aussi les sauver de la canicule… 🌸🥵");
+    if(painted>=2)sayOnce("mamieG","mamie","Mes géraniums ont survécu à l'inondation grâce à toi. Si tu pouvais aussi les sauver de la canicule… 🌸🥵");
     if(stats.prairie>=40)sayOnce("vaches6","jean","De l'herbe sur la terre nue ? Mes vaches ont des étoiles dans les yeux 🐄✨");
     if(stats.forest>=30)sayOnce("forest6","prof","La forêt est une super éponge… mais en été, les arbres boivent beaucoup pour transpirer 🌲🥤 Et à 3 pièces la case, le budget fond vite.");
     if(dams.length){sayOnce("castor6","castor","Un barrage ? Respect, collègue… mais en plein soleil, mon lac s'évapore à vue d'œil 🦫🥵");
-      sayOnce("dam6","prof","Petite question 🤔 Un barrage garde l'eau pour lui. En été, qui est en aval et n'en reçoit plus ?")}
+      sayOnce("dam6","prof","Petite question 🤔 Une retenue d'eau garde l'eau pour elle. En été, qui est en aval et n'en reçoit plus ?")}
     if(stats.wetland>=20)sayOnce("zh6","frog","Merci pour la mare 🐸 Mais j'avoue : en été, je l'évapore un peu beaucoup 😅");
   },
   runTalk(){
@@ -1357,14 +1360,15 @@ PM.push({key:"m6",mi:5,num:6,title:"Canicule",emoji:"🥵",season:true,only:["me
 PM.push({key:"m7",mi:6,num:7,title:"Partage de l'eau",emoji:"🌽",season:true,only:["meteo"],
   alert:"Encore un été sans pluie. Les champs ont soif… et la rivière aussi.",
   story:["La plaine est couverte de maïs 🌽. Chaque été, les champs grillent : Jeannot veut des <b>pompes</b> pour les arroser.",
-         "Mais l'eau pompée vient de la nappe, celle qui nourrit la rivière en été 🏞️. La loi oblige à laisser assez d'eau aux poissons : c'est le <b>débit réservé</b> 🐟⚖️. Ta mission : arroser les champs sans assécher la rivière."],
+         "Mais les pompes prennent l'eau dans la nappe 💧 (l'eau cachée sous la terre). Or c'est la nappe qui fait couler la rivière en été 🏞️. Et la loi oblige à laisser assez d'eau aux poissons. Elle appelle ça le <b>débit réservé</b> 🐟⚖️."],
+  mission:"pose des pompes pour que les champs aient moins soif, mais laisse assez d'eau dans la rivière.",
   tools:["pump","erase"],newTools:["pump"],
   goals:[{g:"stress",k:0.45},{g:"low",k:0.6},{g:"nappe",info:true}],
   badge:{em:[{e:"🗡️",s:1.2},{e:"🛡️",s:0.8,y:0.06}],nm:"Juge de paix de l'eau",
     facts:r=>[["🌽",pctS(-r.stressRed),"de soif des champs"],["🏞️",r.riverPct+" %","de rivière en été"],["🪙",String(r.cost),"pièces"]],
     quote:"Jeannot m'a apporté un panier de tomates, et la rivière coule encore 🍅💙 Tout le monde est content !"},
   win:r=>r.stress&&r.low,
-  stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Rivière ≥ 70 %",ok:r=>r.win&&r.riverPct>=70},{l:"100 pièces max",ok:r=>r.win&&r.cost<=100}],
+  stars:[{l:"Mission réussie",ok:r=>r.win},{l:"70 % de la rivière gardée",ok:r=>r.win&&r.riverPct>=70},{l:"100 pièces max",ok:r=>r.win&&r.cost<=100}],
   loseTitle:"Pas assez d'eau pour tout le monde 😬",
   learn:["La nappe et la rivière, c'est la même eau vue à deux endroits : pomper dans l'une fait baisser l'autre 🔗.",
          "Une pompe loin de la rivière lui prend de l'eau quand même, mais plus tard et plus doucement : la nappe met des semaines à faire le chemin 🐢.",
@@ -1375,7 +1379,7 @@ PM.push({key:"m7",mi:6,num:7,title:"Partage de l'eau",emoji:"🌽",season:true,o
   solMsg:"Voilà : 8 pompes au milieu des champs, à 8 cases de la rivière. 80 pièces. La rivière garde 64 % de son eau… tu peux lui en laisser plus ? 😏",
   welcome:["jean","Mes champs grillent tous les étés 🥵🌽 Cette année, je veux des pompes. Plein de pompes."],
   coach:[{txt:"Nouvel outil : la pompe 🚿 Clique pour en poser une : elle arrose les champs dans un carré de 7 × 7 cases autour d'elle.",target:"tool-pump",waitPaint:1},
-         {txt:"Le carré bleu montre ce qu'elle arrose, et l'étiquette sa distance à la rivière. Rappelle-toi : la nappe nourrit la rivière en été 🏞️",btn:"OK"},
+         {txt:"Le carré bleu montre ce qu'elle arrose, et l'étiquette sa distance à la rivière. Rappelle-toi : la nappe fait couler la rivière en été 🏞️",btn:"OK"},
          {txt:"Lance la saison : en été, les champs arrosés restent verts, les autres jaunissent. Surveille aussi la rivière 🐟",target:"bGo",btn:"Compris"}],
   prepTalk(){
     let n=0,near=0,inRiver=0;for(let i=0;i<N;i++)if(s.pump[i]){n++;if(dist[i]===0)inRiver++;else if(dist[i]<=3)near++}
@@ -1409,28 +1413,29 @@ PM.push({key:"m7",mi:6,num:7,title:"Partage de l'eau",emoji:"🌽",season:true,o
                     ["fish","Plus d'eau pour nous, et les champs ont soif quand même. On a raté quelque chose 🐟🤔"]]}});
 PM.push({key:"m8",mi:7,num:8,title:"D'où vient la pluie ?",emoji:"☁️",season:true,loop:true,only:["meteo"],
   alert:"45 jours de chaleur. Pas de météo prévue : la pluie, c'est toi qui vas la fabriquer.",
-  story:["Jusqu'ici, la pluie tombait toute seule. Mais d'où vient-elle ? 🤔 La mer et les terres <b>évaporent</b> de l'eau, qui monte dans le ciel ☁️. Quand le ciel est plein, il pleut 🌧️.",
-         "Ici, les pentes sont pelées et sèches : elles n'évaporent presque rien. Alors le ciel met longtemps à se remplir, et les champs ont soif 🌽🥵. Ta mission : faire tourner l'eau plus vite, <b>sans pompes</b>.",
+  story:["Jusqu'ici, la pluie tombait toute seule. Mais d'où vient-elle ? 🤔 Le soleil chauffe la mer, la terre et les plantes. Une partie de leur eau <b>s'évapore</b> : elle devient de la vapeur d'eau, invisible, et monte dans le ciel. Là-haut, il fait froid : la vapeur redevient de minuscules gouttelettes, qui forment les nuages ☁️. Quand le ciel est plein, il pleut 🌧️.",
+         "Ici, les pentes sont en terre nue et sèche. Elles n'envoient presque pas d'eau au ciel. Le ciel met longtemps à se remplir, et les champs ont soif 🌽🥵.",
          "<small>🗺️ Pour cette mission, imagine que la carte représente une grande région, pas une petite vallée.</small>"],
+  mission:"couvre la terre nue de plantes. Elles enverront de l'eau vers le ciel, et la pluie reviendra plus vite.",
   tools:["prairie","forest","wetland","erase"],newTools:[],
   goals:[{g:"et",k:0.12},{g:"stress",k:0.4,ref:"Sans toi"},{g:"crops",k:0.9},{g:"sky",info:true}],
   badge:{em:"☁️",nm:"Faiseur·se de nuages",
     facts:r=>[["💨",pctS(r.etGain),"d'eau vers le ciel"],["🌽",pctS(-r.stressRed),"de soif des champs"],["🌾",r.cropsPct+" %","de champs gardés"]],
     quote:"Il a plu plus souvent cet été ! Pompon a sauté dans les flaques. Enfin… il a regardé les flaques 🐈💧"},
   win:r=>r.et&&r.stress&&r.crops,
-  stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Soif −60 %",ok:r=>r.win&&r.stressRed>=60},{l:"400 pièces max",ok:r=>r.win&&r.cost<=400}],
+  stars:[{l:"Mission réussie",ok:r=>r.win},{l:"60 % de soif en moins",ok:r=>r.win&&r.stressRed>=60},{l:"400 pièces max",ok:r=>r.win&&r.cost<=400}],
   loseTitle:"Le ciel est resté vide 🏜️",
-  learn:["L'eau ne disparaît pas : elle tourne. La mer en envoie dans le ciel, et les plantes aussi : elles <b>transpirent</b> 🌿💨.",
-         "Un sol nu et sec n'évapore presque rien. Couvert de plantes, il renvoie de l'eau vers le ciel, qui se remplit plus vite : la pluie revient plus tôt 🌧️.",
+  learn:["L'eau ne disparaît pas : elle tourne en rond. La mer en envoie dans le ciel, et les plantes aussi : elles <b>transpirent</b> par leurs feuilles, comme toi quand tu as chaud 🌿💨.",
+         "Une terre nue et sèche n'évapore presque rien. Couverte de plantes, elle renvoie de l'eau vers le ciel, qui se remplit plus vite : la pluie revient plus tôt 🌧️.",
          "Ce recyclage compte à l'échelle d'une grande région ou d'un continent (l'Amazonie fabrique une partie de sa pluie !). Sur une petite vallée, la pluie vient surtout d'ailleurs."],
-  hints:["Regarde la jauge « Le ciel se remplit » ☁️ et les petites bouffées de vapeur pendant la saison : elles montent des plantes, pas des pentes pelées.",
+  hints:["Regarde la jauge « Le ciel se remplit » ☁️ et les petits nuages blancs pendant la saison : ils montent des plantes, pas de la terre nue.",
          "Ce qui compte, c'est la surface couverte. La prairie 🌿 à 1 pièce couvre 3 fois plus que la forêt. Et laisse les champs tranquilles : ils évaporent déjà."],
   sol(){const L=[];for(let i=0;i<N;i++)if(!sea[i]&&cov[i]===3)L.push(i);L.sort((a,b)=>h[a]-h[b]);L.slice(0,350).forEach(i=>cov[i]=1)},
-  solMsg:"Voilà : de la prairie sur 350 cases de pentes pelées. 350 pièces. Le ciel se remplit plus vite… tu peux faire encore moins soif aux champs ? 😏",
+  solMsg:"Voilà : de la prairie sur 350 cases de terre nue. 350 pièces. Le ciel se remplit plus vite… tu peux faire encore moins soif aux champs ? 😏",
   welcome:["meteo","Prévisions des 45 prochains jours : … aucune idée 🤷 Ça dépend du ciel. Et le ciel dépend de vous."],
-  coach:[{txt:"Ici, pas de météo prévue : la mer et les terres évaporent de l'eau, qui monte dans le ciel ☁️. Quand le ciel est plein, il pleut !",btn:"OK"},
-         {txt:"Un sol nu et sec n'évapore presque rien. Couvert de plantes, il renvoie de l'eau au ciel 🌿💨 La prairie coûte 1 pièce !",target:"tool-prairie",waitPaint:10},
-         {txt:"Lance la saison et regarde les bouffées de vapeur monter… et la jauge du ciel se remplir ☁️",target:"bGo",btn:"Compris"}],
+  coach:[{txt:"Ici, pas de météo prévue : le soleil fait s'évaporer l'eau de la mer, de la terre et des plantes. Elle monte dans le ciel ☁️ Quand le ciel est plein, il pleut !",btn:"OK"},
+         {txt:"La terre nue et sèche n'envoie presque pas d'eau au ciel. Couverte de plantes, elle en renvoie 🌿💨 La prairie ne coûte qu'une pièce !",target:"tool-prairie",waitPaint:10},
+         {txt:"Lance la saison et regarde les petits nuages blancs monter des plantes… et la jauge du ciel se remplir ☁️",target:"bGo",btn:"Compris"}],
   prepTalk(){
     if(painted>=2)sayOnce("mamieTr","mamie","Kevin m'a expliqué que mes géraniums transpirent. Je ne les regarderai plus jamais pareil 🌸😳");
     if(stats.prairie>=40)sayOnce("vaches8","jean","De l'herbe partout ? Mes vaches demandent si c'est Noël 🐄🎄");
@@ -1440,7 +1445,7 @@ PM.push({key:"m8",mi:7,num:8,title:"D'où vient la pluie ?",emoji:"☁️",seaso
   },
   runTalk(){
     const d=st.t/144,n=st.m.rains;
-    if(d>=1)sayRun("vapeur","prof","Tu vois les petites bouffées blanches ? C'est l'eau qui s'évapore de la mer et des plantes 💨 Elle remplit le ciel.");
+    if(d>=1)sayRun("vapeur","prof","Tu vois les petits nuages blancs ? L'eau s'évapore de la mer et des plantes. La vapeur est invisible : ce que tu vois, ce sont des gouttelettes qui se forment en refroidissant 💨 Elles remplissent le ciel.");
     if(n<2&&st.A/s.ATH>0.85&&st.rain.left<=0)sayRun("presque"+n,"meteo","☁️ Le ciel est presque plein… préparez les parapluies !");
     if(n>0&&!runOnce.has("pluie"+n)){runOnce.add("pluie"+n);sayPool("rainBack",null,false)}
     if(d>=20)sayRun("sec8","fish","Entre deux pluies, la rivière fond comme une glace au soleil 🐟🍦");
@@ -1463,28 +1468,29 @@ PM.push({key:"m8",mi:7,num:8,title:"D'où vient la pluie ?",emoji:"☁️",seaso
                   ["mamie","Kevin dit que les plantes font la pluie. Il a raison, mais on n'en a pas planté assez 🌸🥲"]]}});
 PM.push({key:"m9",mi:8,num:9,title:"3 ans de galère",emoji:"🏜️",season:true,years:true,damVol:true,damValve:true,only:["meteo"],
   alert:"Trois ans de suite. Des hivers de moins en moins pluvieux, des étés brûlants.",
-  story:["La plaine a soif chaque été, et ça empire : chaque hiver pleut moins que le précédent ☀️☀️☀️.",
-         "Deux grandes idées s'affrontent. <b>Stocker l'eau</b> : réserves 💧, barrage 🧱. Ou <b>aider la terre à garder son eau</b> : sol vivant 🪱, haies 🌳, prairies 🌿. Teste, mélange… et regarde ce qui tient sur 3 ans.",
+  story:["La plaine a soif chaque été, et ça empire : chaque hiver pleut moins que le précédent ☀️☀️☀️. C'est ce que le changement climatique annonce dans beaucoup de régions.",
+         "Il y a deux façons d'aider la vallée. <b>Mettre de l'eau de côté</b> : réserves 💧 et retenue d'eau 🧱. Ou <b>aider la terre à garder la pluie</b> : sol vivant 🪱, haies 🌳, prairies 🌿.",
          "<small>⚖️ Le jeu simplifie beaucoup : il montre ce que chaque idée apporte et coûte, pas qui a raison dans la vraie vie.</small>"],
+  mission:"tenir 3 étés. Les champs doivent avoir moins soif, sans vider la rivière ni la nappe. Essaie de mélanger les deux idées !",
   tools:["res","soil","hedge","prairie","dam","erase"],newTools:["res","soil"],
   goals:[{g:"stress",k:0.25,ref:"Sans toi"},{g:"each",k:0.9},{g:"nappeEnd"},{g:"crops",k:0.9}],
   badge:{em:"🌵",nm:"Survivant·e de la sécheresse",
     facts:r=>[["🌽",pctS(-r.stressRed),"de soif des champs"],["🏞️",Math.min(...r.summers.filter(v=>v!=null))+" %","de rivière, pire été"],["🌾",r.cropsPct+" %","de champs gardés"]],
     quote:"Trois ans de sécheresse et la vallée tient debout. Kevin dit que c'est grâce à toi. Moi aussi 💙"},
   win:r=>r.stress&&r.each&&r.nappeEnd&&r.crops,
-  stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Soif −30 %",ok:r=>r.win&&r.stressRed>=30},{l:"Rivière ≥ 100 % chaque été",ok:r=>r.win&&r.summers.every(v=>v!=null&&v>=100)}],
+  stars:[{l:"Mission réussie",ok:r=>r.win},{l:"30 % de soif en moins",ok:r=>r.win&&r.stressRed>=30},{l:"Rivière à 100 % chaque été",ok:r=>r.win&&r.summers.every(v=>v!=null&&v>=100)}],
   loseTitle:"La sécheresse a gagné 🏜️",
   learn:["Sur plusieurs années sèches, ce qui compte, c'est ce que la vallée garde d'une année sur l'autre 🔁.",
-         "Les réserves sauvent les champs… tant qu'elles se remplissent. Après des hivers secs, elles restent à moitié vides, et en pompant la nappe l'hiver, elles en privent la rivière. Le barrage à vanne sauve la rivière, mais il noie des champs et coûte cher.",
-         "Sol vivant, haies et prairies gardent l'eau là où elle tombe, sans rien pomper, mais leur effet a des limites quand l'été est extrême. Dans ce jeu, c'est le <b>mélange</b> qui tient 🤝."],
+         "Les réserves sauvent les champs… tant qu'elles se remplissent. Après un hiver sec, elles restent à moitié vides. Et en pompant la nappe l'hiver, elles prennent de l'eau à la rivière. La retenue d'eau à vanne aide la rivière, mais elle noie des champs et coûte cher.",
+         "Sol vivant, haies et prairies gardent l'eau là où elle tombe, sans rien pomper. Mais quand l'été est extrême, leur effet a des limites. Dans ce jeu, c'est le <b>mélange</b> qui tient 🤝."],
   hints:["Regarde le pourcentage sur tes réserves 💧 chaque hiver : est-ce qu'elles se remplissent encore la 3ᵉ année ? Et la jauge de la rivière, été par été.",
          "Aucune idée seule ne tient les 4 objectifs. Essaie un mélange : un peu de stockage pour les champs, beaucoup de sol vivant 🪱, quelques haies, et rends à la prairie les champs collés à la rivière 🌿."],
   solMsg:"Voilà un mélange sobre : 45 champs au bord de la rivière rendus à la prairie, une seule réserve, du sol vivant partout et quelques haies. 485 pièces. Aucune idée seule n'y arrivait 🤝",
   welcome:["jean","Trois étés secs annoncés 😰 J'ai entendu parler de réserves… et aussi de vers de terre. Je suis perdu."],
-  coach:[{txt:"Trois ans de suite, de plus en plus secs ☀️☀️☀️ Deux façons de faire : stocker l'eau (réserves 💧, barrage 🧱) ou aider la terre à garder son eau (sol vivant 🪱, haies 🌳, prairies 🌿).",btn:"OK"},
-         {txt:"Nouvel outil : la réserve 💧 Un bassin bâché, rempli en hiver en pompant la nappe, qui arrose les champs autour en été.",target:"tool-res",waitPaint:4},
+  coach:[{txt:"Trois ans de suite, de plus en plus secs ☀️☀️☀️ Deux façons de faire : stocker l'eau (réserves 💧, retenue d'eau 🧱) ou aider la terre à garder son eau (sol vivant 🪱, haies 🌳, prairies 🌿).",btn:"OK"},
+         {txt:"Nouvel outil : la réserve 💧 Un grand bassin. En hiver, une pompe le remplit avec l'eau de la nappe. En été, il arrose les champs autour.",target:"tool-res",waitPaint:4},
          {txt:"Nouvel outil : le sol vivant 🪱 Sur les champs : le sol boit mieux et garde plus d'eau. Et il ne coûte qu'une pièce !",target:"tool-soil",btn:"OK"},
-         {txt:"Le barrage a maintenant une vanne d'été 🚿 : il stocke l'hiver et relâche l'eau pour la rivière l'été. Mais ici, il se paie au volume d'eau stockée…",target:"tool-dam",btn:"Compris"}],
+         {txt:"La retenue d'eau a maintenant une vanne d'été 🚿 : elle stocke l'hiver et relâche l'eau pour la rivière l'été. Mais ici, plus son lac est grand, plus elle coûte cher 💸",target:"tool-dam",btn:"Compris"}],
   prepTalk(){
     if(painted>=2)sayOnce("mamie9","mamie","Kevin s'est lancé dans le potager 🥕 Il arrose avec un dé à coudre, pour économiser.");
     if((stats.res||0)>=1)sayOnce("res1","jean","Une réserve ! Mes maïs auront à boire tout l'été 🌽💧");
@@ -1493,7 +1499,7 @@ PM.push({key:"m9",mi:8,num:9,title:"3 ans de galère",emoji:"🏜️",season:tru
     if((stats.soil||0)>=80)sayOnce("soilp","prof","Le sol vivant, c'est de l'humus : une éponge en plus sous chaque champ 🧽 Pas spectaculaire, mais ça s'additionne.");
     if(stats.hedge>=10)sayOnce("haie9","heri","Des haies ! Elles coupent le vent qui dessèche les champs 🌬️🦔");
     if(dams.length){const d=dams[dams.length-1];sayOnce("dam9","castor","Un barrage à vanne : je stocke l'hiver, je relâche l'été. Le métier de castor, en mieux 🦫🚿");
-      sayOnce("noye9","mairie","Attention : le lac va noyer "+d.crops+" champs. Et un barrage, ça se paie au volume d'eau stockée 💸")}
+      sayOnce("noye9","mairie","Attention : le lac va noyer "+d.crops+" champs. Et plus son lac est grand, plus elle coûte cher 💸")}
   },
   runTalk(){
     const d=st.t/144,y=Math.floor(d/40),inFill=d%40<15;
@@ -1522,30 +1528,31 @@ PM.push({key:"m10",mi:9,num:10,title:"Le grand final",emoji:"🏆",season:true,s
   alert:"Une année entière : un hiver pluvieux, un orage de 80 mm sur sol trempé… puis la canicule.",
   story:["Mamie Josette fête ses 79 ans à la fin de l'été, en pique-nique au bord de la rivière 🎂. Toute la vallée est invitée. Encore faut-il qu'il y ait une vallée.",
          "Cette fois, <b>tout arrive la même année</b> : l'orage d'hiver qui menace la ville 🌊, puis l'été qui assoiffe les champs 🌽 et la rivière 🐟. Tu as tous tes outils… mais pas le budget pour tout faire.",
-         "<small>🧱 Nouveauté : ici, le barrage a un <b>trou au fond</b>. La rivière passe dessous, seule la vague est retenue.</small>"],
+         "<small>🧱 Nouveauté : ici, la retenue d'eau a un <b>trou au fond</b>. La rivière passe dessous, seule la vague est retenue.</small>"],
+  mission:"protège la ville de l'orage d'hiver. Puis garde des champs verts et une rivière qui coule jusqu'à la fin de l'été. Tu n'as pas assez de pièces pour tout faire : choisis bien !",
   tools:["dam","prairie","forest","hedge","wetland","pump","erase"],newTools:[],
   goals:[{g:"town"},{g:"peak",k:0.15},{g:"stress",k:0.4,ref:"Sans toi"},{g:"low",k:0.5,ref:"Sans toi"},{g:"crops",k:0.8}],
   badge:{em:"🏆",nm:"Sauveur·se de la vallée",
     facts:r=>[floodF(r),["🏞️",r.riverPct+" %","de rivière en été"],["🌽",pctS(-r.stressRed),"de soif des champs"]],
     quote:"Mes 79 ans au bord de la rivière : Kevin, Jeannot, Pompon et même le castor sont venus 🎂🦫 Le plus beau des cadeaux, c'est toi 💙"},
   win:r=>r.town&&r.peak&&r.stress&&r.low&&r.crops,
-  stars:[{l:"Mission réussie",ok:r=>r.win},{l:"Rivière ≥ 70 %",ok:r=>r.win&&r.riverPct>=70},{l:"Vague −35 %",ok:r=>r.win&&r.peakRed>=35}],
+  stars:[{l:"Mission réussie",ok:r=>r.win},{l:"70 % de la rivière gardée",ok:r=>r.win&&r.riverPct>=70},{l:"Vague 35 % plus petite",ok:r=>r.win&&r.peakRed>=35}],
   winTitle:"La vallée est sauvée ! 🏆",loseTitle:"La vallée n'a pas tout encaissé 😬",
-  learn:["Il n'y a pas d'aménagement miracle : chacun a deux faces 🪙. La forêt boit la crue… et la rivière en été. La pompe sauve les champs… en prenant à la rivière.",
+  learn:["Il n'y a pas d'aménagement miracle : chacun a deux faces 🪙. La forêt boit la vague d'orage… et la rivière en été. La pompe sauve les champs… en prenant à la rivière.",
          "Gérer l'eau d'une vallée, c'est <b>partager le même stock</b> entre la ville, les champs et la rivière, d'une saison à l'autre et de l'amont à l'aval 🤝.",
-         "Et c'est ce que font, en vrai, les syndicats de rivière et les communes. Bonne nouvelle : tu sais maintenant comment ça marche 😎"],
-  hints:["Trois problèmes, trois outils : un barrage juste au-dessus de la ville 🧱 pour l'orage, de la prairie 🌿 pour remplir la nappe l'hiver, des pompes 🚿 pour les champs l'été.",
-         "Les pompes loin de la rivière (8 cases) prennent à la nappe sans vider la rivière tout de suite 🐢. Et un barrage plein (sans trou) aurait gardé l'eau pour lui : ici, la rivière passe dessous."],
-  solMsg:"Voilà un mélange : un barrage de 4 m au-dessus de la ville, 200 cases de prairie sur les pentes pelées et 12 pompes à 8 cases de la rivière. 385 pièces. La vague peut encore baisser… 😏",
+         "Dans la vraie vie, c'est le travail des communes et des syndicats de rivière (des équipes qui s'occupent d'une rivière, de sa source à la mer). Bonne nouvelle : tu sais maintenant comment ça marche 😎"],
+  hints:["Trois problèmes, trois outils : une retenue d'eau juste en amont de la ville 🧱 pour l'orage, de la prairie 🌿 pour remplir la nappe l'hiver, des pompes 🚿 pour les champs l'été.",
+         "Les pompes loin de la rivière (8 cases) prennent à la nappe sans vider la rivière tout de suite 🐢. Et une retenue d'eau sans trou aurait gardé l'eau pour elle : ici, la rivière passe dessous."],
+  solMsg:"Voilà un mélange : une retenue d'eau de 4 m en amont de la ville, 200 cases de prairie sur la terre nue et 12 pompes à 8 cases de la rivière. 385 pièces. La vague peut encore baisser… 😏",
   welcome:["mamie","Je fête mes 79 ans au bord de la rivière à la fin de l'été 🎂 Tu es invité·e ! Enfin… s'il reste une rivière."],
   coach:[{txt:"Le grand final 🏆 Une année entière : pluies d'hiver, un orage de 80 mm sur sol trempé, puis 23 jours de canicule. Cinq objectifs à tenir en même temps !",btn:"OK"},
-         {txt:"Ici, le barrage 🧱 a un trou au fond : la rivière passe dessous, seule la vague est retenue. Et ton budget ne permet pas tout : choisis bien 💸",target:"tool-dam",btn:"Compris"}],
+         {txt:"Ici, la retenue d'eau 🧱 a un trou au fond : la rivière passe dessous, seule la vague est retenue. Et ton budget ne permet pas tout : choisis bien 💸",target:"tool-dam",btn:"Compris"}],
   prepTalk(){
     if(painted>=2)sayOnce("mamie10","mamie","J'ai commandé le gâteau 🎂 Jeannot fournit les fraises, Kevin les bougies. Toi, tu fournis la rivière 😉");
     if(dams.length)sayOnce("castor10","castor","Un barrage avec un trou au fond ? Malin. La rivière passe, la vague attend son tour 🦫👌");
     if(nPumps()>=1)sayOnce("pompe10","jean","Des pompes ! Les fraises pour le gâteau de Josette te disent merci 🍓💧");
     if(nPumps()>=16)sayOnce("trop10","fish","Euh… ça fait beaucoup de tuyaux. On sera combien au pique-nique, nous ? 🐟😰");
-    if(stats.forest>=40)sayOnce("forest10","prof","La forêt boit la crue… et la rivière en été 🌲🥤 Tout a deux faces !");
+    if(stats.forest>=40)sayOnce("forest10","prof","La forêt boit la vague d'orage… et la rivière en été 🌲🥤 Tout a deux faces !");
     if(stats.prairie>=60)sayOnce("vache10","jean","De la prairie partout, mes vaches sont invitées à l'anniversaire aussi ? 🐄🎂");
     if(cropsNow()<crops0*0.85)sayOnce("jeanc10","jean","Hé, garde-moi des champs ! Pas de champs, pas de fraises 🍓😤");
   },
@@ -1553,7 +1560,7 @@ PM.push({key:"m10",mi:9,num:10,title:"Le grand final",emoji:"🏆",season:true,s
     const d=st.t/144;
     if(d>=1&&st.rain.left>0)sayRun("hiver10","mairie","Pluies d'hiver en cours ☔ Les sols se remplissent… et l'orage approche.");
     if(st.t>=STORMT-30&&st.t<STORMT)sayRun("alerte10","meteo","⚠️ ALERTE ORAGE : 80 mm d'un coup sur des sols déjà trempés. À l'abri !");
-    if(st.t>=STORMT+6&&dams.some(d_=>d_.up.some(j=>W[j]>800)))sayRun("tient10","castor","La retenue se remplit… et la rivière continue de passer dessous 💪🦫");
+    if(st.t>=STORMT+6&&dams.some(d_=>d_.up.some(j=>W[j]>800)))sayRun("tient10","castor","Le lac se remplit… et la rivière continue de passer dessous 💪🦫");
     if(d>=12)sayRun("ete10","meteo","☀️ Fini la pluie. Place à la canicule, jusqu'à la fin de l'été 🥵");
     if(d>=16)sayRun("fraises","mamie","Jeannot m'a montré ses fraises pour le gâteau. Elles ont soif, les pauvres 🍓🥵");
     if(d>=20&&nPumps()>0&&st.m.dryNow<baseDry[Math.min(st.t,DAYS*144)]*0.6)sayRun("vert10","jean","Mes champs sont verts en pleine canicule 🌽💚 Les fraises seront là !");
@@ -1592,8 +1599,9 @@ PM.push({key:"chaos",mi:1,num:"😈",bonus:true,free:true,title:"Le grand saccag
     if(d<=2&&z<20)S.cov[i]=5;else if(z>16)S.cov[i]=0;else{S.cov[i]=2;if(y%4===0)S.fr[i]=1}}),
   alert:"Orage de 100 mm en 2 heures. Et pour une fois… c'est toi le méchant 😈",
   story:["La vallée est parfaite : des forêts sur les pentes, des zones humides au bord de l'eau, des haies, une rivière qui serpente. L'orage arrive, et elle va l'encaisser sans broncher 😇",
-         "Ta mission : <b>tout faire de travers</b>. Rase, bétonne, creuse des fossés, redresse la rivière… et regarde ce qui arrive. C'est en cassant qu'on comprend comment ça marche 🔧",
+         "C'est en cassant qu'on comprend comment ça marche 🔧",
          "<small>😈 Promis, c'est pour la science. Aucune vraie vallée n'a été abîmée pendant ce jeu.</small>"],
+  mission:"fais <b>tout de travers</b> ! Rase, bétonne, creuse des fossés, redresse la rivière… et regarde ce qui arrive 😈",
   tools:["raze","beton","ditch","erase"],newTools:["raze","beton","ditch"],
   goals:[{g:"boom",k:2},{g:"soak",n:10}],
   win:r=>r.boom&&r.soak,
@@ -1603,14 +1611,14 @@ PM.push({key:"chaos",mi:1,num:"😈",bonus:true,free:true,title:"Le grand saccag
           {id:"grenouille",em:"🐸",nm:"Expulseur de grenouilles",how:"Drainer 80 zones humides",txt:"Elles squattent la baignoire de Mamie",ok:r=>r.chaos.wet>=80},
           {id:"toboggan",em:"🛝",nm:"Roi du toboggan",how:"Redresser 30 cases de rivière",txt:"La rivière la plus rapide du monde",ok:r=>r.chaos.river>=30},
           {id:"beton",em:"🏗️",nm:"Bétonneur d'or",how:"Bétonner 150 cases",txt:"Le parking le plus grand de la région",ok:r=>r.chaos.town>=150},
-          {id:"piscine",em:"🏊",nm:"Piscine municipale",how:"30 maisons sous l'eau",txt:"Entrée gratuite, bouée obligatoire",ok:r=>r.flood>=30},
+          {id:"piscine",em:"🏊",nm:"Piscine municipale",how:"30 maisons inondées",txt:"Entrée gratuite, bouée obligatoire",ok:r=>r.flood>=30},
           {id:"apocalypse",em:"🌋",nm:"Apocalypse",how:"Vague × 5",txt:"Les historiens en parlent encore",ok:r=>r.boomX>=5}],
   learnFn(r){const c=r.chaos,L=[];
-    if(c.forest>=20)L.push("🪓 Tu as rasé <b>"+c.forest+" cases de forêt</b> : sur sol nu, la pluie rentre 10 fois moins bien. Elle dévale les pentes au lieu d'entrer dans le sol.");
-    if(c.wet>=10)L.push("🐸 Tu as drainé <b>"+c.wet+" zones humides</b> : c'était l'éponge géante qui retenait la crue au bord de la rivière.");
-    if(c.ditch+c.river+c.hedge>=20)L.push("🛝 Fossés, rivière en ligne droite, haies arrachées : l'eau de toute la vallée arrive en bas <b>en même temps</b>. C'est exactement ça, une vague de crue.");
+    if(c.forest>=20)L.push("🪓 Tu as rasé <b>"+c.forest+" cases de forêt</b> : sur la terre nue, la pluie rentre 10 fois moins bien. Elle dévale les pentes au lieu d'entrer dans le sol.");
+    if(c.wet>=10)L.push("🐸 Tu as drainé <b>"+c.wet+" zones humides</b> : c'était l'éponge géante qui retenait la vague au bord de la rivière.");
+    if(c.ditch+c.river+c.hedge>=20)L.push("🛝 Fossés, rivière en ligne droite, haies arrachées : l'eau de toute la vallée arrive en bas <b>en même temps</b>. C'est exactement comme ça qu'une vague se forme.");
     if(c.town>=20)L.push("🏗️ <b>"+c.town+" cases de béton</b> : la pluie n'y rentre plus du tout."+(c.townRiver>=5?" Et construire au bord de l'eau, c'est s'installer là où la rivière déborde.":""));
-    if(!L.length)L.push("😇 Tu n'as presque rien cassé… La vallée a encaissé l'orage sans problème : forêts, zones humides et méandres font très bien leur travail.");
+    if(!L.length)L.push("😇 Tu n'as presque rien cassé… La vallée a encaissé l'orage sans problème : forêts, zones humides et virages de la rivière font très bien leur travail.");
     L.push("Bonne nouvelle : tout ce que tu viens de casser, tu sais le réparer. C'est le programme des missions 1 à 4 😉");return L},
   hints:["Commence par ce qui retient l'eau : les forêts 🌲 et les zones humides 🪷. Le bulldozer 🚜 les transforme en terre nue.",
          "Pour une vague vraiment énorme, il faut que toute l'eau arrive en même temps : la pelleteuse ⛏️ creuse des fossés et redresse la rivière. Et le béton au bord de l'eau, c'est des maisons aux premières loges 🏠"],
@@ -1622,7 +1630,7 @@ PM.push({key:"chaos",mi:1,num:"😈",bonus:true,free:true,title:"Le grand saccag
          {txt:"Lance l'orage quand ta vallée est bien abîmée, et compte les dégâts 🌊",target:"bGo",btn:"Compris"}],
   prepTalk(){const c=chaosStats();
     if(c.forest>=10)sayOnce("ecuC","ecu","Euh… c'était ma maison, ça 🐿️😨");
-    if(c.forest>=150)sayOnce("profC","prof","Fun fact 🤓 : sur sol nu, la pluie rentre 10 fois moins bien que dans une forêt. Tu vois où ça mène ?");
+    if(c.forest>=150)sayOnce("profC","prof","Fun fact 🤓 : sur la terre nue, la pluie rentre 10 fois moins bien que dans une forêt. Tu vois où ça mène ?");
     if(c.wet>=10)sayOnce("frogC","frog","Tu draines MA mare ?! Je déménage dans la baignoire de Mamie 🐸🧳");
     if(c.town>=20)sayOnce("mairieC","mairie","Un parking géant ! Les promoteurs t'adorent. Les assureurs, beaucoup moins 🏗️💸");
     if(c.townRiver>=6)sayOnce("boulC","boul","Des immeubles au bord de l'eau ? Les pieds dans l'eau, littéralement 😬");
@@ -1637,7 +1645,7 @@ PM.push({key:"chaos",mi:1,num:"😈",bonus:true,free:true,title:"Le grand saccag
                 ["meteo","⚠️ 100 mm en 2 heures. La vallée est prête. Enfin, elle l'était."]],
          chaosWin:[["mamie","Pompon et moi, on est sur l'armoire. Encore. J'espère que c'était pour la science 🐈🔬"],
                    ["boul","Le fournil est une piscine. Merci pour la leçon, je suppose 🥖🏊"],
-                   ["mairie","Bravo, pire crue de l'histoire de la vallée. On t'avait dit de faire le pire, pas de te surpasser 😭"]],
+                   ["mairie","Bravo, pire inondation de l'histoire de la vallée. On t'avait dit de faire le pire, pas de te surpasser 😭"]],
          chaosHalf:[["mairie","Belle pagaille 😬 Mais la vallée tient encore debout. Tu peux faire pire, on le sent 😈"],
                     ["kayak","Grosse vague ! Mais pas encore LA vague du siècle 🏄 Un petit effort de destruction ?"]],
          chaosMeh:[["prof","C'est tout ? La vallée résiste encore 😏 Les forêts et les zones humides font bien leur travail…"],
@@ -1649,25 +1657,26 @@ function rushStats(){let ff=0,fa=0,bg=0;for(let i=0;i<N;i++){if(sea[i])continue;
 PM.push({key:"rush",mi:MISSIONS.length-1,num:"🚨",bonus:true,live:true,after:"m1",title:"Alerte orage",emoji:"⏱️",only:["meteo","retry"],
   alert:"Deux orages arrivent : 60 mm dans 15 secondes, puis 90 mm juste derrière. Pas le temps de planter une forêt !",
   story:["Pas de préparation cette fois : la météo vient de lancer l'alerte. Premier orage dans <b>15 secondes</b>, et un deuxième, plus gros, juste derrière ⛈️⛈️",
-         "Une forêt met 30 ans à pousser : trop tard. Il te reste les gestes d'urgence : <b>ouvrir des champs à la crue</b> 🌾, <b>empiler des sacs de sable</b> 🛡️ devant les maisons, <b>poser des fascines</b> 🪵 sur les pentes.",
+         "Une forêt met 30 ans à pousser : trop tard. Il te reste les gestes d'urgence : <b>laisser l'eau déborder dans des champs</b> 🌾, <b>empiler des sacs de sable</b> 🛡️ devant les maisons, <b>poser des fascines</b> 🪵 (des fagots de branches) sur les pentes.",
          "Tu peux agir pendant toute la partie, mais chaque minute où une maison a les pieds dans l'eau compte. Plus tu es rapide, moins il y a de dégâts ⏱️"],
+  mission:"agis vite pour que le moins de maisons possible soient inondées, et le moins longtemps possible.",
   tools:["floodfield","sandbag","fascine","erase"],newTools:["floodfield","sandbag","fascine"],
   goals:[{g:"dmg",k:0.5}],
   win:r=>r.dmg,
-  stars:[{l:"Dégâts ≤ 50 %",ok:r=>r.dmg},{l:"Dégâts ≤ 30 %",ok:r=>r.dmg&&r.dmgPct<=30},{l:"Dégâts ≤ 15 %",ok:r=>r.dmg&&r.dmgPct<=15}],
+  stars:[{l:"2 fois moins de dégâts",ok:r=>r.dmg},{l:"Pas plus de 30 % des dégâts",ok:r=>r.dmg&&r.dmgPct<=30},{l:"Pas plus de 15 % des dégâts",ok:r=>r.dmg&&r.dmgPct<=15}],
   winTitle:"Vallée sauvée ! 🚨",perfectTitle:"Héros de l'urgence ! 🦸",loseTitle:"L'eau a été plus rapide 🌊",
   learnFn(r){const c=rushStats(),L=[];
     if(c.ff>=8)L.push("🌾 Tes <b>"+c.ff+" champs inondables</b> ont gardé de l'eau en amont : l'eau qui s'étale dans un champ n'arrive pas en ville. Ça existe pour de vrai, ça s'appelle une <b>zone d'expansion des crues</b>.");
     else L.push("🌾 Le geste le plus efficace, c'est de <b>laisser l'eau s'étaler en amont</b>, dans des champs au bord de la rivière. Chaque mètre cube qui y reste n'arrive pas en ville.");
-    if(c.bg)L.push("🛡️ Les sacs de sable protègent une maison tant que l'eau reste basse. Mais ils ne baissent pas la crue : ils marchent bien mieux quand on a déjà calmé l'eau en amont.");
+    if(c.bg)L.push("🛡️ Les sacs de sable protègent une maison tant que l'eau reste basse. Mais ils ne font pas baisser la vague : ils marchent bien mieux quand on a déjà calmé l'eau en amont.");
     if(c.fa>=10)L.push("🪵 Les fascines freinent l'eau et retiennent la boue, mais elles ne la boivent pas : face à 90 mm de pluie, c'est un petit coup de pouce.");
-    L.push("⏱️ En urgence, on ne peut que <b>limiter les dégâts</b>. Pour éviter la crue, il faut agir des années avant : planter, garder les haies et les zones humides (missions 1 à 4) 🌲");return L},
-  hints:["Pas le temps de planter : il faut de la place pour l'eau. Les champs jaunes au bord de la rivière, au-dessus de la ville, peuvent l'accueillir 🌾",
-         "Les sacs de sable 🛡️ ne tiennent que si l'eau reste basse. Calme d'abord la crue en amont, puis protège les maisons les plus basses, au bord de la rivière."],
+    L.push("⏱️ En urgence, on ne peut que <b>limiter les dégâts</b>. Pour éviter l'inondation, il faut agir des années avant : planter, garder les haies et les zones humides (missions 1 à 4) 🌲");return L},
+  hints:["Pas le temps de planter : il faut de la place pour l'eau. Les champs jaunes au bord de la rivière, en amont de la ville, peuvent l'accueillir 🌾",
+         "Les sacs de sable 🛡️ ne tiennent que si l'eau reste basse. Calme d'abord la vague en amont, puis protège les maisons les plus basses, au bord de la rivière."],
   sol(){const top=Math.min(...townTiles.map(i=>i/GW|0));let n=0;
     for(let i=0;i<N&&n<38;i++)if(cov0[i]===2&&dist[i]>=1&&dist[i]<=3&&(i/GW|0)<top){cov[i]=5;n++}
     townTiles.slice().sort((a,b)=>dist[a]-dist[b]||h[a]-h[b]).slice(0,6).forEach(i=>BAGS[i]=1)},
-  solMsg:"Voilà : des champs ouverts à la crue au-dessus de la ville, et des sacs de sable devant les maisons au bord de la rivière. Le chrono tourne ⏱️",
+  solMsg:"Voilà : des champs ouverts à la vague en amont de la ville, et des sacs de sable devant les maisons au bord de la rivière. Le chrono tourne ⏱️",
   welcome:["mamie","Kevin a sorti les bottes et la pelle. On compte sur toi, mon grand 👢"],
   coach:[],
   prepTalk(){const c=rushStats();
@@ -1698,8 +1707,9 @@ const forestLeft=()=>{let n=0;for(let i=0;i<N;i++)if(cov[i]===0)n++;return n/KJ.
 PM.push({key:"kevin",mi:3,num:"🦫",bonus:true,secret:true,free:true,card:true,kaiju:true,title:"Kevin aux commandes",emoji:"📱",only:["meteo"],
   alert:"Un orage arrive sur une vallée déjà gorgée d'eau. Et Kevin a la tablette de la mairie.",
   story:["Kevin a « emprunté » la tablette de la mairie 📱 Tous les outils sont débloqués : planter, construire… ou tout raser. Et c'est gratuit : il a aussi trouvé la carte bleue 💳",
-         "Un orage arrive. Fais ce que tu veux, mais la ville doit rester au sec.",
+         "Un orage arrive ⛈️",
          "Mamie a quand même prévenu : « Quand j'étais petite, on disait qu'il ne fallait <b>jamais</b> raser toute la forêt de la vallée. Quelque chose dort dessous. » 🌲👀"],
+  mission:"fais ce que tu veux, mais garde la ville au sec quand l'orage arrive.",
   tools:["forest","prairie","wetland","dam","raze","beton","ditch","erase"],
   goals:[{g:"town"},{g:"peak",k:0.15}],
   win:r=>r.town&&r.peak,
@@ -1709,7 +1719,7 @@ PM.push({key:"kevin",mi:3,num:"🦫",bonus:true,secret:true,free:true,card:true,
     if(KJ.visits){L.push("🪓 En rasant la forêt, tu as changé les pentes en toboggan : la pluie dévale au lieu d'entrer dans le sol.");
       L.push("🦫 La vengeance du Méga-Castor, c'est ce que fait la nature, en accéléré : <b>"+KJ.planted+" cases replantées</b>, des fossés rebouchés, la rivière freinée. En vrai, pas de castor géant : une forêt rasée met 30 ans à repousser.");
       L.push("🦫 Les vrais castors, eux, existent : leurs barrages ralentissent l'eau et leurs mares la retiennent. Dans plusieurs pays, on les réintroduit exprès !")}
-    else{L.push(r.win?"🌲 Forêts, zones humides, barrage au bon endroit : tu sais ce qui protège une vallée.":"🌊 Pour protéger la ville, il faut que la pluie entre dans le sol en amont, ou qu'un barrage retienne la vague juste au-dessus d'elle.");
+    else{L.push(r.win?"🌲 Forêts, zones humides, retenue d'eau au bon endroit : tu sais ce qui protège une vallée.":"🌊 Pour protéger la ville, il faut que la pluie entre dans le sol en amont, ou qu'une retenue d'eau garde la vague juste en amont de la ville.");
       L.push("🤫 Il paraît que si on rase <b>presque toute</b> la forêt, quelque chose se réveille…")}
     return L},
   hints:["Construire ou détruire, tout est permis. Mais quand l'orage arrive, la ville doit rester au sec 🏘️",
@@ -1759,7 +1769,7 @@ function kaijuUpdate(dt){
   if(!KJ.quiet){KJ.stepT-=dt;if(KJ.stepT<=0){KJ.stepT=0.3;Snd.thud();shake=Math.max(shake,5)}}}
 function kaijuArrive(j){KJ.active=false;KJ.visits++;for(const H of [8,6,5,4])if(placeDam(j,H,true))break;   // juste au-dessus de la ville : c'est là qu'un barrage protège le mieux
   const y=j/GW|0,ry=Math.max(2,y-4);KJ.rest=ry*GW+clamp(st.axis[ry]-9,1,GW-2);
-  if(!KJ.quiet){Snd.thud();shake=12;burstAt(j,"#b8b8c4",16);notify("castor","Voilà. Forêt replantée, fossés rebouchés, et un barrage juste AU-DESSUS de la ville pour retenir la vague. Ne recommence pas 🦫😤",{long:true})}
+  if(!KJ.quiet){Snd.thud();shake=12;burstAt(j,"#b8b8c4",16);notify("castor","Voilà. Forêt replantée, fossés rebouchés, et un barrage juste EN AMONT de la ville pour retenir la vague. Ne recommence pas 🦫😤",{long:true})}
   KJ.quiet=false;spent=tally();ui()}
 function kaijuFlush(){KJ.quiet=true;KJ.rise=1;let n=0;while(KJ.active&&n++<5000)kaijuUpdate(0.05);KJ.quiet=false;
   if(KJ.rest>=0){KJ.x=KJ.rest%GW+0.5;KJ.y=(KJ.rest/GW|0)+0.5;KJ.rest=-1}}
@@ -1832,7 +1842,7 @@ const damVol=p=>{let v=0;for(const j of p.up)v+=Math.max(0,p.crest-h[j])*s.DX*s.
 const VOLPRICE=()=>s.COST_RES/(5*s.DX*s.DX);   // même prix au m³ qu'une réserve
 function damCost(p){if(P_.damVol)return Math.round(damVol(p)*VOLPRICE());let c=0;for(const j of p.line)c+=Math.max(0,p.crest-h[j])/2*s.COST_UP;return Math.round(c)}
 function placeDam(i,H,quiet){const p=s.damPlan(i,H);if(!p||!p.ok)return false;const dc=damCost(p);
-  if(spent+dc>BUDGET){if(!quiet){Snd.buzz();sayOnce("broke","mairie","Budget à sec 💸 Un barrage plus bas, ou passe la gomme 🧽 ailleurs.")}return false}
+  if(spent+dc>BUDGET){if(!quiet){Snd.buzz();sayOnce("broke","mairie","Budget à sec 💸 Une retenue d'eau plus basse, ou passe la gomme 🧽 ailleurs.")}return false}
   const ori=P_.damValve?s.releaseFor(p,i,M.script.low):P_.damEcr?s.orificeFor(p,i):null;   // la vanne se calcule sur le terrain d'avant le mur
   const prev=p.line.map(j=>h[j]);for(const j of p.line){h[j]=Math.max(h[j],p.crest);born[j]=now}
   dams.push({i,H,line:p.line,prev,up:p.up,crest:p.crest,along:p.along,ori,vc:P_.damVol?dc:0,crops:p.up.filter(j=>cov[j]===2).length});setOris();DAM.fill(0);dams.forEach((d,k)=>d.line.forEach(j=>DAM[j]=k+1));
@@ -1849,7 +1859,7 @@ function damClick(i){if(i<0)return;
   if(DAM[i]){removeDam(DAM[i]-1);Snd.erase();burstAt(i,"#b8b8c4",6);ui();return}
   const ok=placeDam(i,damH);
   if(ok){Snd.thud();shake=5;burstAt(i,"#b8b8c4",10);painted++;stats.dams=(stats.dams||0)+1;bump();P_.prepTalk();coachPaint();ui()}
-  else{const pv=damPreview();if(pv&&pv.why&&pv.why!=="remove"){Snd.buzz();sayOnce("damko","prof","Un barrage doit s'appuyer sur deux versants : clique bien dans le creux de la vallée, loin des maisons 🧱")}}}
+  else{const pv=damPreview();if(pv&&pv.why&&pv.why!=="remove"){Snd.buzz();sayOnce("damko","prof","Une retenue d'eau doit s'appuyer sur deux versants : clique bien dans le creux de la vallée, loin des maisons 🧱")}}}
 const BATH=q=>"🛁 "+(q*1000/150).toFixed(1).replace(".",DEC)+" baignoires/s";   // 1 m³/s = 1000 L/s, une baignoire ≈ 150 L
 const cropsNow=()=>{let n=0;const lake=new Uint8Array(N);for(const d of dams)for(const j of d.up)lake[j]=1;for(let i=0;i<N;i++)if(!sea[i]&&cov[i]===2&&!lake[i])n++;return n};
 const harvestPct=()=>s.harvest()/base.harvest0*100;   // effet des haies (et des inondations en cours)
@@ -1913,7 +1923,7 @@ function rowsHTML(r){
     if(G.g==="harvest")return li(r.harvest,"🌾 Récolte",String(r.harvestPct).replace(".",DEC)+" %","objectif "+Math.round(G.k*100)+" %");
     if(G.g==="low")return G.k<1?li(r.low,"🏞️ Rivière en fin d'été",r.riverPct+" %","objectif ≥ "+Math.round(G.k*100)+" %"):li(r.low,"🏞️ Rivière en fin d'été",pctS(r.lowGain),"objectif +"+Math.round((G.k-1)*100)+" %");
     if(G.g==="each")return li(r.each,"🏞️ Rivière, été par été",r.summers.map(v=>v==null?"…":v+" %").join(" · "),"objectif ≥ "+Math.round(G.k*100)+" % chaque été");
-    if(G.g==="nappeEnd")return li(r.nappeEnd,"💧 Nappe à la fin",(r.nappeD>=0?"+":"−")+Math.abs(r.nappeD).toString().replace(".",DEC)+" pt","au moins comme sans toi");
+    if(G.g==="nappeEnd")return li(r.nappeEnd,"💧 Nappe à la fin",(r.nappeD>=0?"+":"−")+Math.abs(r.nappeD).toString().replace(".",DEC)+" points","au moins comme sans toi");
     if(G.g==="et")return li(r.et,"💨 Eau renvoyée vers le ciel",pctS(r.etGain),"objectif +"+Math.round(G.k*100)+" %");
     if(G.g==="stress")return li(r.stress,"🌽 Soif des champs",pctS(-r.stressRed),"objectif −"+Math.round(G.k*100)+" %");
     if(G.g==="winter")return li(r.winter,"🌊 Vague d'hiver",pctS(-r.peakRed),"objectif −"+Math.round(G.k*100)+" %",G.bonus);
@@ -1997,7 +2007,7 @@ function saveProg(){if(HASH)return;   // les raccourcis de test n'enregistrent r
   try{localStorage.setItem("gag-proto",JSON.stringify(PROG))}catch(e){   // stockage plein : on oublie les images des vallées, les plus anciennes d'abord
     const ids=Object.keys(PROG.bdg).filter(k=>PROG.bdg[k].v).sort((a,b)=>(PROG.bdg[a].d||0)-(PROG.bdg[b].d||0));
     for(const k of ids){delete PROG.bdg[k].v;try{localStorage.setItem("gag-proto",JSON.stringify(PROG));return}catch(e2){}}}}
-const chaosFacts=r=>[["🌊","× "+String(r.boomX).replace(".",DEC),"de vague"],["🏠",String(r.flood),r.flood>1?"maisons sous l'eau":"maison sous l'eau"],["🪓",String(r.chaos.forest),"cases de forêt rasées"]];
+const chaosFacts=r=>[["🌊","× "+String(r.boomX).replace(".",DEC),"de vague"],["🏠",String(r.flood),r.flood>1?"maisons inondées":"maison inondée"],["🪓",String(r.chaos.forest),"cases de forêt rasées"]];
 // badges gagnés à la fin d'une partie (appelée par finish, PROG déjà à jour)
 function collectAwards(r,n,failed){
   const A=[],B=PROG.bdg,d=Date.now();let shot;const V=()=>shot===undefined?(shot=valleyShot()):shot;
@@ -2399,28 +2409,28 @@ function buildGoals(){
     const bar=G.g==="town"?`<div class="houses" id="gh${j}"></div>`:G.g==="lag"?"":G.g==="build"||G.g==="soil"||G.g==="nappe"||G.g==="sky"||G.g==="soak"?`<div class="bar"><i id="gb${j}"></i></div>`:`<div class="bar"><i id="gb${j}"></i>${G.g==="peak"||G.g==="dmg"||G.g==="boom"||G.g==="tap"||G.g==="sea"||G.g==="low"||G.g==="winter"||G.g==="each"||G.g==="nappeEnd"?`<span class="mk ref" id="gr${j}"></span>`:""}<span class="mk tgt" id="gt${j}"></span></div>`;
     return `<div class="goal"><div class="gt"><span>${t}</span><b>${v}</b></div>${bar}<div class="gv" id="gv${j}"></div></div>`}).join("")}
 function goalLine(G){const [t,v]=goalTitle(G);
-  if(G.g==="peak")return G.k<0?["🌊","La vague ne doit pas grossir de plus de <b>"+Math.round(-G.k*100)+" %</b><br><small>la vague, c'est quand la rivière gonfle d'un coup après la pluie</small>"]:["🌊","Rendre la vague <b>"+Math.round(G.k*100)+" % plus petite</b> que si tu ne fais rien<br><small>la vague, c'est quand la rivière gonfle d'un coup après la pluie</small>"];
+  if(G.g==="peak")return G.k<0?["🌊","Garder une vague presque comme avant : <b>"+Math.round(-G.k*100)+" % de plus au maximum</b><br><small>la vague, c'est quand la rivière gonfle d'un coup après la pluie</small>"]:["🌊","Rendre la vague <b>"+Math.round(G.k*100)+" % plus petite</b> que si tu ne fais rien<br><small>la vague, c'est quand la rivière gonfle d'un coup après la pluie</small>"];
   if(G.g==="build")return["🏗️","Construire <b>"+G.n+" maisons</b> dans la zone violette"];
   if(G.g==="soil")return null;
   if(G.g==="infl")return["🧽","Faire rentrer dans le sol <b>"+Math.round(G.k*100)+" % de pluie en plus</b> que si tu ne fais rien"];
-  if(G.g==="town")return["🏠",(G.bonus?"Bonus : ":"")+"aucune maison inondée"];
-  if(G.g==="lag")return["⏱️","Faire arriver la vague au moins <b>"+G.h+" h plus tard</b>"];
-  if(G.g==="harvest")return["🌾","Garder au moins <b>"+Math.round(G.k*100)+" %</b> de la récolte"];
-  if(G.g==="low"&&G.k<1)return["🏞️","Laisser dans la rivière au moins <b>"+Math.round(G.k*100)+" %</b> de son eau d'été<br><small>par rapport à un été "+(G.ref?"sans toi":"sans pompes")+", mesuré du jour 24 au jour 34</small>"];
-  if(G.g==="each")return["🏞️","Laisser dans la rivière au moins <b>"+Math.round(G.k*100)+" %</b> de son eau, <b>chaque</b> été<br><small>par rapport aux mêmes étés sans toi</small>"];
-  if(G.g==="nappeEnd")return["💧","Finir les 3 ans avec une <b>nappe au moins aussi haute</b> que sans toi<br><small>ne pas vider l'eau cachée sous la vallée</small>"];
-  if(G.g==="et")return["💨","Renvoyer vers le ciel <b>"+Math.round(G.k*100)+" %</b> d'eau en plus<br><small>l'eau que les plantes et le sol évaporent</small>"];
+  if(G.g==="town")return["🏠",G.bonus?"Bonus : aucune maison inondée":"Aucune maison inondée"];
+  if(G.g==="lag")return["⏱️","Faire arriver la vague au moins <b>"+G.h+" h plus tard</b><br><small>l'eau freinée arrive plus tard, et moins d'un coup</small>"];
+  if(G.g==="harvest")return["🌾","Garder au moins <b>"+Math.round(G.k*100)+" %</b> de la récolte<br><small>attention : une haie en plein champ prend de la place</small>"];
+  if(G.g==="low"&&G.k<1)return["🏞️","Laisser dans la rivière au moins <b>"+Math.round(G.k*100)+" %</b> de son eau d'été<br><small>par rapport à un été "+(G.ref?"où tu ne fais rien":"sans pompes")+", mesuré du jour 24 au jour 34</small>"];
+  if(G.g==="each")return["🏞️","<b>Chaque été</b>, laisser dans la rivière au moins <b>"+Math.round(G.k*100)+" % de son eau</b><br><small>comparé au même été si tu ne fais rien</small>"];
+  if(G.g==="nappeEnd")return["💧","À la fin des 3 ans, la nappe doit être <b>au moins aussi pleine</b> que si tu ne fais rien<br><small>ne pas vider l'eau cachée sous la terre</small>"];
+  if(G.g==="et")return["💨","Envoyer vers le ciel <b>"+Math.round(G.k*100)+" % d'eau en plus</b> que si tu ne fais rien<br><small>les plantes rejettent de la vapeur d'eau par leurs feuilles</small>"];
   if(G.g==="sky")return null;
-  if(G.g==="stress")return["🌽","Baisser la soif des champs d'au moins <b>"+Math.round(G.k*100)+" %</b><br><small>un champ a soif quand son sol est presque sec</small>"];
+  if(G.g==="stress")return["🌽","Les champs doivent avoir <b>"+Math.round(G.k*100)+" % moins soif</b> "+(G.ref?"que si tu ne fais rien":"que sans pompes")+"<br><small>un champ a soif quand sa terre est presque sèche</small>"];
   if(G.g==="low")return["🏞️","Garder <b>au moins "+Math.round((G.k-1)*100)+" % d'eau en plus</b> dans la rivière que si tu ne fais rien, à la fin de l'été<br><small>on regarde le jour où elle est la plus basse, entre le jour 24 et le jour 34</small>"];
   if(G.g==="nappe")return null;
   if(G.g==="winter")return["⭐","Bonus : rendre la vague d'hiver <b>"+Math.round(G.k*100)+" % plus petite</b> que si tu ne fais rien"];
   if(G.g==="tap")return["🚰","Rendre l'eau du robinet <b>"+Math.round(G.k*100)+" % moins sale</b> que si tu ne fais rien<br><small>on la mesure à la station d'eau potable 🚰, au moment où elle est la plus sale</small>"];
   if(G.g==="sea")return["🟤",(G.k===0.5?"Envoyer <b>2 fois moins</b> de pollution à la mer":"Envoyer <b>"+Math.round(G.k*100)+" %</b> de pollution en moins à la mer")+"<br><small>terre, engrais et pesticides emportés par la pluie</small>"];
   if(G.g==="crops")return["🌽","Garder au moins <b>"+Math.round(G.k*100)+" %</b> des champs<br><small>il faut bien manger 🥖</small>"];
-  if(G.g==="boom")return["🌊","Faire grossir la vague : au moins <b>× "+G.k+"</b><br><small>la vague, c'est la crue de la rivière</small>"];
-  if(G.g==="soak")return["🏠","Mettre au moins <b>"+G.n+" maisons</b> les pieds dans l'eau 😈"];
-  if(G.g==="dmg")return["💦","Garder les dégâts sous <b>"+Math.round((1-G.k)*100)+" %</b> de ce qu'ils seraient sans toi<br><small>chaque minute où une maison a les pieds dans l'eau compte</small>"]}
+  if(G.g==="boom")return["🌊","Faire grossir la vague : au moins <b>× "+G.k+"</b><br><small>la vague, c'est quand la rivière gonfle d'un coup après la pluie</small>"];
+  if(G.g==="soak")return["🏠","Inonder au moins <b>"+G.n+" maisons</b> 😈"];
+  if(G.g==="dmg")return["💦",(G.k===0.5?"Faire au moins <b>2 fois moins de dégâts</b> que si tu ne fais rien":"Garder les dégâts sous <b>"+Math.round((1-G.k)*100)+" %</b> de ce qu'ils seraient si tu ne fais rien")+"<br><small>chaque minute où une maison a les pieds dans l'eau compte</small>"]}
 function buildBrief(){
   const lis=P_.goals.map(goalLine).filter(Boolean).concat([P_.card?["💳","Budget : la carte bleue de la mairie. Kevin l'a trouvée aussi 😬"]:P_.free?["🪙","Budget : <b>illimité</b>. Détruire, c'est gratuit 😈"]:["🪙","Budget : <b>"+BUDGET+" pièces</b>"]]);
   for(const k of P_.newTools||[]){const T=TOOLS[k];lis.push([T.em,"Nouvel outil : <b>"+T.nm+"</b> ("+T.pr+")"])}
@@ -2450,7 +2460,7 @@ function ui(force){
   if(phase==="run"&&P_.live){const nx=M.script.rain.find(e=>e[0]*6>st.t);
     if(st.rain.left>0){clk.textContent="⛈️ Orage en cours !";clk.classList.add("alarm")}
     else if(nx){const sec=Math.ceil((nx[0]*6-st.t)/3);clk.textContent="⏱️ Orage dans "+sec+" s";clk.classList.toggle("alarm",sec<=5)}
-    else clk.textContent="🌊 La crue passe… tiens bon"}
+    else clk.textContent="🌊 La vague passe… tiens bon"}
   else if((phase==="run"||phase==="end")&&P_.years){const d=Math.min(st.t/144,DAYS-0.01);$("clock").textContent=WEATHER()+" Année "+(1+Math.floor(d/40))+" · "+(st.etpDay<3?"hiver":"été")}
   else if((phase==="run"||phase==="end")&&P_.season){const d=Math.min((st.t/144|0)+1,DAYS);$("clock").textContent=WEATHER()+" Jour "+d+" · "+(st.etpDay<3?"hiver":"été")}
   else if(phase==="run"||phase==="end"){const hr=(st.t/6)%24|0,d=(st.t/144|0)+1;$("clock").textContent=WEATHER()+" Jour "+Math.min(d,DAYS)+" · "+String(hr).padStart(2,"0")+" h"}
@@ -2530,7 +2540,7 @@ function ui(force){
       if(!running)set("Vallée intacte : la vague s'arrête au trait rouge. À toi de la faire exploser 😈");
       else set(st.t<STORMT?"L'orage arrive… 😈":"Vague : × "+v.toFixed(1).replace(".",DEC)+" par rapport à la vallée intacte",end?(v>=G.k?"ok":"ko"):v>=G.k?"ok":"")}
     else if(G.g==="soak"){const cur=running?st.m.floodMax:0,b=$("gb"+j);b.style.width=Math.min(100,cur/G.n*100)+"%";b.style.background=cur>=G.n?"#ff5d5d":"#2bb0ed";
-      set(!running?"Aujourd'hui, tout le monde est au sec. Pour l'instant 😈":cur?cur+" maison"+(cur>1?"s":"")+" sous l'eau"+(cur>=G.n?" 😱":""):"Tout le monde est encore au sec…",cur>=G.n?"ok":end?"ko":"")}
+      set(!running?"Aujourd'hui, tout le monde est au sec. Pour l'instant 😈":cur?cur+" maison"+(cur>1?"s inondées":" inondée")+(cur>=G.n?" 😱":""):"Tout le monde est encore au sec…",cur>=G.n?"ok":end?"ko":"")}
     else if(G.g==="crops"){const n=cropsNow(),v=n/crops0,b=$("gb"+j);$("gt"+j).style.left=(G.k*100)+"%";b.style.width=(v*100)+"%";b.style.background=v>=G.k?"#f6c544":"#ff5d5d";
       set(Math.round(v*100)+" % des champs gardés"+(v<G.k?" · Jeannot n'est pas content 😤":""),v>=G.k?(end?"ok":""):"ko")}
   });
@@ -2683,7 +2693,7 @@ function draw(dt){
     if(dp.p){const ok=dp.p.ok&&spent+dp.cost<=BUDGET;if(dp.p.ok)for(const j of dp.p.up)quad(j,"rgba(43,160,237,"+(0.35+0.1*Math.sin(now*4)).toFixed(2)+")");
       for(const j of dp.p.line)quad(j,ok?"rgba(255,150,40,.85)":"rgba(255,70,70,.75)","rgba(255,255,255,.8)")}
     else if(dp.why==="remove")for(const j of dams[DAM[hover]-1].line)quad(j,"rgba(255,70,70,.6)","#fff");
-    const lab=dp.why==="remove"?"🗑️ Retirer ce barrage":dp.why==="ville"?"🚫 Pas sur la ville":dp.why==="mer"?"🚫 Pas dans la mer":dp.why==="bord"?"🚫 Il doit s'appuyer sur deux versants":
+    const lab=dp.why==="remove"?"🗑️ Retirer cette retenue d'eau":dp.why==="ville"?"🚫 Pas sur la ville":dp.why==="mer"?"🚫 Pas dans la mer":dp.why==="bord"?"🚫 Il doit s'appuyer sur deux versants":
       "🧱 "+damH+" m · "+dp.cost+" 🪙 · "+dp.p.up.length+" cases noyées"+(P_.damVol?" dont "+dp.p.up.filter(j=>cov[j]===2).length+" champs":"")+(spent+dp.cost>BUDGET?" · trop cher !":"");
     const x=hover%GW+0.5,y=(hover/GW|0)+0.5;P(x,y,zAt(x,y));g.font="600 14px Fredoka,sans-serif";const w=g.measureText(lab).width+20,bx=pt[0]-w/2,by=pt[1]-SS*1.6-30;
     g.fillStyle="rgba(29,35,64,.92)";g.beginPath();g.roundRect?g.roundRect(bx,by,w,28,14):g.rect(bx,by,w,28);g.fill();g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";g.fillText(lab,pt[0],by+14)}

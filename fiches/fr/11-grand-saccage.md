@@ -11,6 +11,8 @@ resume: Tout faire de travers pour comprendre ce qui protège une vallée
 |---|---|---|
 | 20 à 30 min | Comprendre ce qui protège une vallée en le détruisant | 🚜 bulldozer, 🏗️ bétonnière, ⛏️ pelleteuse, 🧽 gomme (tout est gratuit) |
 
+**Programme du cycle 3** : Conséquences des actions humaines sur l'environnement ; risque naturel : l'inondation.
+
 > **Comment y accéder** : dans le jeu, cette mission se débloque après la mission 10. En classe, utilisez le bouton « ▶ Lancer la mission » de cette fiche, ou cochez « Débloquer toutes les missions » dans l'espace enseignant.
 
 ## La mission

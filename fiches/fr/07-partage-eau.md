@@ -11,6 +11,8 @@ resume: Pomper pour les champs, c'est prendre à la rivière
 |---|---|---|
 | 45 min | La nappe et la rivière, c'est la même eau : il faut la partager | 🚿 pompe (10 pièces), 🧽 gomme |
 
+**Programme du cycle 3** : Gestion de la ressource en eau, en projet d'éducation au développement durable (CM2-6^e^).
+
 > **Pour les élèves à l'aise.** À faire après la mission 6, qui explique ce qu'est la nappe.
 
 ## La mission

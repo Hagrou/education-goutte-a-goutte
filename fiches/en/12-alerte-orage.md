@@ -11,6 +11,8 @@ resume: Emergency actions during the flood, in real time
 |---|---|---|
 | 20 to 30 min | In an emergency, you limit the damage; to avoid floods, you must act beforehand | 🌾 floodable field (3 coins), 🛡️ sandbags (4), 🪵 fascines (2), 🧽 eraser |
 
+**French curriculum (cycle 3)**: Natural hazards: flooding, prevention and protection (CM1-CM2).
+
 > **How to get there**: this mission unlocks as soon as mission 1 is completed. It is played live and moves fast: offer it **after** mission 1, once pupils know the controls.
 
 ## The mission
@@ -34,13 +36,13 @@ To succeed: keep the damage below 50 % of what it would be if you did nothing. E
 
 The game starts on its own and lasts a few minutes. In pairs, one pupil can watch the river while the other acts. After a first attempt that often goes wrong, ask them to **get organised** before trying again: what do we do first? Where?
 
-**If a group gets stuck**: the “💡 Hint” button gives two tips, then offers a solution: fields opened to the flood above the town, and sandbags in front of the houses by the river.
+**If a group gets stuck**: the “💡 Hint” button gives two tips, then offers a solution: fields opened to the flood upstream of the town, and sandbags in front of the houses by the river.
 
 ## After the game: class discussion (10 min)
 
 | Question to ask | Expected answer |
 |---|---|
-| Which action protected the town the most? | Opening fields to the flood above the town: water that spreads out there doesn't reach the town. |
+| Which action protected the town the most? | Opening fields to the flood upstream of the town: water that spreads out there doesn't reach the town. |
 | Why aren't sandbags enough? | They protect one house, but the flood stays just as strong; if the water rises too high, it goes over them. |
 | Why not plant a forest? | A forest takes decades to grow: you must start long before the storm. |
 | What can we do before the next storm? | Plant, keep hedges and wetlands, build away from the river (missions 1 to 4). |

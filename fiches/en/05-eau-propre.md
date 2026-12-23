@@ -11,9 +11,11 @@ resume: Water carries away what it flows over: filtering it before the river
 |---|---|---|
 | 45 min | Water carries away what it flows over; plants along the river clean it | 🪷 wetland (3 coins), 🌿 meadow (1), 🌳 hedge (2), 🌲 forest (3), 🧽 eraser |
 
+**French curriculum (cycle 3)**: Mixtures: settling, filtering (CM1); access to drinking water (CM2).
+
 ## The mission
 
-The fields go right up to the river. Every time it rains, the water that runs off carries away soil, fertiliser and pesticides: the river turns brown. But the town takes its drinking water from the river, at the **water intake** 🚰. If the water is too polluted, the tap gets turned off. Over 5 days, there will be three rain showers, including a 60 mm storm.
+The fields go right up to the river. Every time it rains, the water that runs off carries away soil, fertiliser and pesticides: the river turns brown. But the town takes its drinking water from the river, at the **drinking water plant** 🚰. If the water is too polluted, the tap gets turned off. Over 5 days, there will be three rain showers, including a 60 mm storm.
 
 To succeed, with 260 coins:
 - cut pollution at the town's tap by at least 45 %;
@@ -25,7 +27,7 @@ To succeed, with 260 coins:
 - Water **keeps a trace** of what it flows over. On a field, it picks up soil and fertiliser.
 - In a strip of grass or a wetland, it **gets cleaned**: plants and soil hold back part of the pollution.
 - A strip of plants **along the river** filters all the water coming from the fields, using only a very small area.
-- You must protect the river **upstream** of the water intake (above it) first, because that's the water that reaches the tap.
+- You must protect the river **upstream** of the plant (on the side the river comes from) first, because that's the water that reaches the tap.
 
 ## Before playing (15 min)
 
@@ -40,13 +42,13 @@ To succeed, with 260 coins:
 
 **What you can ask them to watch**:
 - Run the game once **without doing anything** and watch the colour of the river during the rain: where does the brown water come from?
-- Where is the water intake 🚰? Which part of the river flows past it?
-- The pollution graph at the water intake, at the end.
+- Where is the drinking water plant 🚰? Which part of the river flows past it?
+- The pollution graph at the plant, at the end.
 
 **The most common mistakes**:
 - **Replacing all the fields with meadows or forests.** Pollution drops, but there aren't enough fields left.
 - **Planting in the middle of the fields.** The water goes around it: it's along the river that a strip of plants filters everything.
-- **Protecting the banks below the water intake.** The tap only benefits from what is done above it.
+- **Protecting the banks downstream of the plant.** The tap only benefits from what is done upstream.
 
 **If a group gets stuck**: the “💡 Hint” button gives two tips, then offers a solution: a strip of wetland all along the river, on both sides, for 150 coins. Pupils can then try hedges, which filter without taking the fields' space.
 
@@ -56,7 +58,7 @@ To succeed, with 260 coins:
 |---|---|
 | Where does the river pollution come from? | From water that runs off the fields and carries away soil, fertiliser and pesticides. |
 | Why plant along the river? | All the water from the fields passes there before entering the river: the strip of plants filters it. |
-| Why start upstream of the water intake? | The intake takes the water that comes from above. What enters lower down never reaches the tap. |
+| Why start upstream of the plant? | The plant takes the water that comes from upstream. What enters downstream never reaches the tap. |
 | And the sea? | It receives all the water from the valley: you must protect all the banks, upstream and downstream. |
 
 ## Common misconceptions to discuss
@@ -66,7 +68,7 @@ To succeed, with 260 coins:
 
 ## In real life
 
-In France, farmers must keep **grass strips** along rivers, between the fields and the water; many other countries have similar rules. Around drinking water intakes, there are **protection zones** where some fertilisers and pesticides are restricted. Then the water goes through a treatment plant before reaching the tap.
+In France, farmers must keep **grass strips** along rivers, between the fields and the water; many other countries have similar rules. Around drinking water intakes, there are **protection zones** where some fertilisers and pesticides are restricted. Then the water goes through a treatment plant before reaching the tap. In the game, the “drinking water plant” combines both: the intake in the river and the treatment plant. The plant does, on a large scale, what pupils do in class: let the water settle, then filter it.
 
 ## Remember (written summary)
 

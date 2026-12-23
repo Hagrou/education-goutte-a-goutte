@@ -11,6 +11,8 @@ resume: A whole year: sharing the same water between the town, the fields and th
 |---|---|---|
 | 45 min to 1 h | Every development has two sides; managing water means sharing the same supply | 🧱 dam, 🌿 meadow, 🌲 forest, 🌳 hedge, 🪷 wetland, 🚿 pump, 🧽 eraser |
 
+**French curriculum (cycle 3)**: Managing water resources, as a sustainable development project (CM2-6^e^); natural hazards: flooding.
+
 > **For confident pupils.** This is the round-up mission: it brings together floods (missions 1 to 4) and water in summer (missions 6 and 7). It suits a final lesson, in groups.
 
 ## The mission
@@ -58,7 +60,7 @@ To succeed, with 500 coins, five things are needed at once:
 - **Putting everything into one problem.** For example, lots of forest against the flood: the river runs short of water in summer, and the budget melts away.
 - **Putting the pumps near the river.** As in mission 7, the river drops straight away.
 
-**If a group gets stuck**: the “💡 Hint” button recalls “three problems, three tools”, then offers a solution: a 4 m dam above the town, 200 tiles of meadow on the bare slopes and 12 pumps 8 tiles from the river, for 385 coins.
+**If a group gets stuck**: the “💡 Hint” button recalls “three problems, three tools”, then offers a solution: a 4 m dam upstream of the town, 200 tiles of meadow on the bare ground and 12 pumps 8 tiles from the river, for 385 coins.
 
 ## After the game: class discussion (15 min)
 

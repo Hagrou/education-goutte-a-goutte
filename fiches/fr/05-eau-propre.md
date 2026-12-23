@@ -11,9 +11,11 @@ resume: L'eau emporte ce qu'elle traverse : filtrer avant la rivière
 |---|---|---|
 | 45 min | L'eau emporte ce qu'elle traverse ; les plantes au bord de la rivière la nettoient | 🪷 zone humide (3 pièces), 🌿 prairie (1), 🌳 haie (2), 🌲 forêt (3), 🧽 gomme |
 
+**Programme du cycle 3** : Mélanges : décantation, filtration (CM1) ; disponibilité de l'eau potable (CM2).
+
 ## La mission
 
-Les champs vont jusqu'au bord de la rivière. À chaque pluie, l'eau qui ruisselle emporte de la terre, des engrais et des pesticides : la rivière devient marron. Or la ville prend son eau potable dans la rivière, au **captage** 🚰. Si l'eau est trop polluée, on coupe le robinet. En 5 jours, il y aura trois pluies, dont un orage de 60 mm.
+Les champs vont jusqu'au bord de la rivière. À chaque pluie, l'eau qui ruisselle emporte de la terre, des engrais et des pesticides : la rivière devient marron. Or la ville prend son eau potable dans la rivière, à la **station d'eau potable** 🚰. Si l'eau est trop polluée, on coupe le robinet. En 5 jours, il y aura trois pluies, dont un orage de 60 mm.
 
 Pour réussir, avec 260 pièces :
 - baisser d'au moins 45 % la pollution au robinet de la ville ;
@@ -25,7 +27,7 @@ Pour réussir, avec 260 pièces :
 - L'eau **garde la trace** de ce qu'elle traverse. Sur un champ, elle se charge de terre et d'engrais.
 - Dans une bande d'herbe ou une zone humide, elle **se nettoie** : les plantes et le sol retiennent une partie de la pollution.
 - Une bande de plantes **au bord de la rivière** filtre toute l'eau qui vient des champs, pour une toute petite surface.
-- Il faut protéger d'abord la rivière **en amont** du captage (au-dessus), car c'est cette eau-là qui arrive au robinet.
+- Il faut protéger d'abord la rivière **en amont** de la station (du côté d'où vient la rivière), car c'est cette eau-là qui arrive au robinet.
 
 ## Avant de jouer (15 min)
 
@@ -40,13 +42,13 @@ Pour réussir, avec 260 pièces :
 
 **Ce qu'on peut leur demander d'observer** :
 - Lancer une première fois **sans rien faire** et regarder la couleur de la rivière pendant la pluie : d'où vient l'eau marron ?
-- Où se trouve le captage 🚰 ? Quelle partie de la rivière passe devant lui ?
-- La courbe de pollution au captage, à la fin.
+- Où se trouve la station d'eau potable 🚰 ? Quelle partie de la rivière passe devant elle ?
+- La courbe de pollution à la station, à la fin.
 
 **Les erreurs les plus fréquentes** :
 - **Remplacer tous les champs par des prairies ou des forêts.** La pollution baisse, mais il ne reste plus assez de champs.
 - **Planter au milieu des champs.** L'eau passe à côté : c'est au bord de la rivière que la bande de plantes filtre tout.
-- **Protéger les berges en dessous du captage.** Le robinet ne profite que de ce qui est fait au-dessus.
+- **Protéger les berges en aval de la station.** Le robinet ne profite que de ce qui est fait en amont.
 
 **Si un groupe bloque** : le bouton « 💡 Indice » donne deux conseils, puis propose une solution : une bande de zone humide tout le long de la rivière, des deux côtés, pour 150 pièces. Les élèves peuvent ensuite essayer les haies, qui filtrent sans prendre la place des champs.
 
@@ -56,7 +58,7 @@ Pour réussir, avec 260 pièces :
 |---|---|
 | D'où vient la pollution de la rivière ? | De l'eau qui ruisselle sur les champs et emporte de la terre, des engrais et des pesticides. |
 | Pourquoi planter au bord de la rivière ? | Toute l'eau des champs passe par là avant d'entrer dans la rivière : la bande de plantes la filtre. |
-| Pourquoi commencer en amont du captage ? | Le captage prend l'eau qui vient d'en haut. Ce qui entre plus bas ne passe pas par le robinet. |
+| Pourquoi commencer en amont de la station ? | La station prend l'eau qui vient de l'amont. Ce qui entre en aval ne passe pas par le robinet. |
 | Et la mer ? | Elle reçoit toute l'eau de la vallée : il faut protéger toutes les berges, en amont et en aval. |
 
 ## Idées reçues à discuter
@@ -66,7 +68,7 @@ Pour réussir, avec 260 pièces :
 
 ## Dans la vraie vie
 
-En France, il faut garder des **bandes d'herbe** le long des rivières, entre les champs et l'eau. Autour des captages d'eau potable, il existe des **zones de protection** où certains engrais et pesticides sont limités. Puis l'eau passe par une usine de traitement avant d'arriver au robinet.
+En France, il faut garder des **bandes d'herbe** le long des rivières, entre les champs et l'eau. Autour des captages d'eau potable, il existe des **zones de protection** où certains engrais et pesticides sont limités. Puis l'eau passe par une usine de traitement avant d'arriver au robinet. Dans le jeu, la « station d'eau potable » réunit les deux : la prise d'eau dans la rivière (le captage) et l'usine. L'usine fait, en grand, ce que les élèves font en classe : décanter et filtrer.
 
 ## À retenir (trace écrite)
 

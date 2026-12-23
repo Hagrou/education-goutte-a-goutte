@@ -11,6 +11,8 @@ resume: Le béton ne boit pas l'eau : construire sans aggraver la crue
 |---|---|---|
 | 30 à 45 min | Le béton ne boit pas l'eau, et le fond de la vallée appartient à la rivière | 🏘️ maisons (gratuites), 🌲 forêt (3 pièces), 🌿 prairie (1), 🪷 zone humide (3), 🧽 gomme |
 
+**Programme du cycle 3** : Risque naturel : l'inondation ; conséquences des actions humaines sur l'environnement.
+
 ## La mission
 
 La vallée attire du monde : la mairie doit construire **60 nouvelles maisons**, dans la zone violette autour de la ville. Problème : la pluie qui tombe sur un toit, une route ou un parking n'entre pas dans le sol. Elle file directement à la rivière. Un orage de 100 mm arrive.

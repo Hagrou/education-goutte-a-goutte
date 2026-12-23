@@ -2,25 +2,27 @@
 titre: Mission 1 · The Deluge
 emoji: ⛈️
 mission: m1
-resume: Soil drinks the rain: bare slope or planted slope
+resume: Soil drinks the rain: bare ground or planted slope
 ---
 
 # Mission 1 · The Deluge ⛈️
 
 | Time | Key idea | Game tools |
 |---|---|---|
-| 30 to 45 min | Soil drinks the rain, bare slopes let it run off | 🌲 forest, 🌿 meadow, 🧽 eraser |
+| 30 to 45 min | Soil drinks the rain, bare ground lets it run off | 🌲 forest, 🌿 meadow, 🧽 eraser |
+
+**French curriculum (cycle 3)**: Natural hazards: flooding (CM1-CM2, ages 9 to 11).
 
 ## The mission
 
-All the hills in the valley have been cleared. A huge storm is coming: 80 mm of rain in 2 hours. Without trees or grass, the rain will rush down the slopes and the river will overflow into the town.
+All the trees on the hills have been cut down: only **bare ground** is left (brown on the map). A huge storm is coming: 80 mm of rain in 2 hours. Without trees or grass, the rain will rush down the slopes and the river will overflow into the town.
 
 Pupils have a budget of coins to **plant forests or meadows**. To succeed, the flood wave must drop by at least 30 % and the soil must drink much more rain than before.
 
 ## What pupils will discover
 
 - When rain falls on soil covered with plants, a large part of it **goes into the soil** (it soaks in).
-- On bare soil, it **slides** down to the river (it runs off). The river fills up all at once and overflows.
+- On bare ground, it **slides** down to the river (it runs off). The river fills up all at once and overflows.
 - With the same rain, the flood can be big or small: **the soil decides.**
 
 ## Before playing (10 min)
@@ -34,7 +36,7 @@ Write the answers on the board without correcting them: you will come back to th
 
 ## During the game (15 to 25 min)
 
-The game starts with a short guide that shows the valley and the tools. Then pupils plant, and start the storm.
+The game starts with a short guide that shows the valley and the tools, then explains the two curves: the red one shows what would happen if the pupil did nothing, the blue one what happens with their actions. Then pupils plant, and start the storm.
 
 **What you can ask them to watch**:
 - The colour of the slopes before and after the storm: where did the water flow?
@@ -51,10 +53,10 @@ The game starts with a short guide that shows the valley and the tools. Then pup
 
 | Question to ask | Expected answer |
 |---|---|
-| Why did the river overflow at first? | On bare slopes, the rain doesn't go into the soil: it all rushes to the river at the same time. |
+| Why did the river overflow at first? | On bare ground, the rain doesn't go into the soil: it all rushes to the river at the same time. |
 | What did the trees and grass change? | Roots and leaves help water go into the soil. Less water reaches the river, and more slowly. |
 | Where was it best to plant? | At the bottom of the slopes, near the river: the water that arrives first is what makes the wave. |
-| Is the game real life? | The valley is imaginary, but the mechanism is real: covered soil drinks more water than bare soil. |
+| Is the game real life? | The valley is imaginary, but the mechanism is real: covered soil drinks more water than bare ground. |
 
 Go back to the answers written on the board before the game: which ones were right?
 
@@ -71,7 +73,7 @@ Towns and farmers plant hedges, keep meadows and avoid leaving soil bare in wint
 
 > **Where does rain go?**
 > When rain falls on soil covered with plants, a large part of it **soaks in**: it goes into the soil, like into a sponge.
-> On bare soil, it **runs off**: it slides to the river, very fast.
+> On bare ground, it **runs off**: it slides to the river, very fast.
 > If all the water arrives at the same time, the river **overflows**: that's a **flood**.
 
 And you, what did you plant, and where? Why?

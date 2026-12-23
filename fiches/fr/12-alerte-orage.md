@@ -11,6 +11,8 @@ resume: Les gestes d'urgence pendant la crue, en temps réel
 |---|---|---|
 | 20 à 30 min | En urgence, on limite les dégâts ; pour éviter la crue, il faut agir avant | 🌾 champ inondable (3 pièces), 🛡️ sacs de sable (4), 🪵 fascines (2), 🧽 gomme |
 
+**Programme du cycle 3** : Risque naturel : l'inondation, mesures de prévention et de protection (CM1-CM2).
+
 > **Comment y accéder** : cette mission se débloque dès que la mission 1 est réussie. Elle se joue en direct et va vite : à proposer **après** la mission 1, quand les élèves connaissent les commandes.
 
 ## La mission

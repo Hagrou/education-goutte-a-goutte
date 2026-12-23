@@ -11,6 +11,8 @@ resume: Several dry years: store water, or help the land keep it?
 |---|---|---|
 | 45 min to 1 h | Facing drought: store water or help the land keep it; no single solution is enough | 💧 reservoir (20 coins), 🪱 living soil (1), 🌳 hedge (2), 🌿 meadow (1), 🧱 dam with a valve, 🧽 eraser |
 
+**French curriculum (cycle 3)**: Local climate and climate change: effects and adaptation (CM1-CM2).
+
 > **For confident pupils.** This is the hardest mission: it lasts 3 years in the game and has 4 goals. It works well for a **debate**. Do it in groups, after missions 6 and 7.
 
 ## The mission

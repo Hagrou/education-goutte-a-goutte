@@ -21,7 +21,7 @@ The first missions are the easiest. For this age group, we recommend **missions 
 
 | Mission | What pupils discover | Time | Difficulty |
 |---|---|---|---|
-| 1 · The Deluge ⛈️ | Soil drinks the rain, bare slopes let it run off | 30 to 45 min | ● |
+| 1 · The Deluge ⛈️ | Soil drinks the rain, bare ground lets it run off | 30 to 45 min | ● |
 | 2 · The Water Race 🏎️ | Slowing water down lowers the flood | 30 to 45 min | ● |
 | 3 · Save the Bakery 🥖 | Concrete doesn't drink water | 30 to 45 min | ●● |
 | 4 · Soaked Soil 💦 | A full sponge can't drink any more | 30 to 45 min | ●● |
@@ -59,11 +59,30 @@ After mission 3, 5, 7 or 9: “Should new houses be built near the river?”, �
 ## In practice
 
 - **Equipment**: a computer, a tablet or a phone, with a recent web browser. Nothing to install. The map is easier to paint with a mouse, or with a finger on a tablet.
-- **In pairs**: one pupil plays, the other reads the mission and keeps an eye on the budget. They swap at each attempt. With weaker readers, the teacher can read the mission card aloud on the projector.
+- **In pairs**: one pupil plays, the other reads the mission and keeps an eye on the budget. They swap at each attempt. With weaker readers, the teacher can read the mission card aloud on the projector. The green line “🎯 Your mission” says in one sentence what to do: ask pupils to put it in their own words before playing.
 - **Sound** helps to follow the storm, but headphones are a good idea in class.
 - **Progress**: missions unlock one after the other. Progress is saved in the device's browser, and nowhere else. To go straight to a mission, use the “▶ Start the mission” button on a teacher's note, or tick “Unlock every mission” in the teachers' corner.
 - **If a group gets stuck**: the “💡 Hint” button gives a first tip, then a second one. The third time, it offers to place a solution that works (“👀 Show me”).
 - **No data is collected**: no account, no names, no tracking of pupils.
+
+## The game and the curriculum
+
+The game follows the French science and technology curriculum for cycle 3 (ages 9 to 12: CM1, CM2 and 6^e^), published in the *Bulletin officiel* no. 24 of 11 June 2026. It applies to CM1 from September 2026, then to CM2 and 6^e^ from September 2027.
+
+That curriculum does not name “the water cycle” as such for this age. The game connects with several of its topics:
+
+| Curriculum topic | Level | Missions |
+|---|---|---|
+| A natural hazard, here **flooding**, with prevention and protection measures | CM1-CM2 | 1, 2, 3, 4, Storm Alert |
+| **States of water** and changes of state: evaporation, water vapour, droplets, clouds, condensation | CM2 | 8 |
+| **Mixtures**: settling, filtering; access to **drinking water** | CM1-CM2 | 5 |
+| **Local climate** and **climate change**: effects and adaptation | CM1-CM2 | 9 |
+| The **effects of human activity** on the environment | CM1-6^e^ | 3, The Great Wreckage |
+| A sustainable development project on a theme such as **water** | CM2-6^e^ | 6, 7, 9, 10 |
+
+Each mission sheet recalls the curriculum topic it illustrates, below its header table. Outside France, these topics are close to what most curricula cover between ages 9 and 12.
+
+The game also **goes further than the curriculum**. Groundwater, soaking in, runoff, floods, upstream and downstream, or plant transpiration are not in the French cycle 3 curriculum. The game lets pupils discover them by playing, and explains them the first time they appear. In class, you can present them as extras.
 
 ## The game is not reality
 
@@ -71,13 +90,24 @@ The valley is imaginary and the numbers are rough orders of magnitude. The game 
 
 ## Key words
 
-| Word | How to explain it to pupils |
-|---|---|
-| to soak in (infiltrate) | water goes into the soil, like into a sponge |
-| runoff | water slides over the ground without going in, and rushes to the river |
-| a flood | the river swells after heavy rain, and can overflow |
-| a valley | the low land between hills, where the river flows |
-| groundwater | water hidden under the ground, between grains of soil and stones |
-| a wetland | land that is often wet (marsh, water meadow), which stores and cleans water |
-| a hedge | a row of shrubs that slows down water and wind |
-| a meander | a bend in the river: the water flows more slowly |
+The game uses simple words, always the same ones. The second column shows how the game says them, to link them with the words of the lesson. The last column shows whether the word is in the French cycle 3 curriculum (✅) or goes further (➕).
+
+| Word | In the game | How to explain it to pupils | Curriculum |
+|---|---|---|---|
+| flooding | “flooded houses” | river water overflows and gets into the houses | ✅ |
+| to evaporate, evaporation | “evaporates” | water turns into vapour, which is invisible, and rises into the air | ✅ |
+| water vapour, droplets, cloud | “little white clouds” | vapour is invisible; as it cools, it turns back into droplets, which form clouds | ✅ |
+| drinking water | “drinking water plant”, “tap water” | water that is safe to drink, cleaned before it reaches the tap | ✅ |
+| climate, climate change | “winters with less and less rain” | the weather on average over many years, and how it changes | ✅ |
+| a flood (the river rising) | “the wave” | the river suddenly swells after heavy rain, and can overflow | ➕ |
+| to soak in (infiltrate) | “soak into the soil” | water goes into the soil, like into a sponge | ➕ |
+| runoff | “slide over the ground” | water slides over the ground without going in, and rushes to the river | ➕ |
+| bare ground | “bare ground” (brown on the map) | soil with no trees and no grass | ➕ |
+| upstream, downstream | “upstream”, “downstream” | upstream is the side the river comes from; downstream, the side it flows to, towards the sea | ➕ |
+| groundwater | “groundwater” | water hidden under the ground, between grains of soil and stones | ➕ |
+| to transpire (plants) | “transpire” | plants release water vapour through their leaves, like us when we're hot | ➕ |
+| a dam | “dam” | a wall across the valley; behind it, the water forms a lake | ➕ |
+| a wetland | “wetland” | land that is often wet (marsh, water meadow), which stores and cleans water | ➕ |
+| a hedge | “hedge” | a row of shrubs that slows down water and wind | ➕ |
+| a meander | “bends” | a bend in the river: the water flows more slowly | ➕ |
+| a valley | “valley” | the low land between hills, where the river flows | ➕ |

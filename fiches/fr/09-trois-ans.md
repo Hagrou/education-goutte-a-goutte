@@ -9,14 +9,16 @@ resume: Plusieurs années sèches : stocker l'eau ou aider la terre à la garder
 
 | Durée | Notion | Outils du jeu |
 |---|---|---|
-| 45 min à 1 h | Face à la sécheresse, stocker l'eau ou aider la terre à la garder ; aucune solution seule ne suffit | 💧 réserve (20 pièces), 🪱 sol vivant (1), 🌳 haie (2), 🌿 prairie (1), 🧱 barrage à vanne, 🧽 gomme |
+| 45 min à 1 h | Face à la sécheresse, stocker l'eau ou aider la terre à la garder ; aucune solution seule ne suffit | 💧 réserve (20 pièces), 🪱 sol vivant (1), 🌳 haie (2), 🌿 prairie (1), 🧱 retenue d'eau à vanne, 🧽 gomme |
+
+**Programme du cycle 3** : Climat local et changement climatique : conséquences, adaptation (CM1-CM2).
 
 > **Pour les élèves à l'aise.** C'est la mission la plus difficile : elle dure 3 ans dans le jeu et compte 4 objectifs. Elle convient bien à un **débat**. Faites-la en groupes, après les missions 6 et 7.
 
 ## La mission
 
 La plaine a soif chaque été, et ça empire : chaque hiver est moins pluvieux que le précédent, pendant 3 ans. Deux grandes idées s'affrontent :
-- **stocker l'eau** : des **réserves** (de grands bassins bâchés remplis l'hiver en pompant la nappe, qui arrosent les champs l'été) ou un **barrage à vanne** (il stocke l'eau l'hiver et la relâche pour la rivière l'été, mais il se paie selon le volume stocké) ;
+- **stocker l'eau** : des **réserves** (de grands bassins bâchés remplis l'hiver en pompant la nappe, qui arrosent les champs l'été) ou une **retenue d'eau à vanne** (elle stocke l'eau l'hiver et la relâche pour la rivière l'été, mais plus son lac est grand, plus elle coûte cher) ;
 - **aider la terre à garder son eau** : le **sol vivant** (on garde le sol couvert entre deux cultures, les vers de terre font le reste : le sol boit mieux et garde plus d'eau), les **haies**, les **prairies**.
 
 Le jeu le dit lui-même : *il simplifie beaucoup. Il montre ce que chaque idée apporte et coûte, pas qui a raison dans la vraie vie.*
@@ -31,7 +33,7 @@ Pour réussir, avec 500 pièces :
 
 - Sur plusieurs années sèches, ce qui compte, c'est ce que la vallée **garde d'une année sur l'autre**.
 - Les réserves sauvent les champs… tant qu'elles se remplissent. Après des hivers secs, elles restent à moitié vides, et en pompant la nappe l'hiver, elles en privent la rivière.
-- Le barrage à vanne aide la rivière, mais il noie des champs et coûte cher.
+- La retenue d'eau à vanne aide la rivière, mais elle noie des champs et coûte cher.
 - Le sol vivant, les haies et les prairies gardent l'eau là où elle tombe, sans rien pomper, mais ils ont des limites quand l'été est très sec.
 - Dans le jeu, **aucune idée seule ne réussit** : c'est le **mélange** qui tient.
 
@@ -49,7 +51,7 @@ Notez les idées des élèves au tableau, en deux colonnes : « garder l'eau dan
 - La jauge de la rivière, été après été.
 - La nappe à la fin des 3 ans.
 
-**Une façon de faire en classe** : donnez une stratégie différente à chaque groupe. Un groupe ne fait que des réserves, un autre que du sol vivant et des haies, un troisième que le barrage, un quatrième mélange. Puis comparez les résultats.
+**Une façon de faire en classe** : donnez une stratégie différente à chaque groupe. Un groupe ne fait que des réserves, un autre que du sol vivant et des haies, un troisième que la retenue d'eau, un quatrième mélange. Puis comparez les résultats.
 
 **Si un groupe bloque** : le bouton « 💡 Indice » donne deux conseils, puis propose une solution : 45 champs au bord de la rivière rendus à la prairie, une seule réserve, du sol vivant partout et quelques haies, pour 485 pièces.
 
