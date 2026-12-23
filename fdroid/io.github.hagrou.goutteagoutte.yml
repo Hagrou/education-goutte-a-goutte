@@ -15,7 +15,7 @@ Repo: https://github.com/Hagrou/education-goutte-a-goutte.git
 Builds:
   - versionName: 2.0.1
     versionCode: 2
-    commit: fcee27e789d60538cbe8e851af1ea833114d6e7f
+    commit: ceb5551d662701c4a5be6f9493fb35a1d3029845
     subdir: app/android/app
     sudo:
       - apt-get update
