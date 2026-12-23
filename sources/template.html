@@ -325,6 +325,9 @@ button.pill.mission{cursor:pointer}
 /* espace enseignant : fiches lisibles et imprimables */
 .panel.prof{max-width:min(760px,94vw);width:760px}
 .prof .pintro{color:var(--muted);margin:0 0 4px}
+.plevels{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.plevels button{font:inherit;font-weight:600;font-size:15px;border:2px solid var(--purple);background:#fff;color:var(--purple);border-radius:999px;padding:5px 14px;cursor:pointer}
+.plevels button.on{background:var(--purple);color:#fff}
 .prof .mcard .mn{background:#f3f5ff;font-size:22px;width:38px;height:38px}
 .prof .mcard .mt small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
 .pdemo{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--muted);margin-top:6px;cursor:pointer}
@@ -468,7 +471,8 @@ button.pill.mission{cursor:pointer}
     <div id="profHome">
       <div class="kicker">Goutte à goutte</div>
       <h2>Espace enseignant 🎓</h2>
-      <p class="pintro">Des fiches pour utiliser le jeu en classe, en CM2 et en sixième. Chacune s'imprime ou s'enregistre en PDF.</p>
+      <p class="pintro">Des fiches pour utiliser le jeu en classe, du CM1 à la terminale. Choisissez votre niveau. Chaque fiche s'imprime ou s'enregistre en PDF.</p>
+      <div class="plevels" id="profLevels" role="tablist"></div>
       <div class="mlist" id="profCards"></div>
       <label class="pdemo"><input type="checkbox" id="profDemo"> 🔓 Débloquer toutes les missions, le temps de la séance (rien n'est enregistré)</label>
     </div>
@@ -2822,15 +2826,21 @@ $("bCheatOk").onclick=cheat;$("bCheatX").onclick=()=>{Snd.click();$("cheat").hid
 $("cheatIn").addEventListener("keydown",e=>{if(e.key==="Enter")cheat()});
 
 /* ----- espace enseignant : les fiches viennent de fiches/ (Markdown), mises là par build.py ----- */
-const FICHES=/*FICHES*/[];
-let profF=null;
-function openProf(id){
-  $("profCards").innerHTML=FICHES.map((f,j)=>`<button class="mcard" data-j="${j}"><span class="mn">${f.emoji}</span><span class="mt">${f.titre}${f.resume?"<small>"+f.resume+"</small>":""}</span></button>`).join("");
-  for(const b of $("profCards").querySelectorAll("button"))b.onclick=()=>{Snd.click();showFiche(FICHES[+b.dataset.j])};
+const NIVEAUX=/*FICHES*/[];   // [{id:"cycle3",label:"CM1-6e",fiches:[{id:"cycle3/01-deluge",titre,emoji,mission,resume,html}]}]
+let profF=null,profL=NIVEAUX.find(n=>n.id===LS.get("gag-niveau",""))||NIVEAUX[0];   // le niveau choisi est retenu
+function showLevel(n){profL=n;LS.set("gag-niveau",n.id);
+  $("profLevels").innerHTML=NIVEAUX.map((x,i)=>`<button role="tab" aria-selected="${x===n}" class="${x===n?"on":""}" data-i="${i}">${x.label}</button>`).join("");
+  for(const b of $("profLevels").querySelectorAll("button"))b.onclick=()=>{Snd.click();showLevel(NIVEAUX[+b.dataset.i])};
+  $("profCards").innerHTML=n.fiches.map((f,j)=>`<button class="mcard" data-j="${j}"><span class="mn">${f.emoji}</span><span class="mt">${f.titre}${f.resume?"<small>"+f.resume+"</small>":""}</span></button>`).join("");
+  for(const b of $("profCards").querySelectorAll("button"))b.onclick=()=>{Snd.click();showFiche(n.fiches[+b.dataset.j])}}
+function openProf(id){   // id : « cycle4 » (un niveau), « cycle4/01-deluge » ou « 01-deluge » (ancienne adresse : cherché d'abord au cycle 3)
+  const all=NIVEAUX.flatMap(n=>n.fiches),f=all.find(x=>x.id===id)||all.find(x=>id&&x.id.endsWith("/"+id));
+  const n=f?NIVEAUX.find(x=>x.fiches.includes(f)):NIVEAUX.find(x=>x.id===id);
+  showLevel(n||profL);
   $("profDemo").checked=DEMO;
   for(const o of ["title","missions"])$(o).hidden=true;
   $("prof").hidden=false;
-  showFiche(FICHES.find(f=>f.id===id)||null)}
+  showFiche(f||null)}
 function showFiche(f){profF=f;
   $("profHome").hidden=!!f;$("profDoc").hidden=!f;$("bProfBack").hidden=!f;
   $("bProfPrint").hidden=!f||APP||typeof window.print!=="function";
@@ -2850,7 +2860,7 @@ $("profDemo").onchange=e=>{DEMO=e.target.checked;Snd.click()};
 /* ----- démarrage -----
    Raccourcis de test dans l'adresse : #prep, #sol, #run, #end, #badge (carte), #award (cérémonie) (mission 1)
    et #m2, #m2-sol, #m2-run, #m2-end pour la mission 2.
-   #prof ouvre l'espace enseignant, #prof-01-deluge une de ses fiches (le nom de son fichier). */
+   #prof ouvre l'espace enseignant, #prof-cycle4 un niveau, #prof-cycle4/01-deluge une fiche (dossier/nom du fichier). */
 const HM=/^(?:m(\d+))?-?(prep|sol|run|end|badge|award)?$/.exec(HASH)||[];
 const startK=HM[1]?clamp(+HM[1]-1,0,PM.length-1):0;
 resize();loadMission(startK);sortOrder();setPhase("title");

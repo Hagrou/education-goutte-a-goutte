@@ -59,7 +59,7 @@
 {"id": "8cc759af", "fr": "Missions 🗺️", "en": "Missions 🗺️"},
 {"id": "310dcc67", "fr": "🏅 Mes badges", "en": "🏅 My badges"},
 {"id": "76f58b4e", "fr": "Espace enseignant 🎓", "en": "Teachers' corner 🎓"},
-{"id": "bff9ea53", "fr": "Des fiches pour utiliser le jeu en classe, en CM2 et en sixième. Chacune s'imprime ou s'enregistre en PDF.", "en": "Notes for using the game in class with 9 to 12 year olds. Each one can be printed or saved as a PDF."},
+{"id": "f7d82117", "fr": "Des fiches pour utiliser le jeu en classe, du CM1 à la terminale. Choisissez votre niveau. Chaque fiche s'imprime ou s'enregistre en PDF.", "en": "Notes for using the game in class, from age 9 to 18. Choose your level. Each note can be printed or saved as a PDF."},
 {"id": "09a04928", "fr": "🔓 Débloquer toutes les missions, le temps de la séance (rien n'est enregistré)", "en": "🔓 Unlock every mission for this session (nothing is saved)"},
 {"id": "4355d1be", "fr": "◀ Toutes les fiches", "en": "◀ All notes"},
 {"id": "26d5eac2", "fr": "🖨️ Imprimer", "en": "🖨️ Print"},
@@ -1076,5 +1076,6 @@
 {"id": "30e4dcd1", "fr": "Code accepté 😎 J'ai invoqué un ami. Un GRAND ami. Regarde tout en bas des missions 🦫", "en": "Code accepted 😎 I summoned a friend. A BIG friend. Look at the very bottom of the missions 🦫"},
 {"id": "9b52c24d", "fr": "Code inconnu 🤔 Essaie encore.", "en": "Unknown code 🤔 Try again."},
 {"id": "2b9eceb7", "fr": "Enter", "en": "Enter"},
+{"id": "3fd69f97", "fr": "<button role=\"tab\" aria-selected=\"${x===n}\" class=\"${x===n?\"on\":\"\"}\" data-i=\"${i}\">${x.label}</button>", "en": "<button role=\"tab\" aria-selected=\"${x===n}\" class=\"${x===n?\"on\":\"\"}\" data-i=\"${i}\">${x.label}</button>"},
 {"id": "5db9e03b", "fr": "<button class=\"mcard\" data-j=\"${j}\"><span class=\"mn\">${f.emoji}</span><span class=\"mt\">${f.titre}${f.resume?\"<small>\"+f.resume+\"</small>\":\"\"}</span></button>", "en": "<button class=\"mcard\" data-j=\"${j}\"><span class=\"mn\">${f.emoji}</span><span class=\"mt\">${f.titre}${f.resume?\"<small>\"+f.resume+\"</small>\":\"\"}</span></button>"}
 ]

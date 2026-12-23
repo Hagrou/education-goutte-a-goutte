@@ -12,14 +12,14 @@ COPIER À PARTIR D'ICI
 
 ### Please introduce the functions and usage of your app in summary, and also attach some screenshots.
 
-**Goutte à goutte** (*Drop by Drop* in English) is a serious game about the water cycle, for children from about 9-10 years old, their teachers and curious adults. It is available in French and English.
+**Goutte à goutte** (*Drop by Drop* in English) is a serious game about the water cycle, for children from age 9, their teachers and curious adults. It is available in French and English.
 
 The player shapes a small 3D low-poly valley (forests, meadows, hedges, houses, wetlands, dams, pumps…) on a coin budget, then starts the weather. A simple hydrological model runs on a grid (surface water, soil water, groundwater, river flow, evapotranspiration, water quality) and shows what each choice changes: floods in town, the river in summer, the water table, tap water quality, and even local rainfall. Every goal is compared with what would happen "without you", on the same land with the same rain.
 
 - 10 missions and 2 bonus missions, from a flash flood to three years of drought, plus a secret level
 - Step-by-step hints, then a working solution if the player is stuck
 - Stars and 20 badges, with a badge card that can be shared through the Android share menu
-- A teacher area inside the game with a guide and one lesson sheet per mission (classroom experiment, discussion questions, summary), printable
+- A teacher area inside the game with lesson sheets for four school levels, from age 9 to 18, linked to the French curriculum (classroom experiment, discussion questions, summary), printable
 - Works fully offline: the whole game is embedded in the APK; touch controls, landscape mode
 
 | | | |

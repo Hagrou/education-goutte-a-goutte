@@ -1,6 +1,7 @@
 ---
 titre: Teacher's guide
 emoji: 🎓
+niveau: Ages 9-12
 resume: The game in class, possible lesson plans, key words
 ---
 
@@ -14,6 +15,7 @@ Each mission sets a simple problem (“the river is going to flood the town”) 
 
 > **Who are these notes for?**
 > For teachers of pupils **aged 9 to 12**. They suggest how to run a lesson, questions for the class discussion and a summary to copy down. Everything can be changed: take what is useful to you.
+> For older pupils, other notes follow the curriculum of each level: tabs Ages 12-15, Ages 15-16 and Ages 16-18.
 
 ## Which missions for which level
 

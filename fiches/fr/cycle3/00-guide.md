@@ -1,6 +1,7 @@
 ---
 titre: Guide de l'enseignant
 emoji: 🎓
+niveau: CM1-6e
 resume: Le jeu en classe, les parcours possibles, le vocabulaire
 ---
 
@@ -14,6 +15,7 @@ Chaque mission pose un problème simple (« la rivière va déborder sur la vill
 
 > **À qui s'adressent ces fiches ?**
 > Aux enseignants de **CM2 et de 6^e^** (9 à 12 ans). Elles proposent un déroulé de séance, des questions pour la mise en commun et une trace écrite. Tout est modifiable : prenez ce qui vous sert.
+> Pour le collège et le lycée, d'autres fiches suivent les programmes de ces niveaux : onglets 5e-3e, 2de et 1re-Tle.
 
 ## Quelles missions pour quel niveau
 

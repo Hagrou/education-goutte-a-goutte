@@ -1,4 +1,4 @@
-<p>Une vallée, beaucoup trop de pluie, et toi au milieu : <b>Goutte à goutte</b> est un jeu sérieux pour comprendre le cycle de l'eau et ses enjeux, dès 9-10 ans.</p>
+<p>Une vallée, beaucoup trop de pluie, et toi au milieu : <b>Goutte à goutte</b> est un jeu sérieux pour comprendre le cycle de l'eau et ses enjeux, à partir de 9 ans.</p>
 
 <p>On aménage une vallée en 3D (forêts, prairies, haies, maisons, zones humides, barrages, pompes…), puis la pluie tombe, et l'on voit ce que chaque choix change : les crues, la rivière en été, la nappe, la qualité de l'eau, et même la pluie. Chaque objectif est comparé à ce qui se passerait « sans toi », sur le même terrain et avec la même pluie.</p>
 
@@ -12,7 +12,7 @@
 
 <p>Des indices progressifs, puis une solution si l'on bloque ; des étoiles, 20 badges à gagner et à partager ; des habitants qui commentent tes choix… et un niveau secret.</p>
 
-<p><b>Pour les enseignants</b> : un espace dans le jeu (bouton 🎓) avec un guide et une fiche par mission, pour le CM2 et la sixième : une expérience à faire en classe, des questions pour la mise en commun et une trace écrite.</p>
+<p><b>Pour les enseignants</b> : un espace dans le jeu (bouton 🎓) avec des fiches pour quatre niveaux, du CM1 à la terminale, reliées aux programmes : une expérience à faire en classe, des questions pour la mise en commun et une trace écrite.</p>
 
 <p><b>Respect de la vie privée</b> : aucune donnée collectée, pas de compte, pas de publicité. Le jeu marche sans réseau ; la progression reste sur l'appareil.</p>
 

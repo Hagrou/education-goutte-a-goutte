@@ -1,7 +1,9 @@
-"""Fiches enseignants : des fichiers Markdown dans fiches/<langue>/ (racine du dépôt), intégrés au jeu par build.py.
+"""Fiches enseignants : des fichiers Markdown dans fiches/<langue>/<niveau>/ (racine du dépôt), intégrés au jeu par build.py.
 
+Un dossier par niveau de classe (cycle3, cycle4, seconde, premiere-terminale), dans l'ordre de NIVEAUX.
 Seuls les fichiers dont le nom commence par deux chiffres (00-guide.md, 01-deluge.md…) deviennent des
-fiches, dans l'ordre de ces chiffres. Une fiche absente en anglais est reprise du français.
+fiches, dans l'ordre de ces chiffres. Le guide (00-guide.md) donne au niveau son nom, par la ligne
+« niveau: » de son en-tête. Une fiche absente en anglais est reprise du français.
 Voir fiches/LISEZMOI.md pour la façon de les écrire.
 
   python3 sources/fiches.py        vérifie les fiches et dit combien il y en a par langue
@@ -87,20 +89,37 @@ def parse(path):
                 k, _, v = l.partition(":"); meta[k.strip()] = v.strip()
     assert meta.get("titre"), f"{path} : il manque « titre: » dans l'en-tête"
     return {"id": path.stem, "titre": meta["titre"], "emoji": meta.get("emoji", "📄"), "mission": meta.get("mission", ""),
-            "resume": meta.get("resume", ""), "html": md(text)}
+            "resume": meta.get("resume", ""), "niveau": meta.get("niveau", ""), "html": md(text)}
+
+NIVEAUX = ["cycle3", "cycle4", "seconde", "premiere-terminale"]   # l'ordre des onglets ; un autre dossier vient après
+
+def levels():
+    """Les dossiers de niveau de fiches/fr/, dans l'ordre de NIVEAUX."""
+    found = [d.name for d in (here / "fr").iterdir() if d.is_dir()]
+    return [n for n in NIVEAUX if n in found] + sorted(n for n in found if n not in NIVEAUX)
 
 def load(lang):
-    fr = {p.name: p for p in sorted((here / "fr").glob("*.md")) if NAME.match(p.name)}
-    tr = {p.name: p for p in sorted((here / lang).glob("*.md")) if NAME.match(p.name)} if lang != "fr" else {}
-    return [parse(tr.get(n, p)) for n, p in sorted(fr.items())]
+    """Les niveaux et leurs fiches : [{"id", "label", "fiches": [...]}]."""
+    out = []
+    for lvl in levels():
+        fr = {p.name: p for p in sorted((here / "fr" / lvl).glob("*.md")) if NAME.match(p.name)}
+        tr = {p.name: p for p in sorted((here / lang / lvl).glob("*.md")) if NAME.match(p.name)} if lang != "fr" else {}
+        fs = [parse(tr.get(n, p)) for n, p in sorted(fr.items())]
+        if not fs:
+            continue
+        for f in fs:
+            f["id"] = lvl + "/" + f["id"]
+        label = next((f["niveau"] for f in fs if f["niveau"]), lvl)
+        out.append({"id": lvl, "label": label, "fiches": fs})
+    return out
 
 def inject(template, lang):
-    """Remplace le repère /*FICHES*/[] du gabarit par les fiches de la langue."""
+    """Remplace le repère /*FICHES*/[] du gabarit par les niveaux et les fiches de la langue."""
     data = json.dumps(load(lang), ensure_ascii=False).replace("</", "<\\/")
     assert template.count("/*FICHES*/[]") == 1, "le repère /*FICHES*/[] doit apparaître une fois"
     return template.replace("/*FICHES*/[]", data)
 
 if __name__ == "__main__":
     for lang in ("fr", "en"):
-        fs = load(lang)
-        print(lang, ":", len(fs), "fiche(s) :", ", ".join(f["id"] for f in fs))
+        for lvl in load(lang):
+            print(lang, lvl["id"], f"({lvl['label']})", ":", len(lvl["fiches"]), "fiche(s) :", ", ".join(f["id"].split("/")[1] for f in lvl["fiches"]))

@@ -12,7 +12,7 @@ Goutte à goutte est un jeu sérieux pour comprendre le cycle de l'eau et ses en
 
 ![La vallée de la mission 1, en préparation](captures/jeu.png "Goutte à goutte")
 
-**Public** : collégiens, lycéens et curieux, dès 9-10 ans. Des fiches pour les enseignants accompagnent le jeu en classe, du CM2 à la sixième.
+**Public** : à partir de 9 ans, de l'école primaire au lycée, et tous les curieux. Des fiches pour les enseignants accompagnent le jeu en classe, du CM1 à la terminale.
 
 > **C'est un outil pédagogique, pas un outil scientifique.** Goutte à goutte sert à comprendre comment l'eau circule dans un territoire et à discuter des choix d'aménagement. Ses chiffres sont des ordres de grandeur sur une vallée inventée, sans données mesurées ni calage : ils ne prédisent rien sur un bassin réel et ne doivent pas servir d'argument chiffré pour ou contre un projet. La section [Limites à connaître](#limites-à-connaître) détaille les différences avec une vraie simulation hydrologique.
 
@@ -55,13 +55,19 @@ Il y a aussi des étoiles, 20 badges à gagner et à partager, des habitants qui
 
 ## Pour les enseignants
 
-Le bouton **🎓 Enseignants**, sur l'écran titre, ouvre un espace avec un guide et une fiche par mission, pour le CM2 et la sixième. Chaque fiche propose :
+Le bouton **🎓 Enseignants**, sur l'écran titre, ouvre un espace de fiches pour quatre niveaux, chacun relié à ses programmes :
+- **CM1-6e** (cycle 3) : un guide et une fiche par mission, en sciences ;
+- **5e-3e** (cycle 4) : SVT, physique-chimie et géographie (aléa, vulnérabilité, risque ; ressource en eau ; changements d'état) ;
+- **2de** : géographie (les sociétés face aux risques, l'eau ressource essentielle) et SVT (agrosystèmes, sols) ;
+- **1re-Tle** : SVT de spécialité (services écosystémiques), enseignement scientifique (le jeu comme modèle numérique, climat) et HGGSP.
+
+Chaque guide relie les missions aux notions et au vocabulaire du programme. Chaque fiche propose :
 - une expérience simple à faire en classe ;
 - ce qu'il faut observer pendant le jeu, et les erreurs les plus fréquentes ;
 - des questions pour la mise en commun, avec les réponses attendues ;
 - des idées reçues à discuter, des exemples réels et une trace écrite.
 
-Les fiches s'impriment ou s'enregistrent en PDF. Le bouton « ▶ Lancer la mission » ouvre directement la mission, et une case débloque toutes les missions le temps de la séance. L'adresse [`…/#prof`](https://hagrou.github.io/education-goutte-a-goutte/#prof) ouvre directement l'espace enseignant.
+Les fiches s'impriment ou s'enregistrent en PDF. Le bouton « ▶ Lancer la mission » ouvre directement la mission, et une case débloque toutes les missions le temps de la séance. L'adresse [`…/#prof`](https://hagrou.github.io/education-goutte-a-goutte/#prof) ouvre directement l'espace enseignant, et [`…/#prof-seconde`](https://hagrou.github.io/education-goutte-a-goutte/#prof-seconde) un niveau.
 
 Les fiches sont de simples fichiers texte, dans [`fiches/`](fiches/) : chacun peut les adapter (voir [`fiches/LISEZMOI.md`](fiches/LISEZMOI.md)).
 

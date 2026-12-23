@@ -33,7 +33,7 @@ Le jeu en ligne est hébergé par GitHub Pages. Comme tout hébergeur, GitHub pe
 
 ## Enfants
 
-Le jeu s'adresse notamment aux enfants, dès 9-10 ans. Comme il ne collecte aucune donnée, il ne demande ni nom, ni âge, ni adresse e-mail, et ne contient aucune publicité.
+Le jeu s'adresse notamment aux enfants, à partir de 9 ans. Comme il ne collecte aucune donnée, il ne demande ni nom, ni âge, ni adresse e-mail, et ne contient aucune publicité.
 
 ## Contact
 

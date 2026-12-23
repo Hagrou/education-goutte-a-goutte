@@ -1,5 +1,12 @@
 # Journal des versions
 
+## Prochaine version
+
+**Pour les enseignants**
+- Des fiches pour quatre niveaux, du CM1 à la terminale, choisis par des onglets dans l'espace enseignant : CM1-6e, 5e-3e, 2de et 1re-Tle. Chaque niveau a son guide, relié aux notions et au vocabulaire de ses programmes (SVT, physique-chimie, géographie, enseignement scientifique, HGGSP), et des fiches pour les missions qui s'y prêtent.
+- Les fiches sont rangées par niveau dans `fiches/<langue>/<niveau>/` ; l'adresse `#prof-seconde` ouvre un niveau.
+- Le jeu est annoncé « à partir de 9 ans ».
+
 ## 2.0 (décembre 2026)
 
 Une nouvelle version du jeu, refaite de fond en comble : l'interface de la 1.0 était jugée trop chargée et trop sérieuse. Le moteur de simulation (`sources/sim.js`) reste le même.

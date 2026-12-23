@@ -33,7 +33,7 @@ The online game is hosted by GitHub Pages. Like any host, GitHub may record tech
 
 ## Children
 
-The game is meant, among others, for children from age 9 or 10. As it collects no data, it never asks for a name, an age or an e-mail address, and it shows no advertising.
+The game is meant, among others, for children from age 9. As it collects no data, it never asks for a name, an age or an e-mail address, and it shows no advertising.
 
 ## Contact
 

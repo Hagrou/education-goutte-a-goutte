@@ -12,7 +12,7 @@ Drop by Drop is a serious game for understanding the water cycle and what is at 
 
 ![The mission 1 valley, getting ready](captures/jeu.png "Drop by Drop")
 
-**Audience**: secondary school pupils and curious minds, from age 9 or 10. Teacher's notes support using the game in class with 9 to 12 year olds.
+**Audience**: from age 9, from primary school to the end of secondary school, and anyone curious. Teacher's notes support using the game in class, from age 9 to 18.
 
 > **A teaching tool, not a scientific tool.** Drop by Drop helps people understand how water moves through a landscape and discuss land-use choices. Its figures are orders of magnitude for an imaginary valley, with no measured data and no calibration: they predict nothing about a real watershed and must not be used as a numerical argument for or against a project. The [Limitations](#limitations) section details the differences from a real hydrological simulation.
 
@@ -55,13 +55,19 @@ There are also stars, 20 badges to earn and share, villagers who comment on your
 
 ## For teachers
 
-The **🎓 Teachers** button on the title screen opens a corner with a guide and a note for each mission, for 9 to 12 year olds. Each note offers:
+The **🎓 Teachers** button on the title screen opens a corner with notes for four levels, each linked to the French curriculum:
+- **ages 9-12**: a guide and a note for each mission, in science;
+- **ages 12-15**: biology, physics and chemistry, and geography (hazard, vulnerability, risk; water resources; changes of state);
+- **ages 15-16**: geography (societies facing risks, water as an essential resource) and biology (agrosystems, soils);
+- **ages 16-18**: ecosystem services, the game as a numerical model, climate, and geopolitics.
+
+Each guide links the missions to the curriculum's key ideas and vocabulary. Each note offers:
 - a simple experiment to do in class;
 - what to watch during the game, and the most common mistakes;
 - questions for the class discussion, with expected answers;
 - misconceptions to discuss, real-life examples and a written summary.
 
-The notes can be printed or saved as PDF. The “▶ Start the mission” button opens the mission directly, and a checkbox unlocks every mission for the session. The address [`…/en/#prof`](https://hagrou.github.io/education-goutte-a-goutte/en/#prof) opens the teachers' corner directly.
+The notes can be printed or saved as PDF. The “▶ Start the mission” button opens the mission directly, and a checkbox unlocks every mission for the session. The address [`…/en/#prof`](https://hagrou.github.io/education-goutte-a-goutte/en/#prof) opens the teachers' corner directly, and [`…/en/#prof-seconde`](https://hagrou.github.io/education-goutte-a-goutte/en/#prof-seconde) one level.
 
 The notes are plain text files in [`fiches/`](fiches/) (`en/` for English): anyone can adapt them (see [`fiches/LISEZMOI.md`](fiches/LISEZMOI.md), in French).
 
