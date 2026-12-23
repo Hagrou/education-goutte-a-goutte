@@ -7,6 +7,10 @@
 - Les fiches sont rangées par niveau dans `fiches/<langue>/<niveau>/` ; l'adresse `#prof-seconde` ouvre un niveau.
 - Le jeu est annoncé « à partir de 9 ans ».
 
+**Dans le jeu**
+- Des textes de mission plus simples : chaque mission a une ligne « Ta mission » claire, et ses objectifs disent à quoi ils se comparent.
+- Un vocabulaire aligné sur le programme du cycle 3, avec un seul nom par chose (terre nue, retenue d'eau, station d'eau potable, amont/aval).
+
 **Dans le dépôt**
 - Les textes des missions (titre, présentation, « À retenir », indices, solution) sont sortis du code : un fichier Markdown par mission dans `missions/<langue>/`, assemblés par `make web` (voir `missions/LISEZMOI.md`).
 
