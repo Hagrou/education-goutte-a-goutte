@@ -16,8 +16,8 @@
 # Les fichiers produits sont dans dist/. Tout l'outillage Android (JDK, SDK, Node, Capacitor, Bubblewrap)
 # vit dans le conteneur décrit par container/Containerfile : rien n'est installé sur la machine.
 
-VERSION ?= 2.0.0
-BUILD   ?= 1
+VERSION ?= 2.0.1
+BUILD   ?= 2
 
 ENGINE ?= podman
 IMAGE  ?= goutte-build

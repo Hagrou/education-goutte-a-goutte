@@ -21,8 +21,8 @@
     "path": "/home/philippe/.android-keys/goutte-a-goutte.keystore",
     "alias": "goutte"
   },
-  "appVersionName": "2.0.0",
-  "appVersionCode": 1,
+  "appVersionName": "2.0.1",
+  "appVersionCode": 2,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
   "fallbackType": "customtabs",

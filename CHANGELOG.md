@@ -1,6 +1,6 @@
 # Journal des versions
 
-## Prochaine version
+## 2.0.1 (décembre 2026)
 
 **Pour les enseignants**
 - Des fiches pour quatre niveaux, du CM1 à la terminale, choisis par des onglets dans l'espace enseignant : CM1-6e, 5e-3e, 2de et 1re-Tle. Chaque niveau a son guide, relié aux notions et au vocabulaire de ses programmes (SVT, physique-chimie, géographie, enseignement scientifique, HGGSP), et des fiches pour les missions qui s'y prêtent.
