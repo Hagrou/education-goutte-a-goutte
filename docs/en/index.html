@@ -141,6 +141,7 @@ button.pill.mission{cursor:pointer}
 .panel h2{font-size:34px;margin:2px 0 10px;line-height:1.05}
 .panel p{font-size:17px;line-height:1.4;margin:8px 0}
 .alert{background:#fff4d1;border-radius:14px;padding:8px 12px;font-weight:600}
+.mis{background:#e3f6ea;border-radius:14px;padding:8px 12px}
 .olist{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:8px}
 .olist li{display:flex;gap:10px;align-items:center;background:#f3f5ff;border-radius:14px;padding:8px 12px;font-size:16px}
 .olist li .e{font-size:24px}
@@ -279,7 +280,7 @@ button.pill.mission{cursor:pointer}
 @media (max-width:640px) and (max-height:820px){
   .panel{padding:14px 16px}.panel>.prow{bottom:-14px;margin:10px -16px -14px;padding:10px 16px 14px}
   .kicker{font-size:12px}.panel h2{font-size:23px;margin:0 0 6px}.panel p{font-size:14.5px;margin:6px 0}
-  .alert{padding:6px 10px}
+  .alert,.mis{padding:6px 10px}
   .olist{margin:8px 0;gap:5px}.olist li{font-size:14px;padding:5px 9px;gap:8px}.olist li .e{font-size:19px}.olist li small{display:none}
   .btn.big{font-size:19px;padding:11px 22px}
 }
@@ -1476,24 +1477,26 @@ const pctS=v=>(v>0?"+":v<0?"−":"±")+Math.abs(v)+" %";
 const hhmm=t=>{const m=Math.round(t*10)%1440;return (m/60|0)+" h "+String(m%60).padStart(2,"0")};
 const PM=[
 {key:"m1",mi:0,num:1,title:"The Deluge",emoji:"⛈️",
-  alert:"A monster storm is coming: 80 mm of rain in 2 hours.",
-  story:["Someone has cleared all the hills 🪓. With no trees or grass, the rain will race down the slopes like a waterslide, and the river will flood the town.",
-         "Plant things so the soil drinks the rain before it rushes to the river."],
+  alert:"A monster storm is coming: 80 mm of rain in 2 hours. As much as in a whole month, all at once!",
+  story:["Someone cut down all the trees on the hills 🪓. All that's left is bare ground (brown on the map).",
+         "On bare ground, rain slides down like on a waterslide 🛝. It rushes straight to the river, which will overflow: the town is sure to flood 🏘️."],
+  mission:"plant trees and grass on the bare ground. The soil will drink the rain like a sponge 🧽.",
   tools:["forest","prairie","erase"],
   goals:[{g:"peak",k:0.30},{g:"infl",k:0.40},{g:"town",bonus:true}],
   win:r=>r.peak&&r.infl,
   badge:{em:"⚡",nm:"Storm Tamer",
     facts:r=>[["🌊",pctS(-r.peakRed),"on the wave"],["🧽",pctS(r.inflGain),"rain soaked up"],["🏠",String(r.flood),r.flood>1?"houses flooded":"house flooded"]],
     quote:"I baked you an apple pie to say thank you 🥧 Come and get it, it's still warm."},
-  stars:[{l:"Wave −30 %",ok:r=>r.peak},{l:"Soil +40 %",ok:r=>r.infl},{l:"Town stays dry",ok:r=>r.town}],
-  learn:["Same storm, different flood: <b>the soil decides.</b>","Bare slope = waterslide 🛝. Planted slope = sponge 🧽.",
-         "And it matters most at the bottom of the slopes, near the river: water from the hilltops arrives after the wave anyway."],
-  hints:["On a bare slope, rain slides straight down to the river. On forest or meadow, it soaks into the soil 🧽",
-         "What makes the wave is water arriving all at once. Water from the hilltops arrives too late: plant at the bottom of the slopes instead, just above the yellow fields 🌾"],
+  stars:[{l:"Wave 30 % smaller",ok:r=>r.peak},{l:"40 % more rain soaked up",ok:r=>r.infl},{l:"No house flooded",ok:r=>r.town}],
+  learn:["Same storm, different flood: <b>the soil decides.</b>","Bare ground = waterslide 🛝. Planted slope = sponge 🧽.",
+         "Plant mostly at the bottom of the slopes, near the river. Rain that falls right at the top takes a long time to come down: it arrives after the wave."],
+  hints:["On bare ground, rain slides straight down to the river. On a forest or a meadow, it soaks into the soil 🧽",
+         "The wave grows when all the water arrives at the same time. Plant at the bottom of the slopes instead, just above the yellow fields 🌾"],
   solMsg:"There you go: forest at the bottom of the slopes, just above the fields. Start the storm and see! ⛈️",
   welcome:["mairie","Welcome to the valley's new planner 👋 No pressure: the storm hits in 6 h."],
-  coach:[{txt:"Here's your valley 👀 The brown hills have been cleared: at the next storm, the rain will rush all the way down to the town 🏘️",btn:"OK"},
-         {txt:"Grab the forest 🌲 and paint the brown slopes (click and drag). Trees drink rain like a sponge.",target:"tool-forest",waitPaint:12},
+  coach:[{txt:"Here's your valley 👀 The brown is bare ground: not a single tree, not a blade of grass. At the next storm, the rain will rush all the way down to the town 🏘️",btn:"OK"},
+         {txt:"Pick the forest 🌲 and paint the bare ground (click and drag). Trees drink the rain like a sponge.",target:"tool-forest",waitPaint:12},
+         {txt:"During the storm, compare two curves 📈 The red one shows what would happen if you did nothing. The blue one is with you. Your goal: keep the blue one under the red one!",btn:"OK"},
          {txt:"Nice one! Keep planting, then start the storm whenever you're ready. You can try again as many times as you like 🔁",target:"bGo",btn:"Got it"}],
   prepTalk(){
     if(stats.forest>=3)sayOnce("ecu","ecu","FINALLY some trees 😭🌲 thank you");
@@ -1621,8 +1624,9 @@ PM.push({key:"m4",mi:3,num:4,title:"Soaked Soil",emoji:"💦",
          lose:[["mamie","Pompon is still on top of the wardrobe. And I'm on the table 🐈😩"]]}});
 PM.push({key:"m5",mi:4,num:5,title:"Operation Clean Water",emoji:"🚰",
   alert:"3 rains in 5 days, including a 60 mm storm. And the town drinks water from the river.",
-  story:["The fields go right up to the water's edge 🌽. Every time it rains, the runoff carries away soil, fertilizer and pesticides, and the river turns brown 🟤.",
-         "Problem: the town pumps its drinking water from the river, at the <b>water intake 🚰</b>. If pollution goes over 50 mg/L, the tap gets turned off. Your mission: clean the water <b>before</b> it reaches the river… without getting rid of the fields."],
+  story:["The fields go right up to the river bank 🌽. When it rains, the water sliding over the fields carries off soil, fertilizer (food for plants) and pesticides (products against insects). The river turns brown 🟤.",
+         "And the town pumps its <b>drinking water</b> (tap water, the water we drink) from the river, at the <b>drinking water plant 🚰</b>. If the incoming water is too dirty, the plant can no longer clean it: the taps get turned off!"],
+  mission:"clean the water <b>before</b> it reaches the river, and keep almost all the fields.",
   tools:["wetland","prairie","hedge","forest","erase"],newTools:[],
   goals:[{g:"tap",k:0.45},{g:"sea",k:0.5},{g:"crops",k:0.85}],
   badge:{em:"🚰",nm:"Human Filter",
@@ -1633,13 +1637,13 @@ PM.push({key:"m5",mi:4,num:5,title:"Operation Clean Water",emoji:"🚰",
   loseTitle:"The water won 🟤",
   learn:["Water keeps a trace of everything it flows through. Over a field, it picks up soil and fertilizer; through a strip of grass or a wetland, it gets cleaned 🧽.",
          "A strip of plants along the river filters all the water coming from the fields, using only a tiny area. In the middle of the field, the water just goes around it.",
-         "The water intake 🚰 only drinks water coming from upstream: protect the banks upstream first. But the sea gets everything."],
+         "The plant 🚰 only sees the water coming from upstream (the side the river comes from): protect the upstream banks first. But the sea gets everything."],
   hints:["Run it once and watch the brown water during the rain: it comes from the fields and enters the river along the banks. That's where you need to filter it 🪷.",
-         "The water intake 🚰 pumps the water flowing past it. Whatever enters the river further down never reaches the tap: start with the banks upstream of the intake. And hedges filter without taking space from the fields 🌳."],
+         "The drinking water plant 🚰 pumps the water flowing past it. Whatever enters the river downstream never reaches the taps. Protect the banks upstream of the plant first. And hedges filter without taking up room in the fields 🌳."],
   sol(){for(let i=0;i<N;i++)if(!sea[i]&&dist[i]===1&&cov[i]!==4&&i!==INTAKE)cov[i]=5},
   solMsg:"There you go: a strip of wetland all along the river, on both sides. 150 coins. Can you protect the tap even better? 😏",
   welcome:["mairie","Good news: record harvest 🌾 Bad news: the tap water tastes like… field 🤢"],
-  coach:[{txt:"The water intake 🚰 is where the town pumps its drinking water. During the rain, you'll see its pollution in mg/L. Above 50: tap off 🚱",btn:"OK"},
+  coach:[{txt:"The drinking water plant 🚰 is where the town pumps the water for its taps. During the rain, you'll see if the water is dirty. If the label turns red: taps turned off 🚱",btn:"OK"},
          {txt:"Wetland 🪷 filters the water flowing through it. Put it between the fields and the river, where the dirty water enters the river.",target:"tool-wetland",waitPaint:6},
          {txt:"Careful, every tile of wetland or meadow on a field is one field less 🌽. Keep at least 85 % of them!",target:"bGo",btn:"Got it"}],
   prepTalk(){
@@ -1650,7 +1654,7 @@ PM.push({key:"m5",mi:4,num:5,title:"Operation Clean Water",emoji:"🚰",
     if(painted>=2)sayOnce("mamieT","mamie","Kevin told me to stop drinking tap water. I've been making my tea with it since 1968 ☕😟");
     if(stats.wetland>=4&&bank>=4)sayOnce("frogf","frog","A wetland by the water?! It's the river's coffee filter 🐸☕");
     if(hedgeBank>=6)sayOnce("herib","heri","A hedge between the field and the water: the soil gets stuck in our roots 🦔💪");
-    if(bankDown>=10&&bankUp<4)sayOnce("aval","prof","Quick question 🤔 The water intake 🚰 pumps the water flowing past it. Does water entering the river FURTHER DOWN flow past the intake?");
+    if(bankDown>=10&&bankUp<4)sayOnce("aval","prof","Quick question 🤔 The plant 🚰 pumps the water flowing past it. Water that enters the river DOWNSTREAM, closer to the sea: does it flow past the plant?");
     if(far>=15&&far>bank)sayOnce("far","prof","A strip of plants only filters the water flowing through it. In the middle of the field, the water goes around it… Try along the river instead 🤔");
     if(cropsNow()<crops0*0.88)sayOnce("jeanc","jean","Hey, easy, I need my fields to feed you all 😤🌽");
   },
@@ -1659,7 +1663,7 @@ PM.push({key:"m5",mi:4,num:5,title:"Operation Clean Water",emoji:"🚰",
     if(c>25)sayRun("choco","kayak","We're paddling through hot chocolate. Minus the chocolate 🟤🛶");
     if(c>35)sayRun("branchies","fish","The water is brown and it stings my gills 🐟🤢");
     if(c>s.SEUIL){sayRun("coupure","mairie","🚱 Tap water SHUT OFF: too much fertilizer and pesticide. Bottled water handed out at the town hall.");sayRun("theT","mamie","My tea tastes like a tractor 🚜☕")}
-    if(st.t>STORMT+12&&st.m.cMax>0&&st.m.cMax<base.cMax*0.55)sayRun("clair","prof","Look at the water intake 🚰: the water coming in is way clearer than without you. The plants on the banks sorted it out 🧽");
+    if(st.t>STORMT+12&&st.m.cMax>0&&st.m.cMax<base.cMax*0.55)sayRun("clair","prof","Look at the plant 🚰: the incoming water is much clearer than without you. The plants on the banks did the sorting 🧽");
     if(st.t>=DAYS*144-30&&!runOnce.has("verdict")){runOnce.add("verdict");const r=result();
       sayPool(r.win?"cleanWin":r.tap?"cleanHalf":"cleanLose")}
   },
@@ -1676,30 +1680,32 @@ PM.push({key:"m5",mi:4,num:5,title:"Operation Clean Water",emoji:"🚰",
                     ["fish","The river is field soup. Help us 🐟🤢"]]}});
 PM.push({key:"m6",mi:5,num:6,title:"Heatwave",emoji:"🥵",season:true,only:["meteo"],
   alert:"8 days of winter rain… then 26 days without a drop.",
-  story:["No storm this time. It rains all winter, then summer comes: <b>26 days of heatwave</b> ☀️. And without rain, the river is only fed by <b>groundwater</b>: the water hidden under the valley, which slowly seeps back into the river.",
-         "The bare slopes let winter rain rush to the sea in a few hours 🏃‍♂️💨. Your mission: get the winter water into the soil, so there's still some in the river at the end of summer 🏞️."],
+  story:["This time, no storm. It rains in winter, then summer comes: <b>26 days of heatwave</b> ☀️, without a single drop.",
+         "With no rain, what keeps the river flowing? <b>Groundwater</b> 💧: water hidden under the ground. It seeps back into the river very slowly, like a sponge being squeezed gently.",
+         "On bare ground, winter rain slides off and rushes to the river without filling the groundwater 🏃‍♂️💨."],
+  mission:"cover the bare ground with plants. Winter rain will soak into the soil and fill the groundwater. And the river will still flow at the end of summer 🏞️.",
   tools:["prairie","forest","wetland","dam","erase"],newTools:[],
   goals:[{g:"low",k:1.15},{g:"nappe",info:true},{g:"winter",k:0.40,bonus:true}],
   badge:{em:"🏞️",nm:"River Guardian",
-    facts:r=>[["🏞️",pctS(r.lowGain),"river at the end of August"],["🌊",pctS(-r.peakRed),"winter flood"],["🪙",String(r.cost),"coins"]],
+    facts:r=>[["🏞️",pctS(r.lowGain),"river at the end of August"],["🌊",pctS(-r.peakRed),"on the winter wave"],["🪙",String(r.cost),"coins"]],
     quote:"My river is still flowing at the end of August! Kevin and I dip our feet in it 🦶💙"},
   win:r=>r.low,
-  stars:[{l:"Mission complete",ok:r=>r.win},{l:"River +25 %",ok:r=>r.win&&r.lowGain>=25},{l:"Winter flood −40 %",ok:r=>r.win&&r.winter}],
+  stars:[{l:"Mission complete",ok:r=>r.win},{l:"River: 25 % more water",ok:r=>r.win&&r.lowGain>=25},{l:"Winter wave 40 % smaller",ok:r=>r.win&&r.winter}],
   loseTitle:"The river dried up 🏜️",
-  learn:["The summer river is winter's rain. Water that soaks into the soil sinks down to the groundwater and takes weeks to seep back into the river 🐢. Water that runs off reaches the sea in a few hours 🏃‍♂️.",
+  learn:["Summer river water is winter rain. Water that soaks into the soil goes down to the groundwater. It takes weeks to seep back into the river 🐢. Water sliding over the ground reaches the sea in a few hours 🏃‍♂️.",
          "Meadow everywhere beats forest here and there: forest drinks a lot in summer, and it costs 3 times more.",
-         "A dam keeps the water for itself and lets it evaporate in the sun: in summer, the river downstream gets less 🦫🥵."],
-  hints:["Watch the “Groundwater” gauge during winter: it needs to fill up 💧. Everything that runs off the bare slopes goes to the sea and doesn't fill it. Cover them!",
-         "You need lots of area on a small budget: meadow 🌿 at 1 coin beats forest at 3 coins. Start with the lowest bare slopes, near the river."],
+         "A dam keeps the water in its lake, where the sun makes it evaporate. In summer, the river downstream gets less water 🦫🥵."],
+  hints:["Watch the “Groundwater under the valley” gauge during winter: it has to fill up 💧. All the rain sliding over bare ground goes to the sea without filling the groundwater. Cover it!",
+         "You need a lot of area for a small budget: the meadow 🌿 at 1 coin beats the forest at 3 coins. Start with the lowest bare ground, near the river."],
   sol(){const L=[];for(let i=0;i<N;i++)if(!sea[i]&&cov[i]===3)L.push(i);L.sort((a,b)=>h[a]-h[b]);L.slice(0,300).forEach(i=>cov[i]=1)},
-  solMsg:"There you go: meadow on the 300 lowest tiles of bare slope. 300 coins. You've got 150 left… can you keep the river flowing even better? 😏",
+  solMsg:"There you go: meadow on the 300 lowest tiles of bare ground. 300 coins. You still have 150 left… can you make the river flow even better? 😏",
   welcome:["mairie","Summer forecast: heatwave 🥵 The river might end up a puddle. We're counting on you (and on this winter's rain)."],
-  coach:[{txt:"No storm here: it rains for 8 days, then nothing for 26 days ☀️. In summer, only the groundwater 💧 (the water hidden under the valley) feeds the river.",btn:"OK"},
-         {txt:"Rain that soaks into the soil in winter slowly sinks down to the groundwater. Cover the bare slopes: meadow 🌿 costs just 1 coin!",target:"tool-prairie",waitPaint:10},
-         {txt:"The verdict comes at the end of summer: the river at its lowest, from day 24 to day 34 ⏳ It goes fast, hang in there!",target:"bGo",btn:"Got it"}],
+  coach:[{txt:"No storm here: it rains for 8 days, then nothing for 26 days ☀️. In summer, only the groundwater 💧 (water hidden under the ground) keeps the river flowing.",btn:"OK"},
+         {txt:"Rain that soaks into the soil in winter slowly goes down to the groundwater. Cover the bare ground: the meadow 🌿 costs only one coin!",target:"tool-prairie",waitPaint:10},
+         {txt:"We check the river at the end of summer, between day 24 and day 34, on the day it's at its lowest ⏳ It goes fast, hang in there!",target:"bGo",btn:"Got it"}],
   prepTalk(){
     if(painted>=2)sayOnce("mamieG","mamie","My geraniums survived the flood thanks to you. If you could save them from the heatwave too… 🌸🥵");
-    if(stats.prairie>=40)sayOnce("vaches6","jean","Grass on the bare slopes? My cows have stars in their eyes 🐄✨");
+    if(stats.prairie>=40)sayOnce("vaches6","jean","Grass on the bare ground? My cows have stars in their eyes 🐄✨");
     if(stats.forest>=30)sayOnce("forest6","prof","Forest is a great sponge… but in summer, trees drink a lot to sweat 🌲🥤 And at 3 coins a tile, the budget melts fast.");
     if(dams.length){sayOnce("castor6","castor","A dam? Respect, colleague… but in full sun, my lake is evaporating before my eyes 🦫🥵");
       sayOnce("dam6","prof","Quick question 🤔 A dam keeps the water for itself. In summer, who's downstream and stops getting any?")}
@@ -2287,7 +2293,7 @@ function rowsHTML(r){
     if(G.g==="nappeEnd")return li(r.nappeEnd,"💧 Groundwater at the end",(r.nappeD>=0?"+":"−")+Math.abs(r.nappeD).toString().replace(".",DEC)+" pt","at least as much as without you");
     if(G.g==="et")return li(r.et,"💨 Water sent back to the sky",pctS(r.etGain),"goal +"+Math.round(G.k*100)+" %");
     if(G.g==="stress")return li(r.stress,"🌽 Field thirst",pctS(-r.stressRed),"goal −"+Math.round(G.k*100)+" %");
-    if(G.g==="winter")return li(r.winter,"🌊 Winter flood",pctS(-r.peakRed),"goal −"+Math.round(G.k*100)+" %",G.bonus);
+    if(G.g==="winter")return li(r.winter,"🌊 Winter wave",pctS(-r.peakRed),"goal −"+Math.round(G.k*100)+" %",G.bonus);
     if(G.g==="tap")return li(r.tap,"🚰 Tap pollution",pctS(-r.tapRed),"goal −"+Math.round(G.k*100)+" %");
     if(G.g==="sea")return li(r.sea,"🟤 Pollution washed out to sea",pctS(-r.seaRed),"goal −"+Math.round(G.k*100)+" %");
     if(G.g==="crops")return li(r.crops,"🌽 Fields kept",r.cropsPct+" %","goal "+Math.round(G.k*100)+" %");
@@ -2755,7 +2761,7 @@ function goalTitle(G){
   if(G.g==="sky")return["☁️ Sky filling up","info"];
   if(G.g==="stress")return["🌽 Field thirst","−"+Math.round(G.k*100)+" %"];
   if(G.g==="nappe")return["💧 Groundwater under the valley","info"];
-  if(G.g==="winter")return["⭐ Bonus: winter flood","−"+Math.round(G.k*100)+" %"];
+  if(G.g==="winter")return["⭐ Bonus: winter wave","−"+Math.round(G.k*100)+" %"];
   if(G.g==="tap")return["🚰 Tap water","−"+Math.round(G.k*100)+" %"];
   if(G.g==="sea")return["🟤 Pollution heading to sea","−"+Math.round(G.k*100)+" %"];
   if(G.g==="crops")return["🌽 Keep the fields","≥ "+Math.round(G.k*100)+" %"];
@@ -2770,11 +2776,11 @@ function buildGoals(){
     const bar=G.g==="town"?`<div class="houses" id="gh${j}"></div>`:G.g==="lag"?"":G.g==="build"||G.g==="soil"||G.g==="nappe"||G.g==="sky"||G.g==="soak"?`<div class="bar"><i id="gb${j}"></i></div>`:`<div class="bar"><i id="gb${j}"></i>${G.g==="peak"||G.g==="dmg"||G.g==="boom"||G.g==="tap"||G.g==="sea"||G.g==="low"||G.g==="winter"||G.g==="each"||G.g==="nappeEnd"?`<span class="mk ref" id="gr${j}"></span>`:""}<span class="mk tgt" id="gt${j}"></span></div>`;
     return `<div class="goal"><div class="gt"><span>${t}</span><b>${v}</b></div>${bar}<div class="gv" id="gv${j}"></div></div>`}).join("")}
 function goalLine(G){const [t,v]=goalTitle(G);
-  if(G.g==="peak")return G.k<0?["🌊","The wave must not grow by more than <b>"+Math.round(-G.k*100)+" %</b><br><small>the wave is the river's flood</small>"]:["🌊","Lower the wave by at least <b>"+Math.round(G.k*100)+" %</b><br><small>the wave is the river's flood</small>"];
+  if(G.g==="peak")return G.k<0?["🌊","The wave must not grow by more than <b>"+Math.round(-G.k*100)+" %</b><br><small>the wave is when the river swells all at once after rain</small>"]:["🌊","Make the wave <b>"+Math.round(G.k*100)+" % smaller</b> than if you do nothing<br><small>the wave is when the river swells all at once after rain</small>"];
   if(G.g==="build")return["🏗️","Build <b>"+G.n+" houses</b> in the purple zone"];
   if(G.g==="soil")return null;
-  if(G.g==="infl")return["🧽","Get the soil to drink <b>"+Math.round(G.k*100)+" %</b> more rain"];
-  if(G.g==="town")return["🏠",(G.bonus?"Bonus: ":"")+"no houses with their feet in the water"];
+  if(G.g==="infl")return["🧽","Get <b>"+Math.round(G.k*100)+" % more rain</b> to soak into the soil than if you do nothing"];
+  if(G.g==="town")return["🏠",(G.bonus?"Bonus: ":"")+"no house flooded"];
   if(G.g==="lag")return["⏱️","Make the wave arrive at least <b>"+G.h+" h later</b>"];
   if(G.g==="harvest")return["🌾","Keep at least <b>"+Math.round(G.k*100)+" %</b> of the harvest"];
   if(G.g==="low"&&G.k<1)return["🏞️","Leave at least <b>"+Math.round(G.k*100)+" %</b> of its summer water in the river<br><small>compared to a summer "+(G.ref?"without you":"without pumps")+", measured from day 24 to day 34</small>"];
@@ -2783,11 +2789,11 @@ function goalLine(G){const [t,v]=goalTitle(G);
   if(G.g==="et")return["💨","Send <b>"+Math.round(G.k*100)+" %</b> more water back to the sky<br><small>the water that plants and soil evaporate</small>"];
   if(G.g==="sky")return null;
   if(G.g==="stress")return["🌽","Cut the fields' thirst by at least <b>"+Math.round(G.k*100)+" %</b><br><small>a field is thirsty when its soil is almost dry</small>"];
-  if(G.g==="low")return["🏞️","Keep <b>"+Math.round((G.k-1)*100)+" %</b> more water in the river at the end of summer<br><small>we measure its lowest flow, from day 24 to day 34</small>"];
+  if(G.g==="low")return["🏞️","Keep <b>at least "+Math.round((G.k-1)*100)+" % more water</b> in the river than if you do nothing, at the end of summer<br><small>we look at the day it's at its lowest, between day 24 and day 34</small>"];
   if(G.g==="nappe")return null;
-  if(G.g==="winter")return["⭐","Bonus: cut the winter flood by <b>"+Math.round(G.k*100)+" %</b>"];
-  if(G.g==="tap")return["🚰","Cut by at least <b>"+Math.round(G.k*100)+" %</b> the pollution in the town's tap water<br><small>the pollution peak at the water intake 🚰, where the town pumps its water</small>"];
-  if(G.g==="sea")return["🟤","Send <b>"+Math.round(G.k*100)+" %</b> less pollution out to sea<br><small>soil, fertilizer and pesticides washed away by the rain</small>"];
+  if(G.g==="winter")return["⭐","Bonus: make the winter wave <b>"+Math.round(G.k*100)+" % smaller</b> than if you do nothing"];
+  if(G.g==="tap")return["🚰","Make tap water <b>"+Math.round(G.k*100)+" % less dirty</b> than if you do nothing<br><small>measured at the drinking water plant 🚰, at the moment it's dirtiest</small>"];
+  if(G.g==="sea")return["🟤",(G.k===0.5?"Send <b>half as much</b> pollution to the sea":"Send <b>"+Math.round(G.k*100)+" %</b> less pollution to the sea")+"<br><small>soil, fertilizer and pesticides carried off by the rain</small>"];
   if(G.g==="crops")return["🌽","Keep at least <b>"+Math.round(G.k*100)+" %</b> of the fields<br><small>people have to eat 🥖</small>"];
   if(G.g==="boom")return["🌊","Make the wave bigger: at least <b>× "+G.k+"</b><br><small>the wave is the river's flood</small>"];
   if(G.g==="soak")return["🏠","Put at least <b>"+G.n+" houses</b> with their feet in the water 😈"];
@@ -2796,7 +2802,7 @@ function buildBrief(){
   const lis=P_.goals.map(goalLine).filter(Boolean).concat([P_.card?["💳","Budget: the town hall's bank card. Kevin found that too 😬"]:P_.free?["🪙","Budget: <b>unlimited</b>. Destroying is free 😈"]:["🪙","Budget: <b>"+BUDGET+" coins</b>"]]);
   for(const k of P_.newTools||[]){const T=TOOLS[k];lis.push([T.em,"New tool: <b>"+T.nm+"</b> ("+T.pr+")"])}
   $("briefPanel").innerHTML=`<div class="kicker">${P_.bonus?"Bonus mission "+P_.num:"Mission "+P_.num}</div><h2>${P_.title} ${P_.emoji}</h2><p class="alert">⚠️ ${P_.alert}</p>`+
-    P_.story.map(t=>"<p>"+t+"</p>").join("")+`<ul class="olist">${lis.map(l=>`<li><span class="e">${l[0]}</span><span>${l[1]}</span></li>`).join("")}</ul>`+
+    P_.story.map(t=>"<p>"+t+"</p>").join("")+(P_.mission?'<p class="mis">'+"🎯 <b>Your mission:</b> "+P_.mission+"</p>":"")+`<ul class="olist">${lis.map(l=>`<li><span class="e">${l[0]}</span><span>${l[1]}</span></li>`).join("")}</ul>`+
     `<div class="prow"><button class="btn" id="bBriefMap">🗺️ Missions</button><button class="btn big" id="bBriefGo">Let's go!</button></div>`;
   $("bBriefGo").onclick=briefGo;$("bBriefMap").onclick=()=>{Snd.click();$("brief").hidden=true;openMissions()}}
 function briefGo(){Snd.click();$("brief").hidden=true;if(phase!=="brief")return;setPhase("prep");if(P_.live)setTimeout(launch,300);
@@ -2847,7 +2853,7 @@ function ui(force){
       set(n>=G.n?n+" houses built ✅":n+" / "+G.n+" houses · purple zone",n>=G.n?"ok":"")}
     else if(G.g==="town"){const nb=base.floodMax,cur=running?st.m.floodMax:0,key=cur+"/"+running;
       if(force||ui["h"+j]!==key){ui["h"+j]=key;$("gh"+j).innerHTML=Array.from({length:Math.max(nb,cur)},(_,k)=>`<span class="${k<cur?"wet":""}">🏠</span>`).join("")}
-      set(!running?(nb?"Without you: "+nb+" house"+(nb>1?"s":"")+" under water":"Right now, everyone is dry. Let's keep it that way!"):cur?cur+" house"+(cur>1?"s":"")+" under water 😱":"Everyone's dry 👍",end?(cur?"ko":"ok"):"")}
+      set(!running?(nb?"Without you: "+nb+" house"+(nb>1?"s flooded":" flooded"):"Right now, everyone is dry. Let's keep it that way!"):cur?cur+" house"+(cur>1?"s flooded":" flooded")+" 😱":"Everyone's dry 👍",end?(cur?"ko":"ok"):"")}
     else if(G.g==="lag"){
       if(end){const lag=(st.m.t50-base.t50)/6;set("Your wave: "+(lag>=0?"+":"−")+Math.abs(lag).toFixed(1).replace(".",DEC)+" h compared to without you",lag>=G.h?"ok":"ko")}
       else set("Without you: half the wave has passed by "+hhmm(base.t50)+". Verdict at the end ⏳")}
@@ -2884,10 +2890,10 @@ function ui(force){
         const v=st.m.minQ/(end||bm>1e8?ref:bm);b.style.width=X_(v);b.style.background=v>=G.k?"#2fc46b":v>=Math.min(1,G.k)-0.05?"#ffb02e":"#ff5d5d";
         set("At its lowest: "+BATH(st.m.minQ)+(G.k<1?" ("+Math.round(v*100)+" % of a summer "+(G.ref?"without you":"without pumps")+")":" ("+pctS(Math.round((v-1)*100))+" compared to without you)"),end?(v>=G.k?"ok":"ko"):"")}}
     else if(G.g==="nappe"){const v=s.gAvg(),b=$("gb"+j),H=st.hist,pv=running&&H.length>8?H[H.length-8].g:v;b.style.width=(v*100).toFixed(0)+"%";b.style.background="#2b8fe0";
-      set(Math.round(v*100)+" % · "+(!running?"the water hidden under the valley, which feeds the river in summer":v>pv+0.0005?"it's filling up 💧":v<pv-0.0005?"it's draining into the river…":"stable"))}
+      set(Math.round(v*100)+" % · "+(!running?"water hidden under the ground, which keeps the river flowing in summer":v>pv+0.0005?"it's filling up 💧":v<pv-0.0005?"it's draining into the river…":"stable"))}
     else if(G.g==="winter"){const SC=1.25,tg=1-G.k,ref=base.peak;$("gr"+j).style.left=(100/SC)+"%";$("gt"+j).style.left=(tg*100/SC)+"%";
       const v=running?peakSoFar/ref:0,b=$("gb"+j);b.style.width=Math.min(100,v/SC*100)+"%";b.style.background=v<=tg?"#2fc46b":"#ffb02e";
-      set(!running?"The same plants can also calm the winter flood":"Peak flood: "+pctS(-Math.round((1-v)*100))+" compared to without you",end?(v<=tg?"ok":""):"")}
+      set(!running?"The same plants can also calm the winter wave":"Peak wave: "+pctS(-Math.round((1-v)*100))+" compared to without you",end?(v<=tg?"ok":""):"")}
     else if(G.g==="tap"){const SC=1.25,tg=1-G.k,ref=base.cMax;$("gr"+j).style.left=(100/SC)+"%";$("gt"+j).style.left=(tg*100/SC)+"%";
       const v=running?st.m.cMax/ref:0,b=$("gb"+j);b.style.width=Math.min(100,v/SC*100)+"%";b.style.background=v<=tg?"#2fc46b":v<=tg+0.15?"#ffb02e":"#ff5d5d";
       if(!running)set("Without you: "+Math.round(ref)+" mg/L at the worst moment. Above "+s.SEUIL+", the water gets shut off 🚱");
