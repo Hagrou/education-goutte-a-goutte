@@ -1,6 +1,5 @@
 Categories:
   - Educational Game
-  - Science & Education
 License: MIT
 AuthorName: Hagrou
 WebSite: https://hagrou.github.io/education-goutte-a-goutte/
@@ -16,7 +15,7 @@ Repo: https://github.com/Hagrou/education-goutte-a-goutte.git
 Builds:
   - versionName: 2.0.0
     versionCode: 1
-    commit: v2.0.0
+    commit: 88d037c1ae0ee52cfb566e7cf8ffe45f760a1d19
     subdir: app/android/app
     sudo:
       - apt-get update

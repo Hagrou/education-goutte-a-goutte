@@ -1,5 +1,7 @@
 # Publier sur F-Droid
 
+`merge-request.md` est le texte à envoyer avec la première demande.
+
 `io.github.hagrou.goutteagoutte.yml` est la recette que F-Droid suit pour compiler l'appli autonome (`app/`) à partir des sources. Le fichier qui fait foi est celui du dépôt [fdroiddata](https://gitlab.com/fdroid/fdroiddata), dans `metadata/`. Celui-ci en est une copie : si les relecteurs de F-Droid le modifient, reporter leurs changements ici.
 
 Les textes et les captures de la fiche (titre, descriptions, nouveautés) ne sont pas dans la recette. F-Droid les lit dans `fastlane/metadata/android/`, au commit du tag.
@@ -8,11 +10,16 @@ Les textes et les captures de la fiche (titre, descriptions, nouveautés) ne son
 
 À faire une seule fois.
 
-1. Créer un compte sur GitLab.com, puis faire une copie (*fork*) de `gitlab.com/fdroid/fdroiddata`.
-2. Dans cette copie, sur une nouvelle branche, ajouter `metadata/io.github.hagrou.goutteagoutte.yml` (une copie du fichier de ce dossier).
-3. Pousser la branche. Le pipeline de GitLab lance `fdroid lint` et un essai de compilation : attendre qu'il passe au vert.
-4. Ouvrir une *merge request* vers `fdroid/fdroiddata`, avec le modèle « App inclusion ». Cocher la liste : code libre, pas de pistage, auteur d'accord pour la publication…
-5. Répondre aux relecteurs dans la merge request. Ils peuvent demander des retouches (étape `sudo`, version de Node…) : les faire dans la branche de la copie.
+**Pas avant le 15 juin 2027.** F-Droid demande que l'appli soit maintenue publiquement depuis au moins 6 mois, et le dépôt date du 15 décembre 2026. D'ici là, continuer à publier des versions (tags `vX.Y.Z`) : c'est ce que les relecteurs regarderont.
+
+**Avant d'envoyer, choisir pour la signature.** Sans compilation reproductible, F-Droid signe l'appli avec sa propre clé, et **on ne peut plus changer d'avis ensuite**. Avec une compilation reproductible, F-Droid vérifie que son APK est identique à celui de la *Release* GitHub, puis distribue celui-ci, avec votre signature : on peut alors passer de GitHub ou d'IzzyOnDroid à F-Droid sans désinstaller. Cela demande de publier l'APK signé dans les *Releases* GitHub et d'ajouter `Binaries:` et `AllowedAPKSigningKeys:` à la recette, et surtout que deux compilations donnent exactement le même APK, ce qui n'est pas encore vérifié (minification R8, profils de démarrage). Le texte de merge request prévoit pour l'instant la signature par F-Droid : l'adapter si le choix change.
+
+1. Mettre à jour la recette si une version plus récente que 2.0.0 est sortie : `versionName`, `versionCode`, `CurrentVersion`, `CurrentVersionCode`, et `commit` avec le **hash complet** du commit du tag (`git rev-parse vX.Y.Z^{commit}`), jamais le nom du tag. La rejouer avec les commandes de la dernière section.
+2. Créer un compte sur GitLab.com, puis faire une copie (*fork*) publique de `gitlab.com/fdroid/fdroiddata`.
+3. Dans cette copie, sur une nouvelle branche (non protégée), ajouter `metadata/io.github.hagrou.goutteagoutte.yml` (une copie du fichier de ce dossier), et rien d'autre.
+4. Pousser la branche. Le pipeline de GitLab lance `fdroid lint` et un essai de compilation : attendre qu'il passe au vert. Si GitLab demande un numéro de téléphone ou une carte bancaire, ne rien donner : le signaler dans la merge request, les relecteurs lanceront le pipeline.
+5. Ouvrir une *merge request* vers `fdroid/fdroiddata`, avec le titre « New app: Goutte à goutte (Drop by Drop) » et le texte de `merge-request.md`, à relire et à cocher pour de vrai.
+6. Répondre aux relecteurs dans la merge request. Ils peuvent demander des retouches (étape `sudo`, version de Node…) : les faire dans la branche de la copie, sans *rebase* s'il n'y a pas de conflit.
 
 Une fois la demande acceptée, l'appli arrive sur F-Droid quelques jours plus tard. F-Droid la signe avec sa propre clé : on ne peut pas passer d'un APK installé à la main ou du Play Store à la version F-Droid sans désinstaller, et la désinstallation efface la progression.
 
